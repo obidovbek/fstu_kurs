@@ -6,7 +6,7 @@ assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:53:00Z'
-updated_date: '2026-12-08T15:50:00Z'
+updated_date: '2026-12-08T18:17:00Z'
 due_date: '2026-12-09'
 labels:
   - maruza
@@ -45,6 +45,7 @@ ordinal: 40
 - [ ] #4 @bekzod Konspekt va slaydlarni ko'rib chiqish, bir marta ovoz chiqarib mashq qilish
 - [ ] #5 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (09.12 13:00)
 - [ ] #6 @claude Dars xulosasi va keyingi darsga o'tadigan qoldiq
+- [x] #7 @claude O'qituvchi uchun kengaytirilgan matn — hayotiy misollar bilan (tayyorgarlik.md) va dars paytida qarash uchun yo'riqnoma (yoriqnoma.pdf)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -65,4 +66,8 @@ ordinal: 40
 2026-12-08 · #2 tayyor. KT/onlayn/1-maruza/slaydlar.pdf (26 slayd, 16:9, 545 KB) + manbasi slaydlar.html (Edge headless bilan PDF). 8 ta savol slaydi A)-D) ko'rinishida — BBB quick poll uchun. Skrinshotlar bilan tekshirildi.
 
 2026-12-08 · #3 vaqtincha o'tkazib yuborildi (savollar konspekt va slaydlarda bor); e'lon (TASK-2) shoshilinchroq. Qolgan: #4 mashq, #5 dars, #6 xulosa.
+
+2026-12-08 · #7 (yangi, @bekzod so'rovi): konspekt yetarli emas — 1 soat gapirish uchun mavzuni tushuntiruvchi kengaytirilgan matn (hayotiy misollar, namoyish buyruqlari, savol-javob) va 2 betlik yo'riqnoma yozilmoqda.
+
+2026-12-08 · #7 tayyor. KT/onlayn/1-maruza/tayyorgarlik.md — o'qituvchi uchun kengaytirilgan matn: katta rasm, har blokda o'xshatish va tayyor hikoyalar (pochta, BBB ovozi = UDP, Mbit/MB, okean kabellari), 5 ta cmd namoyishi, lug'at uz/en/ru, testdagi 15 fakt, 'Qaysi sath?' o'yini. yoriqnoma.pdf (3 bet A4, manba yoriqnoma.html): 1–2-bet dars oqimi daqiqa/slayd bo'yicha, so'rovnoma javoblari, tez javoblar; 3-bet jadvallar. PDF sahifalari rasmga aylantirib tekshirildi. Keyingisi #4 @bekzod: o'qib chiqish, cmd buyruqlarini sinash.
 <!-- SECTION:NOTES:END -->

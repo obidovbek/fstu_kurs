@@ -8,6 +8,7 @@ assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:54:00Z'
+updated_date: '2026-12-08T18:38:00Z'
 due_date: '2026-12-22'
 labels:
   - amaliy
@@ -39,10 +40,11 @@ ordinal: 190
 <!-- AC:BEGIN -->
 - [ ] #1 @claude Konspekt: 60 daqiqalik reja, qadam-baqadam namoyish, kutilgan natija va tipik xatolar (konspekt.md)
 - [ ] #2 @claude Talaba topshirig'i (jurnal raqami bo'yicha variant) va qisqa slaydlar PDF
-- [ ] #3 @bekzod Namoyishni MBBT'da o'zingiz bajarib ko'rish
-- [ ] #4 @bekzod @claude LMS'ga topshiriq yoki e'lon joylash (ruxsat bilan)
-- [ ] #5 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (D-guruhlar 22.12 16:30; o'zbek guruh 24.12 15:20)
-- [ ] #6 @claude Dars xulosasi va topshiriqlarni tekshirish
+- [ ] #3 @claude O'qituvchi uchun tayyorgarlik matni — hayotiy misollar bilan (tayyorgarlik.md) va dars paytida qarash uchun yo'riqnoma (yoriqnoma.pdf)
+- [ ] #4 @bekzod Namoyishni MBBT'da o'zingiz bajarib ko'rish
+- [ ] #5 @bekzod @claude LMS'ga topshiriq yoki e'lon joylash (ruxsat bilan)
+- [ ] #6 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (D-guruhlar 22.12 16:30; o'zbek guruh 24.12 15:20)
+- [ ] #7 @claude Dars xulosasi va topshiriqlarni tekshirish
 <!-- AC:END -->
 
 ## Definition of Done

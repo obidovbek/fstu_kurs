@@ -16,6 +16,8 @@
 
 4. **Har dars uchun to'plam** — `<FAN>/onlayn/<N-maruza | N-amaliy>/`:
    - `konspekt.md` — o'qituvchi uchun: daqiqalar bo'yicha nima deyiladi, buyruqlar, kutilgan natija, tipik xatolar va ularni tuzatish;
+   - `tayyorgarlik.md` — o'qituvchining o'zi uchun kengaytirilgan matn: mavzuni tushuntirish, hayotiy misollar va tayyor hikoyalar, jonli namoyish, ehtimoliy savollarga javoblar (namuna: `KT/onlayn/1-maruza/`);
+   - `yoriqnoma.pdf` (manbasi `yoriqnoma.html`) — dars paytida bir qarab eslash uchun: daqiqa/slayd bo'yicha oqim, so'rovnoma javoblari, shpargalka jadvallari;
    - `slaydlar.pdf` — BBB'ga yuklanadi;
    - `topshiriq.md` — talaba uchun, jurnal raqami bo'yicha variantli;
    - `sorovnoma.md` — BBB so'rovnoma va test savollari.

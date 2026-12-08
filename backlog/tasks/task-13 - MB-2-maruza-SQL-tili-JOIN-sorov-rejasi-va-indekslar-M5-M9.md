@@ -6,6 +6,7 @@ assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:54:00Z'
+updated_date: '2026-12-08T18:38:00Z'
 due_date: '2026-12-14'
 labels:
   - maruza
@@ -36,9 +37,10 @@ D-guruhlarda amaliyotlardan oldin, o'zbek guruhda 4-amaliydan keyin keladi — i
 - [ ] #1 @claude Konspekt: 60 daqiqalik reja va har blokda nima deyiladi (konspekt.md)
 - [ ] #2 @claude Slaydlar PDF (BBB'ga yuklash uchun)
 - [ ] #3 @claude So'rovnoma va yakuniy test uslubidagi savollar (sorovnoma.md)
-- [ ] #4 @bekzod Konspekt va slaydlarni ko'rib chiqish, bir marta ovoz chiqarib mashq qilish
-- [ ] #5 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (D-guruhlar 14.12 16:30; o'zbek guruh 19.12 14:10)
-- [ ] #6 @claude Dars xulosasi va keyingi darsga o'tadigan qoldiq
+- [ ] #4 @claude O'qituvchi uchun tayyorgarlik matni — hayotiy misollar bilan (tayyorgarlik.md) va dars paytida qarash uchun yo'riqnoma (yoriqnoma.pdf)
+- [ ] #5 @bekzod Konspekt va slaydlarni ko'rib chiqish, bir marta ovoz chiqarib mashq qilish
+- [ ] #6 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (D-guruhlar 14.12 16:30; o'zbek guruh 19.12 14:10)
+- [ ] #7 @claude Dars xulosasi va keyingi darsga o'tadigan qoldiq
 <!-- AC:END -->
 
 ## Definition of Done

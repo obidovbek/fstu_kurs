@@ -6,6 +6,7 @@ assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:53:00Z'
+updated_date: '2026-12-08T18:37:00Z'
 labels:
   - maruza
 milestone: m-1
@@ -34,9 +35,10 @@ ordinal: 55
 - [ ] #2 @claude Konspekt: 60 daqiqalik reja va har blokda nima deyiladi (konspekt.md)
 - [ ] #3 @claude Slaydlar PDF (BBB'ga yuklash uchun)
 - [ ] #4 @claude So'rovnoma va yakuniy test uslubidagi savollar (sorovnoma.md)
-- [ ] #5 @bekzod Konspekt va slaydlarni ko'rib chiqish, bir marta ovoz chiqarib mashq qilish
-- [ ] #6 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (vaqti aniqlanadi)
-- [ ] #7 @claude Dars xulosasi va keyingi darsga o'tadigan qoldiq
+- [ ] #5 @claude O'qituvchi uchun tayyorgarlik matni — hayotiy misollar bilan (tayyorgarlik.md) va dars paytida qarash uchun yo'riqnoma (yoriqnoma.pdf)
+- [ ] #6 @bekzod Konspekt va slaydlarni ko'rib chiqish, bir marta ovoz chiqarib mashq qilish
+- [ ] #7 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (vaqti aniqlanadi)
+- [ ] #8 @claude Dars xulosasi va keyingi darsga o'tadigan qoldiq
 <!-- AC:END -->
 
 ## Definition of Done
