@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>KT 1-ma'ruza — slaydlar</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --ink:#1d2433; --muted:#5b6478; --accent:#1f6feb; --accent2:#0e9f6e; --warn:#d97706; --soft:#eef3fb; --line:#d5dbe6; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#fff; color:var(--ink); font-family:"Segoe UI", Arial, sans-serif; }
+  .s { width:1280px; height:720px; padding:56px 72px 64px; position:relative; page-break-after:always; overflow:hidden; }
+  .s:last-child { page-break-after:auto; }
+  .s::after { content: "Kompyuter tarmoqlari · 1-ma'ruza"; position:absolute; left:72px; bottom:24px; font-size:16px; color:var(--muted); }
+  .n { position:absolute; right:72px; bottom:22px; font-size:16px; color:var(--muted); }
+  .bar { position:absolute; left:0; top:0; width:12px; height:100%; background:var(--accent); }
+  h1 { font-size:46px; margin:0 0 20px; line-height:1.15; }
+  h2 { font-size:38px; margin:0 0 26px; color:var(--accent); }
+  p, li { font-size:27px; line-height:1.4; }
+  ul { margin:0; padding-left:30px; } li { margin:6px 0; }
+  .small { font-size:21px; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:23px; }
+  th { background:var(--accent); color:#fff; text-align:left; padding:9px 14px; }
+  td { border-bottom:1px solid var(--line); padding:8px 14px; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f9fc; }
+  .box { background:var(--soft); border-left:6px solid var(--accent); padding:16px 22px; border-radius:6px; font-size:25px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:34px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:26px; }
+  .card { border:2px solid var(--line); border-radius:12px; padding:18px 22px; }
+  .card h3 { margin:0 0 8px; font-size:27px; }
+  .card p { font-size:22px; margin:0; }
+  .title { background:linear-gradient(135deg,#1f6feb,#0b3d91); color:#fff; }
+  .title::after { color:#cfe0ff; }
+  .title .n { color:#cfe0ff; }
+  .q { background:#fffaf0; }
+  .q h2 { color:var(--warn); }
+  .q .opt { font-size:32px; margin:14px 0; padding:12px 22px; border:2px solid #f1d8a8; border-radius:10px; background:#fff; }
+  .tag { display:inline-block; padding:3px 12px; border-radius:20px; background:var(--soft); color:var(--accent); font-size:20px; font-weight:600; }
+  .k { color:var(--accent); font-weight:700; }
+  svg text { font-family:"Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="s title">
+  <div style="margin-top:150px">
+    <div style="font-size:26px;opacity:.85">Kompyuter tarmoqlari · 1-ma'ruza</div>
+    <h1 style="font-size:64px;margin-top:16px">Tarmoq xaritasi:<br>qurilmalar, OSI va TCP/IP</h1>
+    <p style="font-size:26px;opacity:.9">Onlayn dars · 9-dekabr 2026</p>
+  </div>
+  <div class="n">1</div>
+</section>
+
+<!-- 2 -->
+<section class="s"><div class="bar"></div>
+  <h2>9 ta jonli dars rejasi</h2>
+  <table>
+    <tr><th>Sana</th><th>Dars</th><th>Mavzu</th></tr>
+    <tr><td>Cho 09.12</td><td><b>1-ma'ruza</b></td><td>Tarmoq xaritasi: OSI va TCP/IP (bugun)</td></tr>
+    <tr><td>Ju 11.12</td><td>1-amaliy</td><td>Packet Tracer va birinchi lokal tarmoq</td></tr>
+    <tr><td>Sha 12.12</td><td>2-amaliy</td><td>IP manzillash va subnetting</td></tr>
+    <tr><td>Se 15.12</td><td>3-amaliy</td><td>Switch va router sozlash, SSH</td></tr>
+    <tr><td>Cho 16.12</td><td>4-amaliy</td><td>VLAN</td></tr>
+    <tr><td>Ju 18.12</td><td>5-amaliy</td><td>Marshrutlash</td></tr>
+    <tr><td>Sha 19.12</td><td>6-amaliy</td><td>DHCP, DNS, Web, ACL + mini-loyiha</td></tr>
+    <tr><td>Cho 23.12 · Ju 25.12</td><td>2–3-ma'ruza</td><td>Paketning yo'li · Xizmatlar va xavfsizlik</td></tr>
+  </table>
+  <p class="small" style="margin-top:14px">Baholash: joriy 30 (testlar + amaliy topshiriqlar) · oraliq 20 · yakuniy 50</p>
+  <div class="n">2</div>
+</section>
+
+<!-- 3 -->
+<section class="s"><div class="bar"></div>
+  <h2>Bugun nimani bilib olamiz</h2>
+  <div class="grid3" style="margin-top:20px">
+    <div class="card"><h3>1. Tarkib</h3><p>Tarmoq nimalardan iborat: qurilmalar, muhit, qoidalar</p></div>
+    <div class="card"><h3>2. Modellar</h3><p>OSI — 7 sath, TCP/IP — 4 sath: har biri nima qiladi</p></div>
+    <div class="card"><h3>3. Inkapsulyatsiya</h3><p>Ma'lumot tarmoqda qanday "konvertga solinadi"</p></div>
+  </div>
+  <div class="box" style="margin-top:40px">⚠ Juma kungi 1-amaliyotgacha <b>Cisco Packet Tracer</b> o'rnatilgan bo'lsin. Havola — LMS e'lonida.</div>
+  <p class="small" style="margin-top:24px">Dars yozib olinmoqda — keyin LMS'da ko'rish mumkin.</p>
+  <div class="n">3</div>
+</section>
+
+<!-- 4 poll 0 -->
+<section class="s q">
+  <span class="tag">So'rovnoma</span>
+  <h2 style="margin-top:14px">Packet Tracer kompyuteringizda o'rnatilganmi?</h2>
+  <div class="opt">A) Ha, o'rnatilgan</div>
+  <div class="opt">B) Yo'q</div>
+  <div class="opt">C) Bilmayman</div>
+  <div class="n">4</div>
+</section>
+
+<!-- 5 -->
+<section class="s"><div class="bar"></div>
+  <h2>Kompyuter tarmog'i nima?</h2>
+  <div class="box">Ma'lumot almashish uchun aloqa kanallari bilan ulangan qurilmalar to'plami.</div>
+  <svg width="1130" height="360" viewBox="0 0 1130 360" style="margin-top:20px">
+    <g font-size="20" text-anchor="middle">
+      <rect x="20" y="120" width="170" height="90" rx="12" fill="#e7f0ff" stroke="#1f6feb" stroke-width="2"/><text x="105" y="160">💻 Kompyuter</text><text x="105" y="188" font-size="16" fill="#5b6478">oxirgi qurilma</text>
+      <rect x="380" y="120" width="170" height="90" rx="12" fill="#e6f7ef" stroke="#0e9f6e" stroke-width="2"/><text x="465" y="160">Switch</text><text x="465" y="188" font-size="16" fill="#5b6478">oraliq qurilma</text>
+      <rect x="740" y="120" width="170" height="90" rx="12" fill="#e6f7ef" stroke="#0e9f6e" stroke-width="2"/><text x="825" y="160">Router</text><text x="825" y="188" font-size="16" fill="#5b6478">oraliq qurilma</text>
+      <rect x="960" y="120" width="150" height="90" rx="12" fill="#e7f0ff" stroke="#1f6feb" stroke-width="2"/><text x="1035" y="160">🌐 Server</text><text x="1035" y="188" font-size="16" fill="#5b6478">oxirgi qurilma</text>
+      <line x1="190" y1="165" x2="380" y2="165" stroke="#1d2433" stroke-width="3"/>
+      <line x1="550" y1="165" x2="740" y2="165" stroke="#1d2433" stroke-width="3" stroke-dasharray="10 6"/>
+      <line x1="910" y1="165" x2="960" y2="165" stroke="#1d2433" stroke-width="3"/>
+      <text x="285" y="150" font-size="17" fill="#5b6478">kabel</text>
+      <text x="645" y="150" font-size="17" fill="#5b6478">optika / Wi-Fi</text>
+    </g>
+    <g font-size="22">
+      <text x="20" y="290" fill="#1f6feb" font-weight="700">1. Oxirgi qurilmalar</text><text x="20" y="320" fill="#5b6478" font-size="18">ma'lumot shu yerda paydo bo'ladi</text>
+      <text x="400" y="290" fill="#0e9f6e" font-weight="700">2. Oraliq qurilmalar</text><text x="400" y="320" fill="#5b6478" font-size="18">ma'lumotni yetkazadi</text>
+      <text x="780" y="290" fill="#1d2433" font-weight="700">3. Muhit</text><text x="780" y="320" fill="#5b6478" font-size="18">kabel, optika yoki havo</text>
+    </g>
+  </svg>
+  <div class="n">5</div>
+</section>
+
+<!-- 6 -->
+<section class="s"><div class="bar"></div>
+  <h2>Oraliq qurilmalar</h2>
+  <table>
+    <tr><th>Qurilma</th><th>Nima qiladi</th><th>Nimaga qaraydi</th></tr>
+    <tr><td><b>Hub</b> (konsentrator)</td><td>Kelgan signalni hammaga yuboradi — "baqiradi"</td><td>Hech narsaga</td></tr>
+    <tr><td><b>Switch</b> (kommutator)</td><td>Faqat kerakli kompyuterga yuboradi</td><td>MAC manzil</td></tr>
+    <tr><td><b>Router</b> (marshrutizator)</td><td>Turli tarmoqlarni ulaydi, yo'l tanlaydi</td><td>IP manzil</td></tr>
+    <tr><td><b>Access point</b></td><td>Simsiz qurilmalarni tarmoqqa ulaydi</td><td>Wi-Fi</td></tr>
+  </table>
+  <div class="box" style="margin-top:34px">Uydagi Wi-Fi "router" — aslida bitta qutida uchta qurilma: <b>router + switch + access point</b>.</div>
+  <div class="n">6</div>
+</section>
+
+<!-- 7 -->
+<section class="s"><div class="bar"></div>
+  <h2>Qisqa tarix</h2>
+  <svg width="1130" height="430" viewBox="0 0 1130 430">
+    <line x1="40" y1="200" x2="1100" y2="200" stroke="#1f6feb" stroke-width="5"/>
+    <g font-size="22" text-anchor="middle">
+      <circle cx="110" cy="200" r="12" fill="#1f6feb"/><text x="110" y="160" font-weight="700" font-size="30">1969</text><text x="110" y="250">ARPANET</text><text x="110" y="278" font-size="18" fill="#5b6478">4 ta kompyuter</text>
+      <circle cx="320" cy="200" r="12" fill="#1f6feb"/><text x="320" y="160" font-weight="700" font-size="30">1980</text><text x="320" y="250">Ethernet</text><text x="320" y="278" font-size="18" fill="#5b6478">lokal tarmoqlar</text>
+      <circle cx="530" cy="200" r="12" fill="#1f6feb"/><text x="530" y="160" font-weight="700" font-size="30">1983</text><text x="530" y="250">TCP/IP</text><text x="530" y="278" font-size="18" fill="#5b6478">Internet tug'iladi</text>
+      <circle cx="740" cy="200" r="12" fill="#1f6feb"/><text x="740" y="160" font-weight="700" font-size="30">1991</text><text x="740" y="250">World Wide Web</text><text x="740" y="278" font-size="18" fill="#5b6478">veb-sahifalar</text>
+      <circle cx="960" cy="200" r="12" fill="#1f6feb"/><text x="960" y="160" font-weight="700" font-size="30">1997 →</text><text x="960" y="250">Wi-Fi, 3G/4G/5G</text><text x="960" y="278" font-size="18" fill="#5b6478">simsiz va mobil</text>
+    </g>
+  </svg>
+  <div class="n">7</div>
+</section>
+
+<!-- 8 poll 1 -->
+<section class="s q">
+  <span class="tag">So'rovnoma 1</span>
+  <h2 style="margin-top:14px">Qaysi qurilma turli tarmoqlarni ulaydi va yo'l tanlaydi?</h2>
+  <div class="opt">A) Hub</div>
+  <div class="opt">B) Switch</div>
+  <div class="opt">C) Router</div>
+  <div class="opt">D) Printer</div>
+  <div class="n">8</div>
+</section>
+
+<!-- 9 -->
+<section class="s"><div class="bar"></div>
+  <h2>Tarmoqlar hajmi bo'yicha</h2>
+  <table>
+    <tr><th>Tur</th><th>Qamrovi</th><th>Misol</th></tr>
+    <tr><td><b>PAN</b> — shaxsiy</td><td>1–10 m</td><td>Bluetooth quloqchin, soat</td></tr>
+    <tr><td><b>LAN</b> — lokal</td><td>xona, bino, kampus</td><td>Universitet kompyuter xonasi</td></tr>
+    <tr><td><b>MAN</b> — shahar</td><td>shahar</td><td>Shahar provayderi tarmog'i</td></tr>
+    <tr><td><b>WAN</b> — global</td><td>mamlakat, dunyo</td><td>Internet</td></tr>
+  </table>
+  <div class="n">9</div>
+</section>
+
+<!-- 10 -->
+<section class="s"><div class="bar"></div>
+  <h2>Topologiyalar — qurilmalar qanday ulanadi</h2>
+  <svg width="1140" height="300" viewBox="0 0 1140 300">
+    <g stroke="#1d2433" stroke-width="3" fill="#e7f0ff">
+      <!-- bus -->
+      <line x1="20" y1="130" x2="250" y2="130"/>
+      <line x1="50" y1="130" x2="50" y2="80"/><line x1="135" y1="130" x2="135" y2="80"/><line x1="220" y1="130" x2="220" y2="80"/>
+      <line x1="92" y1="130" x2="92" y2="180"/><line x1="178" y1="130" x2="178" y2="180"/>
+      <circle cx="50" cy="70" r="14"/><circle cx="135" cy="70" r="14"/><circle cx="220" cy="70" r="14"/><circle cx="92" cy="190" r="14"/><circle cx="178" cy="190" r="14"/>
+      <!-- star -->
+      <line x1="420" y1="130" x2="360" y2="60"/><line x1="420" y1="130" x2="480" y2="60"/><line x1="420" y1="130" x2="350" y2="180"/><line x1="420" y1="130" x2="490" y2="180"/><line x1="420" y1="130" x2="420" y2="215"/>
+      <circle cx="360" cy="60" r="14"/><circle cx="480" cy="60" r="14"/><circle cx="350" cy="180" r="14"/><circle cx="490" cy="180" r="14"/><circle cx="420" cy="215" r="14"/>
+      <rect x="398" y="112" width="44" height="36" rx="6" fill="#e6f7ef" stroke="#0e9f6e"/>
+      <!-- ring -->
+      <circle cx="690" cy="130" r="80" fill="none"/>
+      <circle cx="690" cy="50" r="14"/><circle cx="766" cy="105" r="14"/><circle cx="737" cy="195" r="14"/><circle cx="643" cy="195" r="14"/><circle cx="614" cy="105" r="14"/>
+      <!-- mesh -->
+      <g>
+        <line x1="960" y1="50" x2="1050" y2="110"/><line x1="960" y1="50" x2="1020" y2="205"/><line x1="960" y1="50" x2="900" y2="205"/><line x1="960" y1="50" x2="870" y2="110"/>
+        <line x1="1050" y1="110" x2="1020" y2="205"/><line x1="1050" y1="110" x2="900" y2="205"/><line x1="1050" y1="110" x2="870" y2="110"/>
+        <line x1="1020" y1="205" x2="900" y2="205"/><line x1="1020" y1="205" x2="870" y2="110"/><line x1="900" y1="205" x2="870" y2="110"/>
+      </g>
+      <circle cx="960" cy="50" r="14"/><circle cx="1050" cy="110" r="14"/><circle cx="1020" cy="205" r="14"/><circle cx="900" cy="205" r="14"/><circle cx="870" cy="110" r="14"/>
+    </g>
+    <g font-size="26" font-weight="700" text-anchor="middle" fill="#1f6feb">
+      <text x="135" y="270">Shina</text><text x="420" y="270">Yulduz</text><text x="690" y="270">Halqa</text><text x="960" y="270">To'liq (mesh)</text>
+    </g>
+  </svg>
+  <div class="grid2" style="gap:20px">
+    <p style="margin:0;font-size:22px">• <b>Yulduz</b> — bugun eng ko'p; markazdagi switch buzilsa, tarmoq to'xtaydi.<br>• <b>Shina</b> — kabel uzilsa, hammasi uziladi.</p>
+    <p style="margin:0;font-size:22px">• <b>Halqa</b> — eski Token Ring, FDDI.<br>• <b>Mesh</b> — ishonchli, lekin qimmat (Internet magistrali).</p>
+  </div>
+  <div class="n">10</div>
+</section>
+
+<!-- 11 -->
+<section class="s"><div class="bar"></div>
+  <h2>Standartlar — nega kerak?</h2>
+  <div class="box">Turli firmalarning qurilmalari bir-birini tushunishi uchun.</div>
+  <table style="margin-top:28px">
+    <tr><th>Tashkilot</th><th>Nima chiqaradi</th></tr>
+    <tr><td><b>IEEE 802</b></td><td>802.3 — Ethernet (simli) · 802.11 — Wi-Fi · 802.15 — Bluetooth, ZigBee</td></tr>
+    <tr><td><b>IETF</b></td><td>Internet protokollari: IP, TCP, HTTP (RFC hujjatlari)</td></tr>
+    <tr><td><b>ISO</b></td><td>OSI modeli</td></tr>
+    <tr><td><b>ITU</b></td><td>Telekommunikatsiya va mobil aloqa standartlari</td></tr>
+  </table>
+  <div class="n">11</div>
+</section>
+
+<!-- 12 poll 2 -->
+<section class="s q">
+  <span class="tag">So'rovnoma 2</span>
+  <h2 style="margin-top:14px">Bugungi ofis tarmoqlarida eng ko'p qaysi topologiya ishlatiladi?</h2>
+  <div class="opt">A) Shina</div>
+  <div class="opt">B) Yulduz</div>
+  <div class="opt">C) Halqa</div>
+  <div class="opt">D) Mesh</div>
+  <div class="n">12</div>
+</section>
+
+<!-- 13 -->
+<section class="s"><div class="bar"></div>
+  <h2>Nega tarmoq "sathlar"ga bo'lingan?</h2>
+  <div class="grid2">
+    <div>
+      <p>Ma'lumot yuborish — juda murakkab ish. Uni bo'laklarga bo'lishgan: <b>har bir sath faqat o'z ishini qiladi</b>.</p>
+      <p>Bitta sathni almashtirsangiz (kabel → Wi-Fi), qolganlari o'zgarmaydi.</p>
+    </div>
+    <div class="card" style="background:#f7f9fc">
+      <h3>📮 Pochta misoli</h3>
+      <p style="font-size:24px;line-height:1.6">1. Siz xat yozasiz<br>2. Konvertga solib, manzil yozasiz<br>3. Pochta saralaydi, yo'l tanlaydi<br>4. Mashina yoki samolyot olib boradi<br><br><span class="small">Siz mashinani o'ylamaysiz — bu boshqa "sath"ning ishi.</span></p>
+    </div>
+  </div>
+  <div class="n">13</div>
+</section>
+
+<!-- 14 -->
+<section class="s"><div class="bar"></div>
+  <h2>OSI modeli — 7 sath</h2>
+  <table style="font-size:21px">
+    <tr><th>№</th><th>Sath</th><th>Nima qiladi</th><th>Birlik</th><th>Misol</th></tr>
+    <tr><td>7</td><td><b>Amaliy</b></td><td>Dastur bilan foydalanuvchi o'rtasida</td><td>Ma'lumot</td><td>HTTP, DNS, SMTP</td></tr>
+    <tr><td>6</td><td><b>Taqdimot</b></td><td>Format, shifrlash, siqish</td><td>Ma'lumot</td><td>JPEG, TLS</td></tr>
+    <tr><td>5</td><td><b>Seans</b></td><td>Aloqani ochish va yopish</td><td>Ma'lumot</td><td>seans</td></tr>
+    <tr><td>4</td><td><b>Transport</b></td><td>Ishonchli yetkazish, port</td><td><b>Segment</b></td><td>TCP, UDP</td></tr>
+    <tr><td>3</td><td><b>Tarmoq</b></td><td>Manzil va yo'l tanlash</td><td><b>Paket</b></td><td>IP · router</td></tr>
+    <tr><td>2</td><td><b>Kanal</b></td><td>Qo'shni qurilmaga yetkazish</td><td><b>Kadr</b></td><td>Ethernet, MAC · switch</td></tr>
+    <tr><td>1</td><td><b>Fizik</b></td><td>Bitlarni signalga aylantirish</td><td><b>Bit</b></td><td>kabel · hub</td></tr>
+  </table>
+  <p class="small" style="margin-top:14px">Eslab qolish (1→7): <b>P</b>lease <b>D</b>o <b>N</b>ot <b>T</b>hrow <b>S</b>ausage <b>P</b>izza <b>A</b>way</p>
+  <div class="n">14</div>
+</section>
+
+<!-- 15 -->
+<section class="s"><div class="bar"></div>
+  <h2>Uchta manzil</h2>
+  <div class="grid3">
+    <div class="card" style="border-color:#0e9f6e"><h3>MAC manzil</h3><p><span class="tag">2-sath</span></p><p style="margin-top:12px">Qurilmaning "pasporti", tarmoq kartasiga yozilgan</p><p style="margin-top:12px;font-family:Consolas;font-size:22px">00:1A:2B:3C:4D:5E</p></div>
+    <div class="card" style="border-color:#1f6feb"><h3>IP manzil</h3><p><span class="tag">3-sath</span></p><p style="margin-top:12px">"Uy manzili" — tarmoqqa qarab beriladi</p><p style="margin-top:12px;font-family:Consolas;font-size:22px">192.168.1.10</p></div>
+    <div class="card" style="border-color:#d97706"><h3>Port</h3><p><span class="tag">4-sath</span></p><p style="margin-top:12px">"Xonadon raqami" — qaysi dasturga</p><p style="margin-top:12px;font-family:Consolas;font-size:22px">HTTP 80 · HTTPS 443</p></div>
+  </div>
+  <div class="box" style="margin-top:34px">Hub — 1-sath · <b>Switch — 2-sath (MAC)</b> · <b>Router — 3-sath (IP)</b></div>
+  <div class="n">15</div>
+</section>
+
+<!-- 16 -->
+<section class="s"><div class="bar"></div>
+  <h2>TCP/IP modeli va OSI</h2>
+  <svg width="1130" height="460" viewBox="0 0 1130 460">
+    <g font-size="22" text-anchor="middle">
+      <text x="200" y="28" font-weight="700" fill="#5b6478">OSI (7)</text>
+      <text x="560" y="28" font-weight="700" fill="#5b6478">TCP/IP (4)</text>
+      <text x="920" y="28" font-weight="700" fill="#5b6478">Protokollar</text>
+      <g fill="#f7f9fc" stroke="#d5dbe6" stroke-width="2">
+        <rect x="80" y="45" width="240" height="50"/><rect x="80" y="100" width="240" height="50"/><rect x="80" y="155" width="240" height="50"/>
+        <rect x="80" y="210" width="240" height="50"/><rect x="80" y="265" width="240" height="50"/><rect x="80" y="320" width="240" height="50"/><rect x="80" y="375" width="240" height="50"/>
+      </g>
+      <text x="200" y="77">7 Amaliy</text><text x="200" y="132">6 Taqdimot</text><text x="200" y="187">5 Seans</text><text x="200" y="242">4 Transport</text><text x="200" y="297">3 Tarmoq</text><text x="200" y="352">2 Kanal</text><text x="200" y="407">1 Fizik</text>
+      <rect x="440" y="45" width="240" height="160" fill="#e7f0ff" stroke="#1f6feb" stroke-width="2"/><text x="560" y="132" font-weight="700">Amaliy</text>
+      <rect x="440" y="210" width="240" height="50" fill="#e6f7ef" stroke="#0e9f6e" stroke-width="2"/><text x="560" y="242" font-weight="700">Transport</text>
+      <rect x="440" y="265" width="240" height="50" fill="#fff4e0" stroke="#d97706" stroke-width="2"/><text x="560" y="297" font-weight="700">Internet</text>
+      <rect x="440" y="320" width="240" height="105" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/><text x="560" y="380" font-weight="700">Tarmoqqa kirish</text>
+      <text x="920" y="132">HTTP, DNS, FTP, SMTP</text><text x="920" y="242">TCP, UDP</text><text x="920" y="297">IP, ICMP, ARP</text><text x="920" y="380">Ethernet, Wi-Fi</text>
+    </g>
+  </svg>
+  <p class="small" style="margin:0">OSI — o'rganish uchun model. TCP/IP — Internet aslida shunda ishlaydi.</p>
+  <div class="n">16</div>
+</section>
+
+<!-- 17 -->
+<section class="s"><div class="bar"></div>
+  <h2>Inkapsulyatsiya — ma'lumot "konvertga" solinadi</h2>
+  <svg width="1130" height="400" viewBox="0 0 1130 400">
+    <g font-size="21">
+      <rect x="470" y="20" width="200" height="50" rx="6" fill="#e7f0ff" stroke="#1f6feb" stroke-width="2"/><text x="570" y="52" text-anchor="middle">Ma'lumot (HTTP)</text>
+      <text x="20" y="52" font-weight="700">Amaliy</text>
+      <rect x="350" y="100" width="120" height="50" rx="6" fill="#e6f7ef" stroke="#0e9f6e" stroke-width="2"/><text x="410" y="132" text-anchor="middle">Port</text>
+      <rect x="470" y="100" width="200" height="50" rx="6" fill="#e7f0ff" stroke="#1f6feb" stroke-width="2"/><text x="570" y="132" text-anchor="middle">Ma'lumot</text>
+      <text x="20" y="132" font-weight="700">Transport → <tspan fill="#0e9f6e">segment</tspan></text>
+      <rect x="230" y="180" width="120" height="50" rx="6" fill="#fff4e0" stroke="#d97706" stroke-width="2"/><text x="290" y="212" text-anchor="middle">IP</text>
+      <rect x="350" y="180" width="320" height="50" rx="6" fill="#f7f9fc" stroke="#d5dbe6" stroke-width="2"/><text x="510" y="212" text-anchor="middle">segment</text>
+      <text x="20" y="212" font-weight="700">Tarmoq → <tspan fill="#d97706">paket</tspan></text>
+      <rect x="110" y="260" width="120" height="50" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/><text x="170" y="292" text-anchor="middle">MAC</text>
+      <rect x="230" y="260" width="440" height="50" rx="6" fill="#f7f9fc" stroke="#d5dbe6" stroke-width="2"/><text x="450" y="292" text-anchor="middle">paket</text>
+      <rect x="670" y="260" width="90" height="50" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/><text x="715" y="292" text-anchor="middle">FCS</text>
+      <text x="20" y="245" font-weight="700" font-size="0"> </text>
+      <text x="800" y="292" font-weight="700">Kanal → <tspan fill="#7c3aed">kadr</tspan></text>
+      <text x="110" y="370" font-family="Consolas" font-size="26" fill="#1d2433">0101101001110010101100…</text>
+      <text x="800" y="370" font-weight="700">Fizik → bitlar</text>
+    </g>
+  </svg>
+  <p style="margin:0;font-size:23px">Qabul qiluvchida teskarisi: har sath o'z "konvertini" ochadi — <b>dekapsulyatsiya</b>. Juma kuni Packet Tracer'da buni ko'rasiz.</p>
+  <div class="n">17</div>
+</section>
+
+<!-- 18 poll 3 -->
+<section class="s q">
+  <span class="tag">So'rovnoma 3</span>
+  <h2 style="margin-top:14px">Router OSI modelining qaysi sathida ishlaydi?</h2>
+  <div class="opt">A) 1-sath (fizik)</div>
+  <div class="opt">B) 2-sath (kanal)</div>
+  <div class="opt">C) 3-sath (tarmoq)</div>
+  <div class="opt">D) 7-sath (amaliy)</div>
+  <div class="n">18</div>
+</section>
+
+<!-- 19 poll 4 -->
+<section class="s q">
+  <span class="tag">So'rovnoma 4</span>
+  <h2 style="margin-top:14px">Transport sathidagi ma'lumot birligi qanday ataladi?</h2>
+  <div class="opt">A) Bit</div>
+  <div class="opt">B) Kadr</div>
+  <div class="opt">C) Paket</div>
+  <div class="opt">D) Segment</div>
+  <div class="n">19</div>
+</section>
+
+<!-- 20 -->
+<section class="s"><div class="bar"></div>
+  <h2>Fizik muhit: kabellar</h2>
+  <table>
+    <tr><th>Muhit</th><th>Tezlik va masofa</th><th>Qayerda</th></tr>
+    <tr><td><b>O'ralgan juftlik</b> UTP (Cat5e, Cat6)</td><td>1–10 Gbit/s, 100 m gacha</td><td>Ofis, uy</td></tr>
+    <tr><td><b>Koaksial</b></td><td>eski tarmoqlar</td><td>Kabel TV, kam ishlatiladi</td></tr>
+    <tr><td><b>Optik tola</b></td><td>10–100+ Gbit/s, kilometrlab</td><td>Provayder, binolar orasi</td></tr>
+    <tr><td><b>Simsiz</b> (Wi-Fi)</td><td>yuzlab Mbit/s, ~50 m</td><td>Uy, kafe, auditoriya</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:30px">
+    <div class="box"><b>O'tkazuvchanlik</b> — sekundiga qancha bit (Mbit/s). "Quvurning kengligi".</div>
+    <div class="box" style="border-color:#d97706"><b>Kechikish</b> — paket qancha vaqtda yetadi (ms). <span style="font-family:Consolas">ping</span> shuni ko'rsatadi.</div>
+  </div>
+  <div class="n">20</div>
+</section>
+
+<!-- 21 -->
+<section class="s"><div class="bar"></div>
+  <h2>Ethernet va eski WAN texnologiyalari</h2>
+  <ul>
+    <li><b>Ethernet (IEEE 802.3)</b> — lokal tarmoqlarning asosiy texnologiyasi</li>
+    <li>Ethernet 10 Mbit/s → Fast Ethernet 100 Mbit/s → Gigabit Ethernet 1 Gbit/s → 10G…</li>
+    <li>Ma'lumot <b>kadr</b>larda yuboriladi; kadrda jo'natuvchi va qabul qiluvchining <b>MAC manzili</b> bor</li>
+  </ul>
+  <svg width="1130" height="90" viewBox="0 0 1130 90" style="margin:18px 0">
+    <g font-size="20" text-anchor="middle">
+      <rect x="20" y="15" width="200" height="56" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/><text x="120" y="50">Qabul qiluvchi MAC</text>
+      <rect x="220" y="15" width="200" height="56" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/><text x="320" y="50">Jo'natuvchi MAC</text>
+      <rect x="420" y="15" width="110" height="56" fill="#f7f9fc" stroke="#d5dbe6" stroke-width="2"/><text x="475" y="50">Tur</text>
+      <rect x="530" y="15" width="460" height="56" fill="#fff4e0" stroke="#d97706" stroke-width="2"/><text x="760" y="50">Ma'lumot (IP paket)</text>
+      <rect x="990" y="15" width="110" height="56" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/><text x="1045" y="50">FCS</text>
+    </g>
+  </svg>
+  <div class="box" style="border-color:#5b6478">Eski WAN: <b>X.25, Frame Relay, ATM</b> — shahar va mamlakatlararo tarmoqlar uchun edi; bugun o'rnini optika va MPLS egallagan.</div>
+  <div class="n">21</div>
+</section>
+
+<!-- 22 -->
+<section class="s"><div class="bar"></div>
+  <h2>Xulosa: 3 ta asosiy fikr</h2>
+  <div class="grid3" style="margin-top:30px">
+    <div class="card"><h3>1</h3><p style="font-size:25px">Tarmoq = oxirgi qurilmalar + oraliq qurilmalar + muhit + standartlar</p></div>
+    <div class="card"><h3>2</h3><p style="font-size:25px">OSI — 7 sath, TCP/IP — 4 sath; har sathning vazifasi, birligi va manzili bor</p></div>
+    <div class="card"><h3>3</h3><p style="font-size:25px">Jo'natishda ma'lumot o'raladi (inkapsulyatsiya), qabul qilishda ochiladi</p></div>
+  </div>
+  <div class="n">22</div>
+</section>
+
+<!-- 23-25 final questions -->
+<section class="s q">
+  <span class="tag">Test savoli 1</span>
+  <h2 style="margin-top:14px">Switch qaysi manzil bo'yicha ishlaydi?</h2>
+  <div class="opt">A) IP manzil</div>
+  <div class="opt">B) MAC manzil</div>
+  <div class="opt">C) Port</div>
+  <div class="opt">D) DNS nomi</div>
+  <div class="n">23</div>
+</section>
+<section class="s q">
+  <span class="tag">Test savoli 2</span>
+  <h2 style="margin-top:14px">IEEE 802.11 standarti qaysi texnologiya?</h2>
+  <div class="opt">A) Ethernet</div>
+  <div class="opt">B) Wi-Fi</div>
+  <div class="opt">C) Bluetooth</div>
+  <div class="opt">D) ATM</div>
+  <div class="n">24</div>
+</section>
+<section class="s q">
+  <span class="tag">Test savoli 3</span>
+  <h2 style="margin-top:14px">HTTP protokoli TCP/IP modelining qaysi sathida?</h2>
+  <div class="opt">A) Amaliy</div>
+  <div class="opt">B) Transport</div>
+  <div class="opt">C) Internet</div>
+  <div class="opt">D) Tarmoqqa kirish</div>
+  <div class="n">25</div>
+</section>
+
+<!-- 26 -->
+<section class="s"><div class="bar"></div>
+  <h2>Uy vazifasi va keyingi dars</h2>
+  <ul>
+    <li><b>Cisco Packet Tracer</b>ni o'rnating va ishga tushirib ko'ring</li>
+    <li>LMS'da 1–3-hafta ma'ruzalarini o'qing (OSI va TCP/IP — 3-hafta)</li>
+    <li>12-hafta testi <b>12-dekabr</b>da ochiladi</li>
+  </ul>
+  <div class="box" style="margin-top:40px;font-size:30px">Keyingi dars: <b>juma, 11-dekabr, 13:00</b> — 1-amaliy:<br>Packet Tracer'da birinchi tarmoq va bugungi sathlarni ko'z bilan ko'rish.</div>
+  <div class="n">26</div>
+</section>
+
+</body>
+</html>

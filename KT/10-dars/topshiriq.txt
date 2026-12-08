@@ -1,0 +1,5 @@
+10-Amaliyot ishi
+Mavzu: Tarmoq serverining ishlash prinsiplari. Kichik korxona tarmog‘ini loyihalash.
+Topshiriq:
+1. Har bir talaba Cisco Packet Tracer’da o‘z familiyasi bilan nomlangan marshrutizator (masalan, R-Karimov), kommutator, DHCP va DNS server, Web server va 2 ta kompyuterdan iborat kichik korxona tarmog‘ini yig‘ishi, o‘z IP manzillar rejasini tuzishi (tarmoq – 192.168.N.0/24, N – jurnaldagi tartib raqami, masalan, 7-talaba uchun 192.168.7.0/24; marshrutizator – .1, DHCP va DNS server – .2, Web server – .3) va kompyuterlarga IP manzil DHCP orqali avtomatik berilishini (havza .10 – .100) ipconfig /all va ipconfig /renew buyruqlari bilan tekshirib, natijasi bilan ko‘rsatib o‘tishi kerak.
+2. Har bir talaba Web serverda index.html sahifasiga o‘z F.I.Sh. va guruhini yozishi, DNS serverda o‘z familiyasi bilan domen nomini (masalan, www.karimov.uz) Web serverga bog‘lashi, kompyuterlardan brauzer orqali sahifani IP manzil va domen nomi bilan ochib, ping buyrug‘i bilan marshrutizator, serverlar va domen nomiga ulanishni tekshirib, natijasi bilan ko‘rsatib o‘tishi kerak.
