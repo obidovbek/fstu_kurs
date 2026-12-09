@@ -45,7 +45,7 @@
 
 | # | O'zbek guruh | D7, D5, D3 | Dars | Mavzu | Dasturdan | LMS manba (`MB/`) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | vaqti yo'q | vaqti yo'q | 1-ma'ruza | MB asoslari, arxitektura, ER-model, relyatsion model va kalitlar, normallashtirish (1NF–BCNF) | M1–M4 | 1–4-dars ma'ruzalari |
+| 1 | Pa 10.12 15:20 (1-amaliy bilan birga) | vaqti yo'q | 1-ma'ruza | MB asoslari, arxitektura, ER-model, relyatsion model va kalitlar, normallashtirish (1NF–BCNF) | M1–M4 | 1–4-dars ma'ruzalari |
 | 2 | Pa 10.12 15:20 | Du 14.12 15:20 | 1-amaliy | MBBT o'rnatish + o'z predmet sohasi bo'yicha ER-diagramma (draw.io) | A1, A2 | 1-, 2-amaliy |
 | 3 | Sha 12.12 14:10 | Se 15.12 13:00 | 2-amaliy | Jadvallar: CREATE/ALTER, cheklovlar (PK, FK, UNIQUE, NOT NULL, CHECK), INSERT/UPDATE/DELETE | A3 | 3-amaliy |
 | 4 | Du 14.12 14:10 | Cho 16.12 16:30 | 3-amaliy | SELECT: WHERE, AND/OR/NOT, IN, BETWEEN, LIKE, ORDER BY, agregat funksiyalar, GROUP BY / HAVING | A4 | 4-amaliy |
@@ -69,5 +69,5 @@ D-guruhlarda tartib boshqacha: 2-ma'ruza 14.12 da, 1-amaliydan keyinoq keladi.
 ## Ochiq savollar
 
 1. D7, D5, D3 guruhlarda dars rus tilidami? (Kurs 36 rus tilida.) Shunday bo'lsa MB materiallari ikki tilda tayyorlanadi.
-2. MB 1-ma'ruza qachon? LMS'da BBB bor (23044), lekin vaqti belgilanmagan.
+2. ~~MB 1-ma'ruza qachon?~~ 2026-12-09: o'tmay qolgan, 10.12 da 1-amaliy bilan bir kunda; materiallar alohida (`MB/onlayn/1-maruza/`, `MB/onlayn/1-amaliy/`).
 3. MB namoyishi: PostgreSQL yoki MySQL?

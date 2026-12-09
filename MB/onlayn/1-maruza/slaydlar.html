@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>MB 1-ma'ruza — slaydlar</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --ink:#1d2433; --muted:#5b6478; --accent:#0f766e; --warn:#d97706; --soft:#e8f5f3; --line:#d5dbe6; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#fff; color:var(--ink); font-family:"Segoe UI", Arial, sans-serif; }
+  .s { width:1280px; height:720px; padding:56px 72px 64px; position:relative; page-break-after:always; overflow:hidden; }
+  .s:last-child { page-break-after:auto; }
+  .s::after { content: "Ma'lumotlar bazasi · 1-ma'ruza"; position:absolute; left:72px; bottom:24px; font-size:16px; color:var(--muted); }
+  .n { position:absolute; right:72px; bottom:22px; font-size:16px; color:var(--muted); }
+  .bar { position:absolute; left:0; top:0; width:12px; height:100%; background:var(--accent); }
+  h1 { font-size:46px; margin:0 0 20px; line-height:1.15; }
+  h2 { font-size:38px; margin:0 0 26px; color:var(--accent); }
+  p, li { font-size:27px; line-height:1.4; }
+  .small { font-size:21px; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:23px; }
+  th { background:var(--accent); color:#fff; text-align:left; padding:9px 14px; }
+  td { border-bottom:1px solid var(--line); padding:8px 14px; vertical-align:top; }
+  td.w { color:#b91c1c; font-weight:700; }
+  tr:nth-child(even) td { background:#f7f9fc; }
+  .box { background:var(--soft); border-left:6px solid var(--accent); padding:16px 22px; border-radius:6px; font-size:25px; }
+  .box.sm { font-size:21px; padding:10px 16px; }
+  .warn-box { background:#fff4e5; border-left-color:var(--warn); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:34px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:26px; }
+  .card { border:2px solid var(--line); border-radius:12px; padding:18px 22px; }
+  .card h3 { margin:0 0 8px; font-size:27px; }
+  .card p { font-size:22px; margin:0; }
+  .title { background:linear-gradient(135deg,#0f766e,#134e4a); color:#fff; }
+  .title::after { color:#ccfbf1; } .title .n { color:#ccfbf1; }
+  .q { background:#fffaf0; } .q h2 { color:var(--warn); }
+  .q .opt { font-size:32px; margin:14px 0; padding:12px 22px; border:2px solid #f1d8a8; border-radius:10px; background:#fff; }
+  .tag { display:inline-block; padding:3px 12px; border-radius:20px; background:var(--soft); color:var(--accent); font-size:20px; font-weight:600; }
+  code { font-family:Consolas, monospace; background:#eef1f6; padding:0 6px; border-radius:4px; font-size:.92em; }
+  pre { font-family:Consolas, monospace; font-size:24px; background:#1f2937; color:#e5e7eb; padding:16px 20px; border-radius:10px; margin:0 0 16px; line-height:1.35; }
+  .vgrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px 26px; }
+  .v { font-size:19.5px; padding:5px 0; border-bottom:1px solid var(--line); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .v b { display:inline-block; width:34px; color:var(--accent); }
+  .ved td { font-size:22px; } td.r { background:#fde2e2 !important; color:#991b1b; }
+  sub { font-size:.65em; }
+  svg text { font-family:"Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<!-- 1 -->
+<section class="s title">
+  <div style="margin-top:140px">
+    <div style="font-size:26px;opacity:.85">Ma'lumotlar bazasi · 1-ma'ruza</div>
+    <h1 style="font-size:60px;margin-top:16px">MB asoslari, relyatsion model<br>va normallashtirish</h1>
+    <p style="font-size:26px;opacity:.9">Onlayn dars · 10-dekabr 2026</p></div>
+  <div class="n">1</div>
+</section>
+<!-- 2 -->
+<section class="s "><div class="bar"></div>
+  <h2>9 ta jonli dars rejasi</h2>
+  <table>
+    <tr><th>Sana</th><th>Dars</th><th>Mavzu</th></tr>
+    <tr><td><b>Pa 10.12</b></td><td><b>1-ma'ruza</b></td><td><b>MB asoslari, relyatsion model, normallashtirish (hozir)</b></td></tr>
+    <tr><td>Pa 10.12</td><td>1-amaliy</td><td>MBBT o'rnatish va ER-diagramma (ma'ruzadan keyin)</td></tr>
+    <tr><td>Sha 12.12</td><td>2-amaliy</td><td>Jadvallar: CREATE, cheklovlar, INSERT/UPDATE/DELETE</td></tr>
+    <tr><td>Du 14.12</td><td>3-amaliy</td><td>SELECT: WHERE, ORDER BY, agregat, GROUP BY</td></tr>
+    <tr><td>Se 15.12</td><td>4-amaliy</td><td>JOIN, ichki so'rov, VIEW, indeks</td></tr>
+    <tr><td>Sha 19.12</td><td>2-ma'ruza</td><td>SQL tili, JOIN, so'rov rejasi va indekslar</td></tr>
+    <tr><td>Du 21.12</td><td>3-ma'ruza</td><td>Tranzaksiya, xavfsizlik, NoSQL + yakuniyga tayyorgarlik</td></tr>
+    <tr><td>Se 22.12</td><td>5-amaliy</td><td>Tranzaksiya, rollar, trigger, backup</td></tr>
+    <tr><td>Pa 24.12</td><td>6-amaliy</td><td>NoSQL, JSONB, analitika + mini-loyiha himoyasi</td></tr>
+  </table>
+  <p class="small" style="margin-top:14px">Baholash: joriy 30 (testlar + amaliy topshiriqlar) · oraliq 20 · yakuniy 50</p>
+  <div class="n">2</div>
+</section>
+<!-- 3 -->
+<section class="s "><div class="bar"></div>
+  <h2>Bugun nimani bilib olamiz</h2>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><h3>1. MB va MBBT</h3><p>Nega Excel yetmaydi, MBBT nima qiladi, arxitektura va modellar</p></div>
+    <div class="card"><h3>2. Relyatsion model</h3><p>Jadval tili, relyatsion algebra, kalitlar va yaxlitlik</p></div>
+    <div class="card"><h3>3. Normallashtirish</h3><p>"Yomon" jadvalni 1NF → 2NF → 3NF → BCNF bo'yicha bo'lish</p></div>
+  </div>
+  <div class="box" style="margin-top:34px">Amaliyotda bugungi natijani — <b>to'g'ri bo'lingan jadvallarni</b> — ER-diagramma qilib chizamiz.</div>
+  <p class="small" style="margin-top:22px">Dars yozib olinmoqda — keyin LMS'da ko'rish mumkin.</p>
+  <div class="n">3</div>
+</section>
+<!-- 4 -->
+<section class="s q">
+  <span class="tag">So'rovnoma</span>
+  <h2 style="margin-top:14px">Ma'lumotlar bazasi bilan qanchalik tanishsiz?</h2>
+  <div class="opt">A) SQL so'rov yozganman</div>
+  <div class="opt">B) Faqat Excel jadvallari</div>
+  <div class="opt">C) Umuman ishlamaganman</div>
+  <div class="n">4</div>
+</section>
+<!-- 5 -->
+<section class="s "><div class="bar"></div>
+  <h2>Asosiy tushunchalar</h2>
+  <table>
+    <tr><th>Tushuncha</th><th>Ta'rif</th><th>Misol</th></tr>
+    <tr><td><b>Ma'lumot</b></td><td>hodisani ifodalovchi belgilar</td><td>"86", "Karimov", "MB"</td></tr>
+    <tr><td><b>Axborot</b></td><td>ma'lumotning ma'nosi, inson uchun</td><td>"Karimov MB'dan 86 ball oldi"</td></tr>
+    <tr><td><b>Tizimlashtirilgan</b></td><td>aniq qolipga tushadi</td><td>jadval, ro'yxat</td></tr>
+    <tr><td><b>Tizimlashtirilmagan</b></td><td>qolipsiz</td><td>matn, rasm, ovoz</td></tr>
+    <tr><td><b>Axborot tizimi</b></td><td>axborotni yig'ish, saqlash, qayta ishlash, uzatish: MB + dastur + odamlar</td><td>LMS, Hemis, bank</td></tr>
+  </table>
+  <div class="box" style="margin-top:22px">MB — axborot tizimining yuragi: LMS'ning sahifasi o'zgarsa ham, baholar bazada qoladi.</div>
+  <div class="n">5</div>
+</section>
+<!-- 6 -->
+<section class="s "><div class="bar"></div>
+  <h2>Nega Excel yoki fayl yetmaydi?</h2>
+  <div class="box"><b>Ma'lumotlar bazasi</b> — bitta predmet sohaga oid, tizimlashtirilgan va o'zaro bog'langan ma'lumotlar to'plami.</div>
+  <table style="margin-top:22px">
+    <tr><th>Muammo</th><th>Excel / fayllar</th><th>Ma'lumotlar bazasi</th></tr>
+    <tr><td>Takrorlanish</td><td>bir talaba 10 ta faylda, har birida boshqacha</td><td>bir joyda, qolganlari havola</td></tr>
+    <tr><td>Xato ma'lumot</td><td>ballga "yuz" yoki 150 yozish mumkin</td><td>turlar va cheklovlar (0–100)</td></tr>
+    <tr><td>Bir vaqtda ishlash</td><td>fayl "band", oxirgi saqlagan yutadi</td><td>minglab foydalanuvchi, tranzaksiya</td></tr>
+    <tr><td>Ruxsat</td><td>fayl ochildi — hammasi ko'rinadi</td><td>kimga nima — rollar</td></tr>
+    <tr><td>Hajm va qidiruv</td><td>1 mln qatorda qotadi</td><td>SQL + indeks, millisekundlarda</td></tr>
+  </table>
+  <div class="n">6</div>
+</section>
+<!-- 7 -->
+<section class="s "><div class="bar"></div>
+  <h2>MBBT — ma'lumotlar bazasini boshqarish tizimi</h2>
+  <div class="box"><b>Ma'lumotlar bazasini boshqarish tizimi</b> — ma'lumotni saqlaydigan, himoya qiladigan va SQL so'rovlariga javob beradigan server-dastur.</div>
+  <div class="grid3" style="margin-top:30px">
+    <div class="card"><h3>PostgreSQL</h3><p>Bepul, kuchli. <b>Bizning darslarda.</b></p></div>
+    <div class="card"><h3>MySQL</h3><p>Bepul, veb-saytlarda ko'p. Ruxsat etiladi.</p></div>
+    <div class="card"><h3>Oracle, MS SQL</h3><p>Pullik, banklar va yirik korxonalarda.</p></div>
+  </div>
+  <p style="margin-top:26px">Yana: <b>SQLite</b> — telefoningizdagi har bir ilova ichida bor (Telegram ham).</p>
+  <div class="n">7</div>
+</section>
+<!-- 8 -->
+<section class="s "><div class="bar"></div>
+  <h2>MBBT nima qiladi — 6 vazifa</h2>
+  <table>
+    <tr><th>Vazifa</th><th>Ma'nosi</th><th>SQL'da</th></tr>
+    <tr><td><b>Ta'riflash</b></td><td>jadvallar, turlar, cheklovlar yaratish</td><td><code>CREATE TABLE</code> (DDL)</td></tr>
+    <tr><td><b>Ishlov berish</b></td><td>qo'shish, o'zgartirish, o'chirish, qidirish</td><td><code>INSERT, UPDATE, SELECT</code> (DML)</td></tr>
+    <tr><td><b>Yaxlitlik</b></td><td>noto'g'ri ma'lumotni kiritmaslik</td><td><code>CHECK, FOREIGN KEY</code></td></tr>
+    <tr><td><b>Xavfsizlik</b></td><td>kimga nima ruxsat</td><td><code>GRANT, REVOKE</code> (DCL)</td></tr>
+    <tr><td><b>Bir vaqtda ishlash</b></td><td>tranzaksiyalar, qulflar</td><td><code>BEGIN … COMMIT</code></td></tr>
+    <tr><td><b>Tiklash</b></td><td>zaxira nusxa, nosozlikdan keyin tiklash</td><td><code>pg_dump</code>, jurnal</td></tr>
+  </table>
+  <p class="small" style="margin-top:14px">Bu vazifalarning har biri keyingi amaliyotlardan birida qo'lda bajariladi.</p>
+  <div class="n">8</div>
+</section>
+<!-- 9 -->
+<section class="s "><div class="bar"></div>
+  <h2>Server va mijoz</h2>
+  <svg width="1130" height="300" viewBox="0 0 1130 300">
+    <g font-size="22" text-anchor="middle">
+      <rect x="30" y="60" width="300" height="150" rx="14" fill="#e6f4f1" stroke="#0f766e" stroke-width="2.5"/>
+      <text x="180" y="110" font-weight="700" font-size="26">Mijoz</text>
+      <text x="180" y="145">pgAdmin · DBeaver · psql</text>
+      <text x="180" y="178" font-size="18" fill="#5b6478">siz SQL yozadigan oyna</text>
+      <rect x="800" y="60" width="300" height="150" rx="14" fill="#fdf3e7" stroke="#b45309" stroke-width="2.5"/>
+      <text x="950" y="110" font-weight="700" font-size="26">Server</text>
+      <text x="950" y="145">PostgreSQL · port 5432</text>
+      <text x="950" y="178" font-size="18" fill="#5b6478">fonda ishlaydi, ma'lumot diskda</text>
+      <line x1="330" y1="115" x2="792" y2="115" stroke="#1d2433" stroke-width="3" marker-end="url(#ar)"/>
+      <line x1="800" y1="160" x2="338" y2="160" stroke="#1d2433" stroke-width="3" marker-end="url(#ar)"/>
+      <text x="565" y="100">SQL so'rov: SELECT …</text>
+      <text x="565" y="192">natija: jadval</text>
+    </g>
+    <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1d2433"/></marker></defs>
+  </svg>
+  <div class="box">Telegram ilovasi — mijoz, Telegram serverlari — server. Bugun ikkalasi <b>sizning kompyuteringizda</b>.</div>
+  <div class="n">9</div>
+</section>
+<!-- 10 -->
+<section class="s "><div class="bar"></div>
+  <h2>Uch sathli arxitektura (ANSI/SPARC)</h2>
+  <div class="grid2" style="grid-template-columns:1.15fr 1fr">
+    <svg width="610" height="400" viewBox="0 0 610 400">
+      <g font-size="21" text-anchor="middle">
+        <rect x="10" y="10" width="180" height="80" rx="10" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/><text x="100" y="47">Talaba</text><text x="100" y="73" font-size="16" fill="#5b6478">o'z baholari</text>
+        <rect x="215" y="10" width="180" height="80" rx="10" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/><text x="305" y="47">Dekanat</text><text x="305" y="73" font-size="16" fill="#5b6478">guruh ro'yxati</text>
+        <rect x="420" y="10" width="180" height="80" rx="10" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/><text x="510" y="47">Buxgalteriya</text><text x="510" y="73" font-size="16" fill="#5b6478">kontrakt</text>
+        <rect x="60" y="160" width="490" height="80" rx="10" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/><text x="305" y="196" font-weight="700">Konseptual sath</text><text x="305" y="222" font-size="17" fill="#5b6478">butun baza: jadvallar, aloqalar, cheklovlar</text>
+        <rect x="60" y="310" width="490" height="80" rx="10" fill="#eef1f6" stroke="#5b6478" stroke-width="2"/><text x="305" y="346" font-weight="700">Ichki (fizik) sath</text><text x="305" y="372" font-size="17" fill="#5b6478">diskdagi fayllar, indekslar</text>
+        <g stroke="#1d2433" stroke-width="2.5"><line x1="100" y1="90" x2="200" y2="160"/><line x1="305" y1="90" x2="305" y2="160"/><line x1="510" y1="90" x2="410" y2="160"/><line x1="305" y1="240" x2="305" y2="310"/></g>
+      </g>
+      <text x="0" y="128" font-size="17" fill="#0f766e" font-weight="700">Tashqi sath</text>
+    </svg>
+    <div>
+      <div class="card" style="margin-bottom:16px"><h3>Mantiqiy mustaqillik</h3><p>Jadvalga ustun qo'shildi — talabaning ilovasi o'zgarmaydi.</p></div>
+      <div class="card" style="margin-bottom:16px"><h3>Fizik mustaqillik</h3><p>Baza boshqa diskka ko'chdi — SQL so'rovlar o'zgarmaydi.</p></div>
+      <p style="font-size:21px;margin:0"><b>Pog'onalar:</b> 1 — lokal (SQLite) · 2 — mijoz-server (pgAdmin ↔ PostgreSQL) · 3 — brauzer ↔ veb-server ↔ MB (LMS)</p>
+    </div>
+  </div>
+  <div class="n">10</div>
+</section>
+<!-- 11 -->
+<section class="s "><div class="bar"></div>
+  <h2>MB turlari (tasnif)</h2>
+  <table>
+    <tr><th>Belgi</th><th>Turlari</th><th>Misol</th></tr>
+    <tr><td><b>Model bo'yicha</b></td><td>ierarxik · tarmoq · <b>relyatsion</b> · NoSQL</td><td>PostgreSQL — relyatsion</td></tr>
+    <tr><td><b>Saqlash joyi</b></td><td>markazlashgan · taqsimlangan</td><td>bitta server · bank filiallari bo'ylab</td></tr>
+    <tr><td><b>Kirish usuli</b></td><td>lokal · tarmoq orqali</td><td>telefondagi SQLite · LMS</td></tr>
+    <tr><td><b>Ma'lumot turi</b></td><td>faktografik (aniq faktlar) · hujjatli</td><td>kadrlar bazasi · kutubxona katalogi</td></tr>
+  </table>
+  <div class="n">11</div>
+</section>
+<!-- 12 -->
+<section class="s "><div class="bar"></div>
+  <h2>Ma'lumot modellari</h2>
+  <div class="grid2" style="gap:24px">
+    <div class="card"><h3>Ierarxik (daraxt)</h3><p>Har elementning bitta "otasi". Papkalar, Windows reestri. 1960-yillar, IBM IMS.</p></div>
+    <div class="card"><h3>Tarmoq (graf)</h3><p>Element bir nechta "ota"ga ulanadi. Murakkab, bugun kam.</p></div>
+    <div class="card" style="border-color:#0f766e;background:#e8f5f3"><h3>Relyatsion (jadvallar) ★</h3><p>1970, E. Codd. Jadvallar + SQL. PostgreSQL, MySQL, Oracle — <b>bugungi asosiy model, bizning fan</b>.</p></div>
+    <div class="card"><h3>NoSQL</h3><p>Hujjat (MongoDB), kalit–qiymat (Redis), graf. Ijtimoiy tarmoqlar, katta ma'lumot — 6-amaliyotda.</p></div>
+  </div>
+  <div class="box" style="margin-top:24px">Modellashtirish bosqichlari: <b>konseptual</b> (ER, MBBTsiz) → <b>mantiqiy</b> (jadvallar, kalitlar) → <b>fizik</b> (aniq MBBT, turlar, indekslar).</div>
+  <div class="n">12</div>
+</section>
+<!-- 13 -->
+<section class="s q">
+  <span class="tag">So'rovnoma 1</span>
+  <h2 style="margin-top:14px">Ma'lumotlarni o'zaro bog'langan jadvallarda saqlaydigan model?</h2>
+  <div class="opt">A) Ierarxik</div>
+  <div class="opt">B) Tarmoq</div>
+  <div class="opt">C) Relyatsion</div>
+  <div class="opt">D) Kalit–qiymat</div>
+  <div class="n">13</div>
+</section>
+<!-- 14 -->
+<section class="s "><div class="bar"></div>
+  <h2>Relyatsion model: jadval tili</h2>
+  <div class="grid2" style="grid-template-columns:1.2fr 1fr;gap:30px">
+    <div>
+      <p style="margin:0 0 8px;font-size:22px;color:#5b6478">Relyatsiya <b>Talaba</b></p>
+      <table>
+        <tr><th>talaba_id</th><th>familiya</th><th>ism</th><th>guruh_id</th></tr>
+        <tr><td>1</td><td>Karimov</td><td>Aziz</td><td>7</td></tr>
+        <tr style="outline:3px solid #b45309"><td>2</td><td>Aliyeva</td><td>Nilufar</td><td>7</td></tr>
+        <tr><td>3</td><td>Toshev</td><td>Bobur</td><td>9</td></tr>
+      </table>
+      <p class="small" style="margin-top:10px">Qatorlar tartibi muhim emas · ikki bir xil qator bo'lmaydi · har katakda bitta qiymat</p>
+    </div>
+    <table>
+      <tr><th>Nazariyada</th><th>Amalda</th></tr>
+      <tr><td><b>Relyatsiya</b></td><td>jadval</td></tr>
+      <tr><td><b>Kortej</b></td><td>qator, yozuv</td></tr>
+      <tr><td><b>Atribut</b></td><td>ustun, maydon</td></tr>
+      <tr><td><b>Domen</b></td><td>ruxsat etilgan qiymatlar (ball: 0–100)</td></tr>
+      <tr><td><b>Daraja</b></td><td>ustunlar soni (4)</td></tr>
+      <tr><td><b>Quvvat</b></td><td>qatorlar soni (3)</td></tr>
+    </table>
+  </div>
+  <div class="n">14</div>
+</section>
+<!-- 15 -->
+<section class="s "><div class="bar"></div>
+  <h2>Relyatsion algebra — jadvallar ustida amallar</h2>
+  <table>
+    <tr><th>Amal</th><th>Belgi</th><th>Nima qiladi</th><th>SQL'da</th></tr>
+    <tr><td><b>Tanlash</b></td><td>σ<sub>ball&gt;80</sub>(Baho)</td><td>shartga mos <b>qatorlar</b></td><td><code>WHERE</code></td></tr>
+    <tr><td><b>Proyeksiya</b></td><td>π<sub>familiya</sub>(Talaba)</td><td>kerakli <b>ustunlar</b></td><td><code>SELECT familiya</code></td></tr>
+    <tr><td><b>Birlashtirish</b></td><td>Talaba ⋈ Guruh</td><td>mos qatorlarni ulash</td><td><code>JOIN</code></td></tr>
+    <tr><td><b>Birlashma · kesishma · ayirma</b></td><td>∪ · ∩ · −</td><td>to'plam amallari</td><td><code>UNION · INTERSECT · EXCEPT</code></td></tr>
+    <tr><td><b>Dekart ko'paytma</b></td><td>×</td><td>har qator har qator bilan</td><td><code>CROSS JOIN</code></td></tr>
+  </table>
+  <div class="box" style="margin-top:22px">Har bir SQL so'rov — shu amallar ketma-ketligi. 3–4-amaliyotda SELECT va JOIN bilan qo'lda bajaramiz.</div>
+  <div class="n">15</div>
+</section>
+<!-- 16 -->
+<section class="s "><div class="bar"></div>
+  <h2>Kalitlar</h2>
+  <p style="margin:0 0 12px;font-size:22px">Talaba(<u>talaba_id</u>, pasport, familiya, telefon, guruh_id)</p>
+  <table>
+    <tr><th>Kalit</th><th>Ma'nosi</th><th>Misol</th></tr>
+    <tr><td><b>Super kalit</b></td><td>qatorni yagona aniqlaydigan istalgan ustunlar to'plami</td><td>{talaba_id, familiya}</td></tr>
+    <tr><td><b>Potensial (nomzod)</b></td><td>minimal super kalit — bittasini olib tashlab bo'lmaydi</td><td>talaba_id · pasport</td></tr>
+    <tr><td><b>Birlamchi (PK)</b></td><td>nomzodlardan tanlangani</td><td>talaba_id</td></tr>
+    <tr><td><b>Alternativ</b></td><td>tanlanmay qolgan nomzod</td><td>pasport</td></tr>
+    <tr><td><b>Tashqi (FK)</b></td><td>boshqa jadval PK'siga havola</td><td>guruh_id → Guruh</td></tr>
+    <tr><td><b>Tarkibiy</b></td><td>bir nechta ustundan iborat kalit</td><td>(talaba_id, fan_id)</td></tr>
+  </table>
+  <div class="box" style="margin-top:16px;font-size:22px"><b>Yaxlitlik:</b> PK — bo'sh (NULL) emas va takrorlanmaydi · FK — faqat mavjud qiymat (yo'q guruhga talaba yozilmaydi)</div>
+  <div class="n">16</div>
+</section>
+<!-- 17 -->
+<section class="s q">
+  <span class="tag">So'rovnoma 2</span>
+  <h2 style="margin-top:14px">talaba_id — PK. Pasport raqami ham har talabada yagona. Pasport qanday kalit?</h2>
+  <div class="opt">A) Tashqi kalit</div>
+  <div class="opt">B) Alternativ kalit</div>
+  <div class="opt">C) Tarkibiy kalit</div>
+  <div class="opt">D) Kalit emas</div>
+  <div class="n">17</div>
+</section>
+<!-- 18 -->
+<section class="s "><div class="bar"></div>
+  <h2>Bitta "katta" jadval — Excel'dagi vedomost</h2>
+  <table class="ved">
+    <tr><th>talaba</th><th>guruh</th><th>fakultet</th><th>dekan</th><th>fan</th><th>kredit</th><th>ball</th></tr>
+    <tr><td>Karimov A.</td><td>D7-24</td><td>AT</td><td>Rahimov</td><td>MB</td><td>6</td><td>86</td></tr>
+    <tr><td class="r">Karimov A.</td><td class="r">D7-24</td><td class="r">AT</td><td class="r">Rahimov</td><td>KT</td><td>6</td><td>72</td></tr>
+    <tr><td>Aliyeva N.</td><td class="r">D7-24</td><td class="r">AT</td><td class="r">Rahimov</td><td class="r">MB</td><td class="r">6</td><td>91</td></tr>
+    <tr><td>Toshev B.</td><td>K3-24</td><td>KI</td><td>Yusupov</td><td class="r">MB</td><td class="r">6</td><td>64</td></tr>
+  </table>
+  <div class="box" style="margin-top:26px">Qizil kataklar — <b>takrorlangan ma'lumot</b>. 500 talaba × 10 fan = 5000 qatorda dekan nomi 5000 marta.</div>
+  <p style="margin-top:20px">Kalit: <b>(talaba, fan)</b> — shu juftlik bitta qatorni aniqlaydi.</p>
+  <div class="n">18</div>
+</section>
+<!-- 19 -->
+<section class="s "><div class="bar"></div>
+  <h2>Takrorlanish → 3 ta anomaliya</h2>
+  <div class="grid3" style="margin-top:10px">
+    <div class="card"><h3>➕ Qo'shish</h3><p>Yangi fan ochildi, hali hech kim o'qimaydi — <b>qo'shib bo'lmaydi</b>: talaba ustuni bo'sh qoladi, kalit esa (talaba, fan).</p></div>
+    <div class="card"><h3>✏️ O'zgartirish</h3><p>AT dekani almashdi — <b>yuzlab qatorni</b> o'zgartirish kerak. Bittasi qolib ketsa, bazada ikki xil dekan.</p></div>
+    <div class="card"><h3>🗑 O'chirish</h3><p>Toshev o'qishdan ketdi, qatorini o'chirdik — KI fakulteti va dekani haqidagi <b>yagona ma'lumot ham yo'qoldi</b>.</p></div>
+  </div>
+  <div class="box" style="margin-top:34px"><b>Normallashtirish</b> — jadvalni qoidalar bo'yicha kichik jadvallarga bo'lib, takrorlanish va anomaliyalarni yo'qotish.</div>
+  <div class="n">19</div>
+</section>
+<!-- 20 -->
+<section class="s "><div class="bar"></div>
+  <h2>Funksional bog'liqlik (FB)</h2>
+  <div class="box"><b>X → Y</b>: X ning qiymatini bilsangiz, Y ning qiymati bir xil aniqlanadi. X — <b>determinant</b>.</div>
+  <table style="margin-top:22px">
+    <tr><th>Turi</th><th>Ma'nosi</th><th>Vedomostda</th></tr>
+    <tr><td><b>To'liq</b></td><td>butun kalitga bog'liq</td><td>(talaba, fan) → ball</td></tr>
+    <tr><td><b>Qisman</b></td><td>tarkibiy kalitning <b>bir qismiga</b> bog'liq</td><td>(talaba, fan) → kredit, chunki fan → kredit</td></tr>
+    <tr><td><b>Tranzit</b></td><td>boshqa kalit bo'lmagan ustun <b>orqali</b></td><td>talaba → guruh → fakultet → dekan</td></tr>
+  </table>
+  <p style="margin-top:18px;font-size:24px">Normallashtirish = qisman va tranzit bog'liqliklarni alohida jadvallarga chiqarish.</p>
+  <div class="n">20</div>
+</section>
+<!-- 21 -->
+<section class="s "><div class="bar"></div>
+  <h2>1NF — har katakda bitta qiymat</h2>
+  <div class="grid2" style="gap:30px">
+    <div><p style="margin:0 0 8px;color:#b91c1c;font-weight:700">❌ 1NF emas</p>
+      <table><tr><th>talaba</th><th>telefonlar</th><th>fanlar</th></tr>
+      <tr><td>Karimov</td><td class="r">90 111 22 33, 91 444 55 66</td><td class="r">MB, KT</td></tr></table></div>
+    <div><p style="margin:0 0 8px;color:#0f766e;font-weight:700">✅ 1NF</p>
+      <table><tr><th>talaba</th><th>telefon</th></tr>
+      <tr><td>Karimov</td><td>90 111 22 33</td></tr><tr><td>Karimov</td><td>91 444 55 66</td></tr></table>
+      <table style="margin-top:12px"><tr><th>talaba</th><th>fan</th></tr>
+      <tr><td>Karimov</td><td>MB</td></tr><tr><td>Karimov</td><td>KT</td></tr></table></div>
+  </div>
+  <div class="box" style="margin-top:22px">Qoida: <b>atomar</b> qiymatlar, takroriy guruhlar yo'q (telefon1, telefon2, telefon3 ustunlari ham yomon).</div>
+  <div class="n">21</div>
+</section>
+<!-- 22 -->
+<section class="s "><div class="bar"></div>
+  <h2>2NF — butun kalitga bog'liq</h2>
+  <p style="margin:0 0 10px;font-size:23px">Baho(<u>talaba_id, fan_id</u>, ball, familiya, fan_nomi, kredit) — kalit tarkibiy</p>
+  <div class="grid2" style="gap:30px">
+    <table><tr><th>Ustun</th><th>Nimaga bog'liq</th></tr>
+      <tr><td>ball</td><td>(talaba_id, fan_id) ✅</td></tr>
+      <tr><td class="r">familiya</td><td class="r">faqat talaba_id ❌</td></tr>
+      <tr><td class="r">fan_nomi, kredit</td><td class="r">faqat fan_id ❌</td></tr></table>
+    <div><p style="margin:0 0 8px;color:#0f766e;font-weight:700">✅ 2NF: 3 ta jadval</p>
+      <p style="font-size:23px;margin:4px 0">Baho(<u>talaba_id, fan_id</u>, ball)</p>
+      <p style="font-size:23px;margin:4px 0">Talaba(<u>talaba_id</u>, familiya)</p>
+      <p style="font-size:23px;margin:4px 0">Fan(<u>fan_id</u>, fan_nomi, kredit)</p></div>
+  </div>
+  <div class="box" style="margin-top:22px">Kalit bitta ustundan iborat bo'lsa, 1NF'dagi jadval avtomatik 2NF'da bo'ladi.</div>
+  <div class="n">22</div>
+</section>
+<!-- 23 -->
+<section class="s "><div class="bar"></div>
+  <h2>3NF — tranzit bog'liqlik yo'q</h2>
+  <p style="margin:0 0 10px;font-size:23px">Talaba(<u>talaba_id</u>, familiya, guruh, fakultet, dekan)</p>
+  <div class="box" style="font-size:24px">talaba_id → guruh → fakultet → dekan &nbsp; — dekan talabaga emas, <b>fakultetga</b> bog'liq</div>
+  <div class="grid3" style="margin-top:22px">
+    <div class="card"><h3>Talaba</h3><p><u>talaba_id</u>, familiya, guruh_id</p></div>
+    <div class="card"><h3>Guruh</h3><p><u>guruh_id</u>, nomi, fakultet_id</p></div>
+    <div class="card"><h3>Fakultet</h3><p><u>fakultet_id</u>, nomi, dekan</p></div>
+  </div>
+  <p style="margin-top:22px">Endi dekan almashsa — <b>1 qator</b>. Eslab qoling: har ustun <b>kalitga, butun kalitga va faqat kalitga</b> bog'liq.</p>
+  <div class="n">23</div>
+</section>
+<!-- 24 -->
+<section class="s "><div class="bar"></div>
+  <h2>BCNF — har determinant kalit bo'lsin</h2>
+  <p style="margin:0 0 10px;font-size:23px">Dars(<u>talaba, fan</u>, o'qituvchi). Qoida: har o'qituvchi faqat bitta fanni o'qitadi.</p>
+  <div class="grid2" style="gap:30px">
+    <div>
+      <table><tr><th>talaba</th><th>fan</th><th>o'qituvchi</th></tr>
+        <tr><td>Karimov</td><td>MB</td><td class="r">Burxonova</td></tr>
+        <tr><td>Aliyeva</td><td>MB</td><td class="r">Burxonova</td></tr>
+        <tr><td>Karimov</td><td>KT</td><td>Rasulov</td></tr></table>
+      <p style="font-size:22px">o'qituvchi → fan, lekin o'qituvchi <b>kalit emas</b>. Jadval 3NF'da, ammo BCNF emas.</p>
+    </div>
+    <div><p style="margin:0 0 8px;color:#0f766e;font-weight:700">✅ BCNF</p>
+      <p style="font-size:23px;margin:4px 0">Dars(<u>talaba, o'qituvchi</u>)</p>
+      <p style="font-size:23px;margin:4px 0">O'qituvchi(<u>o'qituvchi</u>, fan)</p>
+      <div class="box" style="margin-top:18px;font-size:21px">Amalda: 3NF'ga keltirilgan jadvallarning ko'pchiligi BCNF'da ham bo'ladi.</div></div>
+  </div>
+  <div class="n">24</div>
+</section>
+<!-- 25 -->
+<section class="s "><div class="bar"></div>
+  <h2>Natija: 1 jadval → 5 jadval (3NF)</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1fr;gap:30px">
+    <table style="font-size:22px">
+      <tr><th>Jadval</th><th>Ustunlar</th></tr>
+      <tr><td><b>Fakultet</b></td><td><u>fakultet_id</u>, nomi, dekan</td></tr>
+      <tr><td><b>Guruh</b></td><td><u>guruh_id</u>, nomi, fakultet_id</td></tr>
+      <tr><td><b>Talaba</b></td><td><u>talaba_id</u>, familiya, guruh_id</td></tr>
+      <tr><td><b>Fan</b></td><td><u>fan_id</u>, nomi, kredit</td></tr>
+      <tr><td><b>Baho</b></td><td><u>talaba_id, fan_id</u>, ball</td></tr>
+    </table>
+    <div>
+      <div class="card" style="margin-bottom:16px"><h3>Anomaliyalar yo'q</h3><p>Dekan almashsa — <b>1 qator</b>. Yangi fan — Fan'ga qo'shiladi. Talaba ketsa — fakultet joyida qoladi.</p></div>
+      <div class="box">Amaliyotda shu 5 jadvalni <b>draw.io'da ER-diagramma</b> qilib chizamiz.</div>
+    </div>
+  </div>
+  <div class="n">25</div>
+</section>
+<!-- 26 -->
+<section class="s q">
+  <span class="tag">So'rovnoma 3</span>
+  <h2 style="margin-top:14px">talaba → guruh → fakultet → dekan. Dekan nomini Talaba jadvalida saqlash qaysi formani buzadi?</h2>
+  <div class="opt">A) 1NF</div>
+  <div class="opt">B) 2NF</div>
+  <div class="opt">C) 3NF</div>
+  <div class="opt">D) Hech qaysini</div>
+  <div class="n">26</div>
+</section>
+<!-- 27 -->
+<section class="s q">
+  <span class="tag">So'rovnoma 4 · yakuniy test uslubida</span>
+  <h2 style="margin-top:14px">Uch sathli arxitekturada diskdagi fayllar va indekslar qaysi sathda tavsiflanadi?</h2>
+  <div class="opt">A) Tashqi</div>
+  <div class="opt">B) Konseptual</div>
+  <div class="opt">C) Ichki</div>
+  <div class="opt">D) Foydalanuvchi</div>
+  <div class="n">27</div>
+</section>
+<!-- 28 -->
+<section class="s q">
+  <span class="tag">So'rovnoma 5 · yakuniy test uslubida</span>
+  <h2 style="margin-top:14px">Relyatsion algebrada jadvaldan faqat kerakli ustunlarni olish amali?</h2>
+  <div class="opt">A) Tanlash (σ)</div>
+  <div class="opt">B) Proyeksiya (π)</div>
+  <div class="opt">C) Birlashtirish (⋈)</div>
+  <div class="opt">D) Ayirma (−)</div>
+  <div class="n">28</div>
+</section>
+<!-- 29 -->
+<section class="s "><div class="bar"></div>
+  <h2>Xulosa</h2>
+  <div class="grid3" style="margin-top:10px">
+    <div class="card"><h3>MB va MBBT</h3><p>Excel emas: bitta joy, turlar, ruxsat, bir vaqtda ishlash · 3 sath · relyatsion model</p></div>
+    <div class="card"><h3>Relyatsion model</h3><p>jadval = relyatsiya, qator = kortej · σ, π, ⋈ · PK aniqlaydi, FK bog'laydi</p></div>
+    <div class="card"><h3>Normallashtirish</h3><p>1NF bitta qiymat · 2NF butun kalitga · 3NF tranzitsiz · BCNF determinant = kalit</p></div>
+  </div>
+  <div class="box" style="margin-top:36px;font-size:26px"><b>Hozir — 1-amaliy:</b> PostgreSQL o'rnatamiz va bugungi 5 jadvaldan boshlab o'z mavzungiz bo'yicha ER-diagramma chizamiz.</div>
+  <p class="small" style="margin-top:20px">Mustaqil o'qish: LMS'dagi 1–4-hafta ma'ruzalari · 12-hafta testi 12.12 da ochiladi.</p>
+  <div class="n">29</div>
+</section>
+</body>
+</html>

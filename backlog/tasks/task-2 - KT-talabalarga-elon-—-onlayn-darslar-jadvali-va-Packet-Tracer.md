@@ -1,12 +1,12 @@
 ---
 id: TASK-2
 title: 'KT: talabalarga e''lon — onlayn darslar jadvali va Packet Tracer'
-status: In Progress
+status: To Do
 assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:53:00Z'
-updated_date: '2026-12-08T15:50:00Z'
+updated_date: '2026-12-09T19:19:00Z'
 due_date: '2026-12-09'
 labels:
   - tashkiliy
@@ -37,4 +37,6 @@ Talabalarga ko'rinadi — joylash faqat ruxsat bilan.
 2026-12-08 · #1: KT forum e'loni matni yozilmoqda (KT/onlayn/elon.md).
 
 2026-12-08 · #1 tayyor: KT/onlayn/elon.md (jadval, BBB, Packet Tracer o'rnatish 4 qadam, topshiriq qoidalari). Waiting for @bekzod: matnni tasdiqlash (#2).
+
+2026-12-09 · To'xtatildi: ertangi MB 1-amaliy tayyorgarligi uchun TASK-7 faol. Waiting for @bekzod: elon.md matnini tasdiqlash (#2).
 <!-- SECTION:NOTES:END -->

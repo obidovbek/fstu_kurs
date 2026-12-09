@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>MB 1-amaliy — yo'riqnoma</title>
+<style>
+  @page { size: A4; margin: 9mm 10mm; }
+  :root { --ink:#1d2433; --muted:#5b6478; --accent:#0f766e; --accent2:#0e9f6e; --warn:#b45309; --soft:#e8f5f3; --line:#d5dbe6; --q:#fff6e5; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; color:var(--ink); font-family:"Segoe UI", Arial, sans-serif; font-size:9.6pt; line-height:1.28; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  header { display:flex; justify-content:space-between; align-items:baseline; border-bottom:2.5px solid var(--accent); padding-bottom:3px; margin-bottom:6px; }
+  header h1 { font-size:14.5pt; margin:0; color:var(--accent); }
+  header .r { font-size:9pt; color:var(--muted); }
+  .check { background:var(--soft); border-radius:5px; padding:4px 8px; margin-bottom:6px; font-size:9.2pt; }
+  .check b { color:var(--accent); }
+  .row { display:grid; grid-template-columns: 19mm 1fr 58mm; border:1.3px solid var(--line); border-radius:6px; margin-bottom:5px; overflow:hidden; page-break-inside:avoid; }
+  .row.main { border:2.2px solid var(--accent); }
+  .t { background:var(--accent); color:#fff; padding:5px 4px; text-align:center; }
+  .row.main .t { background:#134e4a; }
+  .t .min { font-size:13pt; font-weight:700; display:block; }
+  .t .sl { font-size:8pt; opacity:.9; display:block; margin-top:2px; }
+  .t .nm { font-size:8.4pt; font-weight:600; display:block; margin-top:4px; line-height:1.15; }
+  .say { padding:4px 8px; }
+  .say ul { margin:0; padding-left:13px; }
+  .say li { margin:1px 0; }
+  .side { background:#fafbfd; border-left:1.3px solid var(--line); padding:4px 7px; font-size:9pt; }
+  .side .lbl { font-weight:700; font-size:8.3pt; text-transform:uppercase; letter-spacing:.3px; color:var(--accent2); display:block; margin-top:2px; }
+  .poll { background:var(--q); border:1px solid #f1d8a8; border-radius:4px; padding:2px 5px; margin-top:4px; display:block; }
+  .poll b { color:var(--warn); }
+  .warn { color:var(--warn); font-weight:600; }
+  code { font-family:Consolas, monospace; font-size:9pt; background:#eef1f6; padding:0 3px; border-radius:3px; }
+  h2 { font-size:11pt; margin:7px 0 3px; color:var(--accent); border-bottom:1px solid var(--line); padding-bottom:1px; }
+  table { border-collapse:collapse; width:100%; }
+  th { background:var(--accent); color:#fff; text-align:left; padding:2px 5px; font-size:8.8pt; }
+  td { border-bottom:1px solid var(--line); padding:2px 5px; vertical-align:top; font-size:9pt; }
+  tr:nth-child(even) td { background:#f7f9fc; }
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .box { border:1.3px solid var(--line); border-radius:6px; padding:4px 7px; }
+  .box h3 { margin:0 0 2px; font-size:9.8pt; color:var(--accent); }
+  .box ul { margin:0; padding-left:13px; }
+  .big { font-size:10.4pt; }
+  .k { font-weight:700; }
+  .sh td { font-size:10.4pt; padding:3.5px 6px; } .sh th { font-size:10pt; padding:3px 6px; } .sh h2 { font-size:12.5pt; margin-top:10px; }
+  .box li { font-size:9.6pt; margin:1px 0; }
+  .foot { margin-top:5px; font-size:8.3pt; color:var(--muted); text-align:right; }
+  .box table td, .box table th { font-size:8.6pt; }
+  table.var td { font-size:9.4pt; padding:2.4px 6px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== 1-BET: DARS OQIMI ===================== -->
+<div class="page">
+<header>
+  <h1>MB 1-amaliy · dars oqimi</h1>
+  <span class="r">Pa 10.12.2026 · 15:20–16:20 · BBB 23045 · slaydlar.pdf (26)</span>
+</header>
+
+<div class="check"><b>15:10 gacha:</b> ☐ BBB'ga kirish, <code>slaydlar.pdf</code> yuklash &nbsp; ☐ <b>Yozib olish</b>ni yoqish &nbsp; ☐ pgAdmin ochiq, <code>familiya_db</code> <u>hali yaratilmagan</u> &nbsp; ☐ app.diagrams.net ochiq, Entity Relation yoqilgan &nbsp; ☐ suv &nbsp;·&nbsp; <b>Qoida:</b> 20-daqiqadan keyin o'rnatishga qaytmang — qolganlar onecompiler'da.</div>
+
+<div class="row">
+  <div class="t"><span class="min">0–5</span><span class="sl">sl. 1–4</span><span class="nm">Kirish</span></div>
+  <div class="say"><ul>
+    <li><b>Ilmoq:</b> "Bugun Click'da to'lov qildingizmi, LMS'ga kirdingizmi? Har birining orqasida baza bor: siz bosgan tugma — SQL so'rov."</li>
+    <li>Bugun 2 ish: <b>PostgreSQL o'rnatish</b> + o'z mavzungiz bo'yicha <b>ER-diagramma</b>. Keyingi 5 amaliyot shu diagramma ustiga quriladi.</li>
+    <li><b>Variant</b> = jurnal raqami (31 → 1). <b>Qabul:</b> .drawio + PNG + o'z skrinshoti. <span class="warn">AI hisobot — 0 ball</span> (LMS'da ko'pchilik shu sabab 0 olgan). Dars yozilyapti.</li>
+  </ul></div>
+  <div class="side"><span class="lbl">Jadval</span>Sha 12.12 14:10 — 2-amaliy (jadvallar) · Du 14.12 — 3-amaliy
+    <span class="poll"><b>Poll 0:</b> MBBT bormi? (davomat) — C/D ko'p bo'lsa onecompiler'ni oldinroq ayting</span></div>
+</div>
+
+<div class="row">
+  <div class="t"><span class="min">5–20</span><span class="sl">sl. 5–10</span><span class="nm">1. MBBT o'rnatish</span></div>
+  <div class="say"><ul>
+    <li><b>MBBT</b> = saqlaydi + himoya qiladi + SQL'ga javob beradi. PostgreSQL (bizda), MySQL (ruxsat), Oracle/MS SQL (pullik), SQLite (telefonda har ilovada).</li>
+    <li><b>Server</b> (PostgreSQL, fonda, port 5432) ↔ <b>mijoz</b> (pgAdmin). "Telegram ilovasi — mijoz, serverlari — server; bugun ikkalasi sizda."</li>
+    <li><b>5 qadam</b> (sl. 7): postgresql.org/download → Windows installer · Server + pgAdmin + Command Line Tools · <span class="warn">parolni yozib qo'ying</span> · port 5432 · pgAdmin → parol.</li>
+    <li>💻 <b>Namoyish:</b> Databases → Create → Database → <code>familiya_db</code> → Query Tool → <code>SELECT version(), current_database(), current_user, now();</code> → F5. "Shu ekran — 1-skrinshot."</li>
+    <li>"Grafik oyna orqada <code>CREATE DATABASE …;</code> yuboradi" — Query Tool'da ikkinchi bazani SQL bilan yarating.</li>
+    <li>O'rnatolmaganlar: <b>onecompiler.com/postgresql</b> · xato matnini chatga.</li>
+  </ul></div>
+  <div class="side"><span class="lbl">Chalkashtirmang</span>MBBT ≠ baza: bitta serverda ko'p baza · pgAdmin ≠ PostgreSQL (mijoz ≠ server) · <code>postgres</code> — ham foydalanuvchi, ham standart baza nomi
+    <span class="lbl">Tez-tez xato</span>parol unutilgan · port band → 5433 · nomda katta harf
+    <span class="poll"><b>Poll 1:</b> port → <b>C) 5432</b> (3306 — MySQL, 1433 — MS SQL)</span></div>
+</div>
+
+<div class="row">
+  <div class="t"><span class="min">20–25</span><span class="sl">sl. 11–15</span><span class="nm">2. ER: 5 tushuncha</span></div>
+  <div class="say"><ul>
+    <li><b>Uy chizmasi:</b> "Uyni chizmasiz qursangiz, keyin devor buzasiz. Bazada devor buzish = ma'lumotni ko'chirish."</li>
+    <li><b>Mohiyat</b> → jadval (ot!) · <b>atribut</b> → ustun · <b>PK</b> — yagona aniqlovchi (pasport raqami, familiya emas) · <b>aloqa</b> · <b>kardinallik</b>.</li>
+    <li><b>1:1</b> talaba–karta · <b>1:N</b> guruh–talabalar (eng ko'p) · <b>M:N</b> talabalar–fanlar → oraliq mohiyat.</li>
+    <li><b>Crow's foot:</b> ‖ = bitta, qarg'a oyog'i = ko'p. Oyoq "ko'p" tomonda, FK ham shu yerda. Chen (PDF'dagi romb) ham qabul.</li>
+  </ul></div>
+  <div class="side"><span class="lbl">Chatga</span>"Telegram'da Foydalanuvchi va Guruh — qanday aloqa?" → <b>M:N</b> (oraliq: A'zolik)
+    <span class="poll"><b>Poll 2:</b> Talaba–Fan → <b>C) M:N</b></span></div>
+</div>
+
+<div class="row main">
+  <div class="t"><span class="min">25–45</span><span class="sl">sl. 16–20</span><span class="nm">3. draw.io<br>ASOSIY</span></div>
+  <div class="say"><ul>
+    <li><b>Sozlash:</b> app.diagrams.net → Device → Blank → <b>More Shapes → Entity Relation</b> → Apply.</li>
+    <li><b>Jonli chizing</b> (tayyor rasm — sl. 17): Fakultet → Guruh → Talaba; Fan; Baho. Har jadvalda 1-qator = PK. Turlar: <code>INT</code>, <code>VARCHAR(50)</code>, <code>DATE</code>.</li>
+    <li>Aloqa: <b>1 to many</b> — "1" jadvaldan "ko'p" jadvalga. Har chiziqda so'rang: <i>"bitta guruhda nechta talaba? bitta talaba nechta guruhda?"</i> — kardinallik shu ikki savoldan.</li>
+    <li><b>M:N (sl. 18):</b> "FK qayerga? Talabaga <code>fan_id</code> — bitta fan o'qiydimi?" → o'rtaga <b>Baho</b>, PK = (talaba_id, fan_id). <b>M:N = ikkita 1:N.</b></li>
+    <li><b>Saqlash:</b> File → Save (<code>familiya_er.drawio</code>) + Export as → PNG. "Faqat PNG yuborsangiz, keyin tahrirlay olmaysiz."</li>
+    <li><b>Tipik xatolar (sl. 19):</b> PK yo'q · FK "1" tomonda · M:N oraliqsiz · 3 telefon bitta katakda · <code>yoshi</code> · fe'l-mohiyat.</li>
+  </ul></div>
+  <div class="side"><span class="lbl">O'xshatishlar</span>Jadval = Excel varag'i · PK = pasport raqami · FK = "qaysi guruhdan" degan havola · oraliq jadval = qaydnoma (vedomost)
+    <span class="lbl">Agar draw.io qotsa</span>sl. 17 rasmini ko'rsatib tushuntiring
+    <span class="poll"><b>Poll 3:</b> FK → <b>B) "ko'p" tomonga</b></span></div>
+</div>
+<div class="foot">1/3 · davomi keyingi betda → 45–60 daqiqa</div>
+</div>
+
+<!-- ===================== 2-BET ===================== -->
+<div class="page">
+<header>
+  <h1>Dars oqimi (davomi) · xatolar · savollar</h1>
+  <span class="r">MB 1-amaliy · 10.12</span>
+</header>
+
+<div class="row">
+  <div class="t"><span class="min">45–55</span><span class="sl">sl. 21–22</span><span class="nm">4. O'z varianti</span></div>
+  <div class="say"><ul>
+    <li>"Variantingizni toping. <b>3 daqiqada chatga:</b> raqam · mavzu · 4–5 mohiyat." Namuna: <i>18 — Kutubxona: Kitob, Muallif, Kitobxon, Berilish, Kitob_muallif.</i></li>
+    <li>Chatdagi 3–4 javobni ovoz chiqarib tahlil qiling: <b>"M:N qayerda? Oraliq mohiyati qaysi?"</b> — javoblar 3-betdagi jadvalda.</li>
+    <li>1–2 talabani <b>taqdimotchi</b> qiling (BBB: ism ustida → "Taqdimotchi qilish") — draw.io'dagi ishini ko'rsatsin. Keyin taqdimotchilikni qaytarib oling.</li>
+    <li>Fe'l yozganlarni to'g'rilang: "Ijaraga berish" → <b>Ijara</b>, "Davolash" → <b>Qabul</b>.</li>
+  </ul></div>
+  <div class="side"><span class="lbl">Sekin guruh</span>5 mohiyat o'rniga 4 tasi ham bugun yetadi; muhimi — bitta M:N
+    <span class="lbl">Jim guruh</span>ism aytib so'rang: "Jurnalda 7-raqam kim? Notarial idora — mohiyatlar?"</div>
+</div>
+
+<div class="row">
+  <div class="t"><span class="min">55–60</span><span class="sl">sl. 23–26</span><span class="nm">Topshiriq, xulosa</span></div>
+  <div class="say"><ul>
+    <li><b>Topshiriq:</b> ① skrinshot: chapda <code>familiya_db</code>, o'ngda <code>SELECT version(), current_database(), now();</code>, soat ko'rinsin · ② ER: ≥5 mohiyat, PK, turlar, ≥1 1:N, ≥1 M:N · ③ .drawio + PNG. <b>Muddat: Sha 12.12, 14:00.</b></li>
+    <li><b>Mezon (100):</b> skrinshot 20 · mohiyat/atribut 25 · kalitlar 20 · aloqalar 25 · rasmiylashtirish 10. Bir xil diagramma / AI hisobot — 0.</li>
+    <li class="big"><b>Bir jumla:</b> "Server ma'lumotni saqlaydi, pgAdmin orqali gaplashamiz; baza avval chiziladi: mohiyat — jadval, PK — pasport, FK — 'ko'p' tomonda, M:N — oraliq jadval."</li>
+    <li><b>Oxirgi gap:</b> "Shanba 14:10 — shu diagrammadan <code>CREATE TABLE</code>. Diagrammasiz kelsangiz, ishlay olmaysiz."</li>
+  </ul></div>
+  <div class="side">
+    <span class="poll"><b>Poll 4 (sl. 25):</b> M:N → <b>B) Oraliq jadval</b></span>
+    <span class="lbl">Dars tugagach</span>Yozib olishni to'xtating · chatni saqlang (kim nima yozdi — faollik)</div>
+</div>
+
+<div class="g2" style="margin-top:7px">
+  <div class="box">
+    <h3>🛠 O'rnatish xatolari — tezkor yechim</h3>
+    <table>
+      <tr><th>Belgi</th><th>Yechim</th></tr>
+      <tr><td>Parol o'tmaydi</td><td>Unutilgan → qayta o'rnatish (Uninstall + <code>C:\Program Files\PostgreSQL</code> o'chirish) yoki onecompiler</td></tr>
+      <tr><td>port 5432 band</td><td>O'rnatishda 5433; pgAdmin'da ham 5433</td></tr>
+      <tr><td>"Failed to load SQL modules", locale xatosi</td><td>Windows foydalanuvchi nomida kirill/bo'sh joy → Locale "C" yoki onecompiler</td></tr>
+      <tr><td>pgAdmin oq ekran</td><td>1–2 daqiqa kuting, qayta oching</td></tr>
+      <tr><td><code>database "Karimov_db" does not exist</code></td><td>Nom katta harf bilan yaratilgan → doim kichik harf</td></tr>
+      <tr><td>Antivirus o'rnatishni to'xtatdi</td><td>Vaqtincha o'chirib, administrator sifatida ishga tushirish</td></tr>
+      <tr><td>Mac / Linux</td><td>Mac: Postgres.app · Linux: <code>sudo apt install postgresql</code></td></tr>
+      <tr><td>Faqat telefon</td><td>onecompiler + draw.io brauzerda (telefonda ham)</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3>💬 Tez javoblar</h3>
+    <ul>
+      <li><b>MySQL'da qilsam bo'ladimi?</b> Ha; 1–4-amaliyotlar ikkalasida ishlaydi, namoyish PostgreSQL'da.</li>
+      <li><b>Chen usulida-chi?</b> Ha, LMS'dagi PDF'da shunday; kalit va kardinallik ko'rinsin.</li>
+      <li><b>Nechta mohiyat?</b> Kamida 5, ko'pi bilan 8 — har biriga keyin jadval yozasiz.</li>
+      <li><b>draw.io o'rnatilsinmi?</b> Yo'q, brauzerda. (Xohlasa desktop versiyasi ham bor.)</li>
+      <li><b>PK raqammi bo'lishi shartmi?</b> Yo'q, lekin yagona va o'zgarmas bo'lsin; sun'iy <code>_id</code> — eng xavfsizi.</li>
+      <li><b>Ikki ustunli PK bo'ladimi?</b> Ha — <b>tarkibiy kalit</b> (Baho'da talaba_id + fan_id).</li>
+      <li><b>1:1 qachon?</b> Kam: maxfiy qismini alohida saqlash (Xodim — Xodim_pasporti).</li>
+      <li><b>Mantiqiy va fizik model farqi?</b> Mantiqiy — mohiyat/aloqa; fizik — aniq turlar, indeks, MBBT. Bugun — mantiqiy + turlar.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="g3" style="margin-top:7px">
+  <div class="box">
+    <h3>💻 Namoyish SQL</h3>
+    <ul>
+      <li><code>SELECT version();</code> — PostgreSQL versiyasi</li>
+      <li><code>SELECT current_database(), current_user, now();</code></li>
+      <li><code>CREATE DATABASE karimov_db2;</code></li>
+      <li><code>\l</code> — bazalar ro'yxati (faqat psql'da)</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>🎲 Vaqt ortsa: "1:N, M:N yoki 1:1?"</h3>
+    <ul>
+      <li>Ona — bola → <b>1:N</b></li>
+      <li>Shifokor — bemor → <b>M:N</b></li>
+      <li>Fuqaro — pasport → <b>1:1</b></li>
+      <li>Viloyat — tuman → <b>1:N</b></li>
+      <li>Aktyor — spektakl → <b>M:N</b></li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>💬 Bilmagan savolga</h3>
+    <ul>
+      <li>"Yaxshi savol — shanba kuni jadval yaratganda ko'ramiz."</li>
+      <li>"Xato matnini LMS forumiga yozing, javob beraman."</li>
+      <li class="warn">Taxmin qilib javob bermang.</li>
+    </ul>
+  </div>
+</div>
+<div class="foot">2/3 · variantlar jadvali keyingi betda</div>
+</div>
+
+<!-- ===================== 3-BET: SHPARGALKA ===================== -->
+<div class="page sh">
+<header>
+  <h1>Shpargalka — 30 variant: mohiyatlar va M:N</h1>
+  <span class="r">talaba so'rasa — yo'naltiring, tayyor javobni aytmang</span>
+</header>
+
+<table class="var">
+  <tr><th>№</th><th>Mavzu</th><th>Mohiyatlar (5–6)</th><th>M:N → oraliq</th></tr>
+  <tr><td>1</td><td>Sug'urta kompaniyasi</td><td>Mijoz, Agent, Sug'urta_turi, Polis, Hodisa, To'lov</td><td>Mijoz–Sug'urta_turi → Polis</td></tr>
+  <tr><td>2</td><td>Mehmonxona</td><td>Mehmon, Xona, Xona_turi, Bron, Xizmat</td><td>Bron–Xizmat → Bron_xizmati</td></tr>
+  <tr><td>3</td><td>Lombard</td><td>Mijoz, Buyum, Kategoriya, Garov_shartnomasi, Baholovchi</td><td>Shartnoma–Buyum → Garov_buyumi</td></tr>
+  <tr><td>4</td><td>Tayyor mahsulot sotish</td><td>Mahsulot, Ombor, Xaridor, Sotuv, Sotuv_tarkibi</td><td>Sotuv–Mahsulot → Sotuv_tarkibi</td></tr>
+  <tr><td>5</td><td>Buyurtmani boshqarish</td><td>Mijoz, Buyurtma, Mahsulot, Xodim, Yetkazish</td><td>Buyurtma–Mahsulot → Buyurtma_tarkibi</td></tr>
+  <tr><td>6</td><td>Bandlik byurosi</td><td>Ishsiz, Kasb, Korxona, Vakansiya, Yo'llanma</td><td>Ishsiz–Vakansiya → Yo'llanma</td></tr>
+  <tr><td>7</td><td>Notarial idora</td><td>Mijoz, Notarius, Xizmat_turi, Murojaat, To'lov</td><td>Murojaat–Xizmat_turi → Murojaat_xizmati</td></tr>
+  <tr><td>8</td><td>Zaxira buyumlar</td><td>Ehtiyot_qism, Avto_model, Yetkazuvchi, Buyurtma, Mijoz</td><td>Qism–Model → Moslik</td></tr>
+  <tr><td>9</td><td>Malaka oshirish</td><td>Tinglovchi, Kurs, O'qituvchi, Guruh, Sertifikat</td><td>Tinglovchi–Guruh → Yozilish</td></tr>
+  <tr><td>10</td><td>Fakultetni aniqlash</td><td>Abituriyent, Fakultet, Yo'nalish, Fan, Imtihon_natijasi</td><td>Abituriyent–Fan → Natija</td></tr>
+  <tr><td>11</td><td>Dars yuklamasi</td><td>O'qituvchi, Fan, Guruh, Kafedra, Yuklama</td><td>O'qituvchi–Fan–Guruh → Yuklama</td></tr>
+  <tr><td>12</td><td>Qo'shimcha majburiyatlar</td><td>Xodim, Bo'lim, Majburiyat, Topshiriq, Bajarilish</td><td>Xodim–Majburiyat → Topshiriq</td></tr>
+  <tr><td>13</td><td>Avto texnik xizmat</td><td>Mijoz, Avtomobil, Usta, Xizmat, Ehtiyot_qism, Ish_buyurtma</td><td>Buyurtma–Xizmat → Bajarilgan_ish</td></tr>
+  <tr><td>14</td><td>Sayohat agentligi</td><td>Mijoz, Tur, Mehmonxona, Shahar, Bron</td><td>Mijoz–Tur → Bron</td></tr>
+  <tr><td>15</td><td>Yuk tashish</td><td>Mijoz, Yuk, Mashina, Haydovchi, Reys</td><td>Reys–Yuk → Reys_yuki</td></tr>
+  <tr><td>16</td><td>Telefon suhbatlari</td><td>Abonent, Tarif, Shahar, Suhbat, Hisob</td><td>Abonent–Abonent → Suhbat</td></tr>
+  <tr><td>17</td><td>Ofis xarajatlari</td><td>Bo'lim, Xodim, Xarajat_turi, Xarajat, Yetkazuvchi</td><td>Bo'lim–Xarajat_turi → Xarajat</td></tr>
+  <tr><td>18</td><td>Kutubxona</td><td>Kitob, Muallif, Kitobxon, Nusxa, Berilish</td><td>Kitob–Muallif → Kitob_muallif</td></tr>
+  <tr><td>19</td><td>Avto ijarasi</td><td>Mijoz, Avtomobil, Model, Ijara, Jarima</td><td>Mijoz–Avtomobil → Ijara</td></tr>
+  <tr><td>20</td><td>Bank kreditlari</td><td>Mijoz, Kredit_turi, Kredit, To'lov, Kafil</td><td>Kredit–Kafil → Kafillik</td></tr>
+  <tr><td>21</td><td>Investitsiya</td><td>Investor, Loyiha, Aksiya, Portfel, Operatsiya</td><td>Investor–Loyiha → Investitsiya</td></tr>
+  <tr><td>22</td><td>Teatr aktyorlari</td><td>Aktyor, Spektakl, Rol, Rejissyor, Namoyish</td><td>Aktyor–Spektakl → Rol</td></tr>
+  <tr><td>23</td><td>Pullik klinika</td><td>Bemor, Shifokor, Xizmat, Qabul, To'lov</td><td>Qabul–Xizmat → Qabul_xizmati</td></tr>
+  <tr><td>24</td><td>Moliyaviy hisobotlar</td><td>Korxona, Hisobot_davri, Ko'rsatkich, Hisobot, Qiymat</td><td>Hisobot–Ko'rsatkich → Qiymat</td></tr>
+  <tr><td>25</td><td>Telekanal reklamasi</td><td>Reklama_beruvchi, Rolik, Ko'rsatuv, Efir_vaqti, Shartnoma</td><td>Rolik–Ko'rsatuv → Translyatsiya</td></tr>
+  <tr><td>26</td><td>Onlayn do'kon</td><td>Mijoz, Mahsulot, Kategoriya, Buyurtma, Buyurtma_tarkibi</td><td>Buyurtma–Mahsulot → Buyurtma_tarkibi</td></tr>
+  <tr><td>27</td><td>Zargarlik ustaxonasi</td><td>Mijoz, Usta, Buyum, Material, Buyurtma</td><td>Buyum–Material → Buyum_materiali</td></tr>
+  <tr><td>28</td><td>Sartarosh</td><td>Mijoz, Sartarosh, Xizmat, Navbat, To'lov</td><td>Navbat–Xizmat → Navbat_xizmati</td></tr>
+  <tr><td>29</td><td>Ximchistka</td><td>Mijoz, Buyum, Xizmat_turi, Qabul_varaqasi, Filial</td><td>Varaqa–Xizmat → Varaqa_qatori</td></tr>
+  <tr><td>30</td><td>Savdo maydoni ijarasi</td><td>Ijarachi, Maydon, Qavat, Shartnoma, To'lov</td><td>Ijarachi–Maydon → Shartnoma</td></tr>
+</table>
+
+<div class="g2" style="margin-top:6px">
+  <div class="box"><h3>Tekshirish uchun 4 savol (har diagrammaga)</h3>
+    <ul><li>Har jadvalda PK bormi?</li><li>Har chiziqda qarg'a oyog'i tomonida FK bormi?</li><li>Kamida bitta M:N oraliq jadval bilanmi?</li><li>Mohiyatlar — ot, atributlar — bitta qiymat?</li></ul></div>
+  <div class="box"><h3>Turlar (PostgreSQL)</h3>
+    <ul><li><code>INT</code> / <code>SERIAL</code> — id, son · <code>NUMERIC(12,2)</code> — pul</li><li><code>VARCHAR(n)</code> — matn · <code>TEXT</code> — uzun matn</li><li><code>DATE</code> — sana · <code>TIMESTAMP</code> — sana+vaqt · <code>BOOLEAN</code></li></ul></div>
+</div>
+<div class="foot">MB/onlayn/1-amaliy · yo'riqnoma 3/3 · konspekt.md, slaydlar.pdf</div>
+</div>
+
+</body>
+</html>
