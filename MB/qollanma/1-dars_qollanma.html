@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>MB 1-dars: Ma'lumotlar bazasiga kirish. MBBT'ni o'rnatish</title>
+<style>
+@page { size: A4; margin: 14mm 15mm 17mm 15mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.42; color: #1d2433; }
+.cover { background: linear-gradient(135deg, #0f766e, #134e4a); color: #fff; border-radius: 8px; padding: 13px 18px 14px; margin-bottom: 9px; }
+.cover .k { font-size: 8.8pt; opacity: .85; letter-spacing: .5px; }
+.cover h1 { font-size: 19pt; margin: 4px 0 3px; line-height: 1.2; }
+.cover .s { font-size: 10pt; opacity: .92; }
+.goals { display: grid; grid-template-columns: 1.2fr 1fr; gap: 9px; margin: 6px 0 8px; break-inside: avoid; }
+.panel { border: 1px solid #d5dbe6; border-radius: 6px; padding: 7px 10px; }
+.panel h4 { margin: 0 0 3px; font-size: 9pt; color: #0f766e; text-transform: uppercase; letter-spacing: .5px; }
+.panel ul, .panel ol { margin: 0; padding-left: 16px; }
+.panel li { margin: 1px 0; font-size: 9.6pt; }
+.panel p { font-size: 9.8pt; }
+.toc a { color: #0f766e; font-weight: 600; text-decoration: none; }
+h2 { font-size: 14.5pt; color: #fff; background: #0f766e; padding: 5px 11px; border-radius: 5px; margin: 14px 0 8px; break-after: avoid; }
+h2.newpage { break-before: page; margin-top: 0; }
+h3 { font-size: 12.5pt; color: #0f766e; margin: 14px 0 5px; border-bottom: 1.5px solid #cfe7e3; padding-bottom: 2px; break-after: avoid; }
+h4 { font-size: 10.8pt; margin: 10px 0 3px; break-after: avoid; }
+p { margin: 4px 0 6px; }
+ul, ol { margin: 3px 0 6px; padding-left: 20px; }
+li { margin: 2px 0; }
+.box { border-radius: 6px; padding: 7px 11px; margin: 7px 0; break-inside: avoid; }
+.box .t { font-weight: 700; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .5px; display: block; margin-bottom: 2px; }
+.box ul, .box ol { margin: 2px 0; }
+.box pre { margin: 6px 0 2px; }
+.def { background: #e8f5f3; border-left: 5px solid #0f766e; } .def .t { color: #0f766e; }
+.ex { background: #f3f6fb; border-left: 5px solid #64748b; } .ex .t { color: #475569; }
+.key { background: #fff7e0; border-left: 5px solid #d97706; } .key .t { color: #b45309; }
+.warn { background: #fdecec; border-left: 5px solid #dc2626; } .warn .t { color: #b91c1c; }
+table.t { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 9.4pt; line-height: 1.36; }
+table.t th { background: #0f766e; color: #fff; text-align: left; padding: 3.5px 7px; font-weight: 600; }
+table.t td { border-bottom: 1px solid #d5dbe6; padding: 3px 7px; vertical-align: top; }
+table.t tr:nth-child(even) td { background: #f7f9fc; }
+table.t tr { break-inside: avoid; }
+table.t thead { display: table-header-group; break-after: avoid; }
+table.t tbody tr:first-child { break-before: avoid; }
+table.t td.g { color: #5b6478; font-style: italic; }
+table.lug { font-size: 9pt; }
+table.lug td { padding: 2.5px 7px; }
+code { font-family: Consolas, monospace; font-size: 9.1pt; background: #eef1f6; padding: 0 3px; border-radius: 3px; }
+pre { font-family: Consolas, monospace; font-size: 9.1pt; background: #1f2937; color: #e5e7eb; padding: 8px 11px; border-radius: 6px; margin: 6px 0 8px; line-height: 1.4; white-space: pre-wrap; break-inside: avoid; }
+figure { margin: 8px 0 10px; break-inside: avoid; text-align: center; }
+figure svg { width: 100%; height: auto; }
+figcaption { font-size: 8.8pt; color: #5b6478; margin-top: 2px; }
+ol.steps { counter-reset: s; list-style: none; padding-left: 0; margin: 4px 0 8px; }
+ol.steps > li { counter-increment: s; position: relative; padding-left: 29px; margin: 4px 0; break-inside: avoid; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: #0f766e; color: #fff; font-weight: 700; font-size: 9pt; text-align: center; line-height: 20px; }
+ol.cols3 { columns: 3; column-gap: 14px; font-size: 9pt; line-height: 1.34; margin: 4px 0 8px; }
+ol.cols3 li { break-inside: avoid; }
+ol.q2 { columns: 2; column-gap: 24px; font-size: 10pt; }
+ol.q2 li { break-inside: avoid; }
+.test > ol > li { margin: 4px 0; break-inside: avoid; }
+.opts { display: flex; flex-wrap: wrap; gap: 1px 20px; font-size: 9.6pt; color: #334155; }
+.ans { font-size: 9pt; color: #5b6478; border-top: 1px dashed #cbd5e1; padding-top: 4px; margin-top: 6px; }
+.small { font-size: 9pt; color: #5b6478; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d2433"/></marker></defs></svg>
+
+<div class="cover">
+  <div class="k">MA'LUMOTLAR BAZASI · 1-DARS (1-HAFTA) · O'QUV QO'LLANMA</div>
+  <h1>Ma'lumotlar bazasiga kirish. MBBT'ni o'rnatish</h1>
+  <div class="s">Ma'ruza (M1) va amaliy mashg'ulot (A1) uchun qisqa va tartibli material</div>
+</div>
+<div class="goals">
+  <div class="panel"><h4>Bu darsdan keyin siz</h4><ul>
+    <li>ma'lumot, axborot, ma'lumotlar bazasi (MB) va MBBT tushunchalarini farqlaysiz;</li>
+    <li>MB fayllar va Excel jadvallaridan nimasi bilan ustun ekanini tushuntira olasiz;</li>
+    <li>maydon, yozuv va jadval nima ekanini, maydon turlarini bilasiz;</li>
+    <li>MBBT vazifalari va zamonaviy MBBT'larni ayta olasiz;</li>
+    <li>kompyuteringizga PostgreSQL o'rnatib, birinchi bazangizni yaratasiz.</li></ul></div>
+  <div class="panel toc"><h4>Mundarija</h4><ol>
+    <li><a href="#m">1-qism. Ma'ruza</a>: ma'lumot va axborot · MB · axborot tizimi · fayllar va MB · maydon, yozuv, jadval · MBBT · tarix · qo'llanish sohalari</li>
+    <li><a href="#a">2-qism. Amaliy mashg'ulot</a>: server va mijoz · PostgreSQL o'rnatish · birinchi baza · muammolar · MySQL · topshiriq</li>
+    <li><a href="#i">Ilovalar</a>: test, lug'at, qo'shimcha o'qish</li></ol></div>
+</div>
+
+<h2 id="m">1-qism. Ma'ruza: ma'lumotlar bazasiga kirish</h2>
+
+<h3>1. Ma'lumot va axborot</h3>
+<div class="box def"><span class="t">Ta'rif</span><b>Ma'lumot</b> — biror hodisa yoki voqelikni ifodalovchi belgilar: son, so'z, sana, rasm. <b>Axborot</b> — ma'lumotning inson tushungan ma'nosi; u qaror qabul qilishga yordam beradi.</div>
+<div class="box ex"><span class="t">Misol</span>Ma'lumot: <code>86</code>, <code>Karimov</code>, <code>MB</code>. Axborot: «Karimov Ma'lumotlar bazasi fanidan 86 ball oldi — fanni o'zlashtirgan». Kontekstsiz «86» hech narsa demaydi: bu ball ham, xona raqami ham bo'lishi mumkin.</div>
+<p>Ma'lumotlar tuzilishiga ko'ra uch xil bo'ladi:</p>
+<table class="t"><thead><tr><th style="width:27%">Turi</th><th>Ma'nosi</th><th style="width:28%">Misol</th></tr></thead><tbody>
+<tr><td><b>Tizimlashtirilgan</b> (strukturali)</td><td>aniq qolipga tushadi: har bir qiymatning o'z ustuni va turi bor</td><td>talaba, fan, ball jadvali</td></tr>
+<tr><td><b>Yarim tizimlashtirilgan</b></td><td>tuzilma bor, lekin qat'iy emas</td><td>JSON, XML fayllar</td></tr>
+<tr><td><b>Tizimlashtirilmagan</b></td><td>aniq qolipi yo'q</td><td>matn, rasm, audio, video</td></tr></tbody></table>
+<p class="small">Fanning asosiy qismi tizimlashtirilgan ma'lumotlarga bag'ishlangan; yarim tizimlashtirilganlarni (JSON, NoSQL) oxirgi darslarda ko'ramiz.</p>
+
+<h3>2. Ma'lumotlar bazasi</h3>
+<div class="box def"><span class="t">Ta'rif</span><b>Ma'lumotlar bazasi (MB)</b> — muayyan predmet sohaga oid, tizimlashtirilgan va o'zaro bog'langan ma'lumotlarning kompyuter xotirasida saqlanadigan nomlangan to'plami.<br><b>Predmet soha</b> — MB tavsiflaydigan real dunyo qismi: universitet, kutubxona, do'kon, klinika.</div>
+<p>Yaxshi loyihalangan MB quyidagi xususiyatlarga ega:</p>
+<ul>
+<li><b>tuzilmali</b> — har bir ma'lumot o'z joyida (jadval va ustunda) turadi;</li>
+<li><b>bog'langan</b> — talaba guruhga, guruh fakultetga bog'langan;</li>
+<li><b>ortiqchaliksiz</b> — har bir fakt bir marta saqlanadi;</li>
+<li><b>yaxlit</b> — noto'g'ri ma'lumot (masalan, 150 ball) kiritilmaydi;</li>
+<li><b>umumiy</b> — ko'p foydalanuvchi va ko'p dastur uni bir vaqtda ishlatadi;</li>
+<li><b>dasturlardan mustaqil</b> — baza tuzilmasi o'zgarsa ham dasturlar ishlashda davom etadi (2-darsda).</li>
+</ul>
+
+<h3>3. Axborot tizimi va unda MB'ning o'rni</h3>
+<div class="box def"><span class="t">Ta'rif</span><b>Axborot tizimi (AT)</b> — belgilangan maqsadga erishish uchun axborotni yig'ish, saqlash, qayta ishlash va uzatishda qo'llaniladigan usullar, vositalar va odamlarning o'zaro bog'langan majmuasi.</div>
+<figure><svg viewBox="0 0 1000 320" font-family="Segoe UI, Arial, sans-serif"><rect x="8" y="8" width="984" height="304" rx="14" fill="#fbfdfd" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 6"/><text x="30" y="42" font-size="21" text-anchor="start" font-weight="700" fill="#0f766e">Axborot tizimi</text><line x1="340" y1="112" x2="410" y2="150" stroke="#1d2433" stroke-width="2.2"/><line x1="660" y1="112" x2="590" y2="150" stroke="#1d2433" stroke-width="2.2"/><line x1="340" y1="242" x2="410" y2="205" stroke="#1d2433" stroke-width="2.2"/><line x1="660" y1="242" x2="590" y2="205" stroke="#1d2433" stroke-width="2.2"/><rect x="40" y="66" width="300" height="92" rx="10" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/><text x="190.0" y="107.24000000000001" font-size="17" text-anchor="middle" font-weight="700" fill="#1d2433">Texnik vositalar</text><text x="190.0" y="129.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#5b6478">serverlar, kompyuterlar, tarmoq</text><rect x="660" y="66" width="300" height="92" rx="10" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/><text x="810.0" y="107.24000000000001" font-size="17" text-anchor="middle" font-weight="700" fill="#1d2433">Dasturiy ta'minot</text><text x="810.0" y="129.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#5b6478">MBBT, ilovalar, sayt</text><rect x="40" y="196" width="300" height="92" rx="10" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/><text x="190.0" y="237.24" font-size="17" text-anchor="middle" font-weight="700" fill="#1d2433">Odamlar</text><text x="190.0" y="259.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#5b6478">foydalanuvchilar, administratorlar</text><rect x="660" y="196" width="300" height="92" rx="10" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/><text x="810.0" y="237.24" font-size="17" text-anchor="middle" font-weight="700" fill="#1d2433">Usullar va qoidalar</text><text x="810.0" y="259.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#5b6478">yo'riqnomalar, huquqlar</text><path d="M405 100 V241 A95.0 12 0 0 0 595 241 V100" fill="#eef1f6" stroke="#475569" stroke-width="2"/><ellipse cx="500.0" cy="100" rx="95.0" ry="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/><text x="500.0" y="171.18" font-size="19" text-anchor="middle" font-weight="700" fill="#1d2433">Ma'lumotlar</text><text x="500.0" y="195.5" font-size="17" text-anchor="middle" font-weight="normal" fill="#5b6478">bazasi (MB)</text></svg><figcaption>1-rasm. Axborot tizimining tarkibi: markazda — ma'lumotlar bazasi</figcaption></figure>
+<div class="box ex"><span class="t">Misol: LMS (lms.fstu.uz)</span>Texnik vositalar — universitet serverlari va tarmoq; dasturiy ta'minot — Moodle va MBBT; ma'lumotlar — kurslar, topshiriqlar, baholar; odamlar — talabalar, o'qituvchilar, administratorlar; qoidalar — kim nimani ko'ra olishi va o'zgartira olishi.</div>
+<p>MB — axborot tizimining yuragi: sayt ko'rinishi yoki dastur almashsa ham, ma'lumotlar bazada saqlanib qoladi.</p>
+
+<h3>4. Nega fayllar va Excel yetmaydi</h3>
+<p>MB paydo bo'lishidan oldin har bir dastur ma'lumotni o'z fayllarida saqlagan (<b>faylli tizim</b>). Bugun ham ko'p joyda har bo'limning o'z Excel fayli bor. Ma'lumot va foydalanuvchilar ko'paygan sari quyidagi muammolar chiqadi:</p>
+<table class="t"><thead><tr><th style="width:19%">Muammo</th><th style="width:41%">Fayllar / Excel</th><th>Ma'lumotlar bazasi</th></tr></thead><tbody>
+<tr><td>Takrorlanish</td><td>bir talaba dekanat, buxgalteriya va kutubxona fayllarida — har birida biroz boshqacha</td><td>har bir fakt bir joyda, boshqalar unga havola qiladi</td></tr>
+<tr><td>Ziddiyat</td><td>bir faylda telefon yangilandi, boshqasida eskisi qoldi</td><td>bitta nusxa — ziddiyat bo'lmaydi</td></tr>
+<tr><td>Noto'g'ri ma'lumot</td><td>ball ustuniga «yuz» yoki 150 yozish mumkin</td><td>turlar va cheklovlar (masalan, 0–100)</td></tr>
+<tr><td>Bir vaqtda ishlash</td><td>fayl «band»; oxirgi saqlagan boshqalarning o'zgarishini o'chirib yuboradi</td><td>yuzlab foydalanuvchi bir vaqtda; tranzaksiyalar</td></tr>
+<tr><td>Xavfsizlik</td><td>faylni ochgan odam hammasini ko'radi</td><td>har kimga faqat ruxsat etilgan qismi</td></tr>
+<tr><td>Qidiruv va hajm</td><td>million qatorda sekin, ko'p ishi qo'lda</td><td>SQL so'rov va indeks bilan soniyaning ulushida</td></tr>
+<tr><td>Nosozlik</td><td>kompyuter buzilsa, fayl yo'qolishi mumkin</td><td>o'zgarishlar jurnali, zaxira nusxa va tiklash</td></tr></tbody></table>
+<div class="box key"><span class="t">Esda tuting</span>Excel hisob-kitob va kichik ro'yxatlar uchun qulay. Ko'p foydalanuvchili, katta va o'zaro bog'langan ma'lumot uchun ma'lumotlar bazasi kerak.</div>
+
+<h3>5. MB elementlari: maydon, yozuv, jadval</h3>
+<figure><svg viewBox="0 0 1000 270" font-family="Segoe UI, Arial, sans-serif"><rect x="285" y="62" width="150" height="146" fill="#d9f2ec"/><rect x="185" y="136" width="660" height="36" fill="#ffedc7"/><rect x="185" y="62" width="660" height="38" fill="#0f766e"/><text x="235.0" y="87" font-size="16" text-anchor="middle" font-weight="600" fill="#fff">talaba_id</text><text x="360.0" y="87" font-size="16" text-anchor="middle" font-weight="600" fill="#fff">familiya</text><text x="500.0" y="87" font-size="16" text-anchor="middle" font-weight="600" fill="#fff">ism</text><text x="645.0" y="87" font-size="16" text-anchor="middle" font-weight="600" fill="#fff">tugilgan_sana</text><text x="785.0" y="87" font-size="16" text-anchor="middle" font-weight="600" fill="#fff">ortacha_ball</text><text x="235.0" y="124" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">1</text><text x="360.0" y="124" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">Karimov</text><text x="500.0" y="124" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">Aziz</text><text x="645.0" y="124" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">2005-03-14</text><text x="785.0" y="124" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">4.25</text><line x1="185" y1="136" x2="845" y2="136" stroke="#cbd5e1" stroke-width="1"/><text x="235.0" y="160" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">2</text><text x="360.0" y="160" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">Aliyeva</text><text x="500.0" y="160" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">Nilufar</text><text x="645.0" y="160" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">2006-11-02</text><text x="785.0" y="160" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">4.80</text><line x1="185" y1="172" x2="845" y2="172" stroke="#cbd5e1" stroke-width="1"/><text x="235.0" y="196" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">3</text><text x="360.0" y="196" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">Toshev</text><text x="500.0" y="196" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">Bobur</text><text x="645.0" y="196" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">2005-07-21</text><text x="785.0" y="196" font-size="16" text-anchor="middle" font-weight="normal" fill="#1d2433">3.90</text><line x1="185" y1="208" x2="845" y2="208" stroke="#cbd5e1" stroke-width="1"/><rect x="185" y="62" width="660" height="146" fill="none" stroke="#0f766e" stroke-width="2"/><rect x="285" y="62" width="150" height="146" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="7 5"/><rect x="185" y="136" width="660" height="36" fill="none" stroke="#d97706" stroke-width="3"/><rect x="730" y="176" width="110" height="28" rx="6" fill="none" stroke="#2563eb" stroke-width="2.5"/><text x="360.0" y="30" font-size="18" text-anchor="middle" font-weight="700" fill="#0f766e">Maydon (ustun)</text><line x1="360.0" y1="36" x2="360.0" y2="59" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ar)"/><text x="8" y="160.0" font-size="18" text-anchor="start" font-weight="700" fill="#b45309">Yozuv (qator)</text><line x1="140" y1="154.0" x2="181" y2="154.0" stroke="#b45309" stroke-width="2.2" marker-end="url(#ar)"/><text x="930" y="188.0" font-size="18" text-anchor="middle" font-weight="700" fill="#2563eb">Qiymat</text><text x="930" y="208.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#2563eb">(katak)</text><line x1="896" y1="184.0" x2="849" y2="184.0" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ar)"/><path d="M185 218 v10 H845 v-10" fill="none" stroke="#0f766e" stroke-width="2"/><text x="515.0" y="256" font-size="18" text-anchor="middle" font-weight="700" fill="#0f766e">Jadval «talaba» — bir xil tuzilmali yozuvlar to'plami</text></svg><figcaption>2-rasm. Jadval, yozuv (qator), maydon (ustun) va qiymat</figcaption></figure>
+<ul>
+<li><b>Maydon</b> (ustun, atribut) — ma'lumotning eng kichik nomlangan birligi: familiya, tug'ilgan sana.</li>
+<li><b>Yozuv</b> (qator) — bitta obyekt haqidagi mantiqan bog'langan maydonlar to'plami: bitta talabaning barcha ma'lumoti.</li>
+<li><b>Jadval</b> (eski manbalarda «fayl») — bir xil tuzilmali yozuvlar to'plami: barcha talabalar.</li>
+<li><b>Ma'lumotlar bazasi</b> — o'zaro bog'langan jadvallar to'plami.</li>
+</ul>
+<h4>Maydon xossalari va turlari</h4>
+<p>Har bir maydon uchun <b>nomi</b>, <b>turi</b>, <b>uzunligi</b> (matn uchun eng ko'p belgilar soni), <b>aniqligi</b> (kasr sonda verguldan keyingi raqamlar soni) va <b>majburiyligi</b> (bo'sh qolishi mumkinmi) belgilanadi.</p>
+<table class="t"><thead><tr><th style="width:15%">Turi</th><th style="width:24%">Nima saqlanadi</th><th style="width:27%">PostgreSQL'da</th><th>Misol</th></tr></thead><tbody>
+<tr><td>Butun son</td><td>sanoq, raqam</td><td><code>INTEGER</code>, <code>BIGINT</code></td><td>86, 2026</td></tr>
+<tr><td>Kasr son</td><td>pul, ball, o'lcham</td><td><code>NUMERIC(p, s)</code></td><td><code>NUMERIC(5,2)</code> — jami 5 raqam, 2 tasi verguldan keyin: 999.99 gacha</td></tr>
+<tr><td>Matn</td><td>ism, manzil, telefon</td><td><code>VARCHAR(n)</code>, <code>TEXT</code></td><td>'Karimov'</td></tr>
+<tr><td>Sana va vaqt</td><td>tug'ilgan kun, dars vaqti</td><td><code>DATE</code>, <code>TIMESTAMP</code></td><td>'2026-12-10', '2026-12-10 15:20'</td></tr>
+<tr><td>Mantiqiy</td><td>ha / yo'q</td><td><code>BOOLEAN</code></td><td>TRUE, FALSE</td></tr></tbody></table>
+<div class="box warn"><span class="t">Tipik xato</span>Sanani matn turida saqlamang: saralash va hisob noto'g'ri bo'ladi (matn sifatida «10.12.2026» «09.01.2027» dan katta). Telefon raqamini esa son emas, matn (<code>VARCHAR</code>) turida saqlang: unda <code>+</code> belgisi bor va u bilan hisob-kitob qilinmaydi.</div>
+
+<h3>6. Ma'lumotlar bazasini boshqarish tizimi (MBBT)</h3>
+<div class="box def"><span class="t">Ta'rif</span><b>MBBT</b> — ma'lumotlar bazasini yaratish, uni yangilab turish, ma'lumotlarni qidirish va himoya qilish uchun dasturiy va til vositalari majmuasi. Foydalanuvchilar va dasturlar ma'lumotga to'g'ridan-to'g'ri emas, faqat MBBT orqali murojaat qiladi.</div>
+<figure><svg viewBox="0 0 1000 240" font-family="Segoe UI, Arial, sans-serif"><line x1="250" y1="47" x2="372" y2="125" stroke="#1d2433" stroke-width="2.2" marker-end="url(#ar)"/><line x1="250" y1="125" x2="372" y2="125" stroke="#1d2433" stroke-width="2.2" marker-end="url(#ar)"/><line x1="250" y1="203" x2="372" y2="125" stroke="#1d2433" stroke-width="2.2" marker-end="url(#ar)"/><text x="311" y="116" font-size="15" text-anchor="middle" font-weight="700" fill="#0f766e">SQL</text><rect x="10" y="18" width="240" height="58" rx="10" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/><text x="130.0" y="42.239999999999995" font-size="17" text-anchor="middle" font-weight="700" fill="#1d2433">pgAdmin</text><text x="130.0" y="64.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#5b6478">administrator, o'qituvchi</text><rect x="10" y="96" width="240" height="58" rx="10" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/><text x="130.0" y="120.24000000000001" font-size="17" text-anchor="middle" font-weight="700" fill="#1d2433">LMS sayti</text><text x="130.0" y="142.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#5b6478">talabalar brauzerda</text><rect x="10" y="174" width="240" height="58" rx="10" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/><text x="130.0" y="198.24" font-size="17" text-anchor="middle" font-weight="700" fill="#1d2433">Mobil ilova</text><text x="130.0" y="220.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#5b6478">telefonda</text><rect x="380" y="30" width="310" height="190" rx="12" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/><text x="535" y="64" font-size="20" text-anchor="middle" font-weight="700" fill="#1d2433">MBBT (PostgreSQL)</text><text x="400" y="102" font-size="16" text-anchor="start" font-weight="normal" fill="#1d2433">• so'rovni tekshiradi va bajaradi</text><text x="400" y="132" font-size="16" text-anchor="start" font-weight="normal" fill="#1d2433">• ruxsatlarni tekshiradi</text><text x="400" y="162" font-size="16" text-anchor="start" font-weight="normal" fill="#1d2433">• tranzaksiya va jurnal yuritadi</text><text x="400" y="192" font-size="16" text-anchor="start" font-weight="normal" fill="#1d2433">• xotira va diskni boshqaradi</text><line x1="692" y1="125" x2="798" y2="125" stroke="#1d2433" stroke-width="2.2" marker-end="url(#ar)" marker-start="url(#ar)"/><text x="745" y="112" font-size="15" text-anchor="middle" font-weight="normal" fill="#5b6478">o'qish</text><text x="745" y="150" font-size="15" text-anchor="middle" font-weight="normal" fill="#5b6478">yozish</text><path d="M805 64 V190 A92.5 12 0 0 0 990 190 V64" fill="#eef1f6" stroke="#475569" stroke-width="2"/><ellipse cx="897.5" cy="64" rx="92.5" ry="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/><text x="897.5" y="127.4" font-size="20" text-anchor="middle" font-weight="700" fill="#1d2433">MB</text><text x="897.5" y="153.0" font-size="18" text-anchor="middle" font-weight="normal" fill="#5b6478">diskdagi fayllar</text></svg><figcaption>3-rasm. Foydalanuvchilar va dasturlar ma'lumotga faqat MBBT orqali murojaat qiladi</figcaption></figure>
+<h4>MBBT'ning asosiy vazifalari</h4>
+<table class="t"><thead><tr><th style="width:26%">Vazifa</th><th>Ma'nosi</th><th style="width:27%">Misol</th></tr></thead><tbody>
+<tr><td>Ma'lumotlarni diskda boshqarish</td><td>fayllarni o'zi tashkil qiladi; foydalanuvchi fayllarni emas, jadvallarni ko'radi</td><td>jadval — MBBT ichidagi fayllar</td></tr>
+<tr><td>Operativ xotirani boshqarish</td><td>ko'p ishlatiladigan ma'lumotni RAM'da (buferda) ushlab, tez javob beradi</td><td>kesh</td></tr>
+<tr><td>Tranzaksiyalar</td><td>bir nechta amal yoki to'liq bajariladi, yoki umuman bajarilmaydi</td><td>pul o'tkazmasi: yechish + qo'shish</td></tr>
+<tr><td>Jurnal, zaxira va tiklash</td><td>har bir o'zgarish jurnalga yoziladi; nosozlikdan keyin baza tiklanadi</td><td>elektr o'chsa ham ma'lumot butun</td></tr>
+<tr><td>MB tillari</td><td>tuzilmani yaratish (DDL), ma'lumot bilan ishlash (DML), ruxsatlar (DCL)</td><td><code>CREATE</code>, <code>SELECT</code>, <code>GRANT</code></td></tr>
+<tr><td>Xavfsizlik va yaxlitlik</td><td>foydalanuvchilar, huquqlar, cheklovlar</td><td>talaba faqat o'z bahosini ko'radi</td></tr></tbody></table>
+<pre>-- DDL: tuzilmani yaratish
+CREATE TABLE talaba (talaba_id INTEGER PRIMARY KEY, familiya VARCHAR(50));
+-- DML: ma'lumot bilan ishlash
+INSERT INTO talaba VALUES (1, 'Karimov');
+SELECT familiya FROM talaba WHERE talaba_id = 1;
+-- DCL: ruxsat berish
+GRANT SELECT ON talaba TO dekanat;</pre>
+<p class="small">Bu buyruqlarni keyingi amaliyotlarda o'zingiz yozasiz; hozir faqat qaysi til nima uchun ekanini biling.</p>
+<h4>Zamonaviy MBBT'lar</h4>
+<table class="t"><thead><tr><th style="width:21%">MBBT</th><th style="width:25%">Turi</th><th style="width:19%">Litsenziya</th><th>Qayerda ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>PostgreSQL</b></td><td>relyatsion (obyekt-relyatsion)</td><td>bepul, ochiq kodli</td><td>veb-xizmatlar, davlat va bank tizimlari — <b>bizning darslarda</b></td></tr>
+<tr><td><b>MySQL</b> / MariaDB</td><td>relyatsion</td><td>bepul (Community)</td><td>veb-saytlar (WordPress, Moodle)</td></tr>
+<tr><td><b>Microsoft SQL Server</b></td><td>relyatsion</td><td>pullik (bepul Express)</td><td>korxona tizimlari</td></tr>
+<tr><td><b>Oracle Database</b></td><td>relyatsion</td><td>pullik</td><td>yirik banklar va korxonalar</td></tr>
+<tr><td><b>SQLite</b></td><td>relyatsion, dasturga o'rnatilgan</td><td>bepul</td><td>telefon ilovalari, brauzerlar</td></tr>
+<tr><td><b>MongoDB</b></td><td>NoSQL (hujjatli)</td><td>bepul (Community)</td><td>katta va tez o'zgaradigan ma'lumot</td></tr></tbody></table>
+<p class="small">Access, FoxPro, Paradox, Clipper — 1990-yillarda ommabop bo'lgan stol usti MBBT'lari. FoxPro va Paradox bugun ishlatilmaydi, Access esa kichik ofis bazalarida uchraydi.</p>
+
+<h3>7. MB rivojlanishining qisqa tarixi</h3>
+<table class="t"><thead><tr><th style="width:17%">Davr</th><th>Nima bo'ldi</th></tr></thead><tbody>
+<tr><td>1960-yillar</td><td>faylli tizimlar; birinchi MBBT'lar: ierarxik IBM IMS (Apollo kosmik dasturi uchun) va tarmoq modeli (CODASYL)</td></tr>
+<tr><td>1970</td><td>E. F. Codd relyatsion modelni taklif qildi: ma'lumot jadvallarda, bog'lanish — qiymatlar orqali</td></tr>
+<tr><td>1974–1979</td><td>IBM'da SQL tili yaratildi; 1979-yilda Oracle — birinchi tijoriy SQL MBBT</td></tr>
+<tr><td>1986</td><td>SQL — ANSI standarti (1987-yildan ISO standarti ham)</td></tr>
+<tr><td>1990-yillar</td><td>shaxsiy kompyuterlarda MBBT (Access, FoxPro); ochiq kodli MySQL (1995) va PostgreSQL (1996)</td></tr>
+<tr><td>2000–2010-yillar</td><td>Internet va katta ma'lumotlar (Big Data) → NoSQL (MongoDB, 2009) va taqsimlangan bazalar</td></tr>
+<tr><td>Bugun</td><td>bulutli MB xizmatlari; sun'iy intellekt: oddiy tildagi savoldan SQL so'rov yaratish (Text-to-SQL)</td></tr></tbody></table>
+
+<h3>8. MB qo'llaniladigan sohalar</h3>
+<table class="t"><thead><tr><th style="width:22%">Soha</th><th>Nima saqlanadi</th></tr></thead><tbody>
+<tr><td>Ta'lim</td><td>talabalar, guruhlar, dars jadvali, baholar (LMS, Hemis)</td></tr>
+<tr><td>Bank va to'lovlar</td><td>hisob raqamlar, kartalar, o'tkazmalar — har bir to'lov tranzaksiya</td></tr>
+<tr><td>Tibbiyot</td><td>bemor kartalari, tahlillar, retseptlar</td></tr>
+<tr><td>Davlat xizmatlari</td><td>fuqarolar, hujjatlar, arizalar (my.gov.uz)</td></tr>
+<tr><td>Savdo va logistika</td><td>tovarlar, ombor qoldig'i, buyurtmalar, yetkazib berish</td></tr>
+<tr><td>Transport</td><td>chiptalar, reyslar, joylarni band qilish</td></tr></tbody></table>
+
+<div class="box key"><span class="t">Xulosa</span><ul>
+<li>Ma'lumot — belgilar, axborot — ularning ma'nosi.</li>
+<li>MB — predmet sohaga oid, tizimlashtirilgan va bog'langan ma'lumotlar; MBBT — uni boshqaradigan dastur.</li>
+<li>MB fayllarga nisbatan takrorlanish va ziddiyatni yo'qotadi; yaxlitlik, xavfsizlik va bir vaqtda ishlashni ta'minlaydi.</li>
+<li>Jadval yozuvlardan, yozuv maydonlardan iborat; har bir maydonning nomi, turi va uzunligi bor.</li>
+<li>Bugungi asosiy model — relyatsion; darslarimizda PostgreSQL ishlatiladi.</li></ul></div>
+<h4>Nazorat savollari</h4>
+<ol class="q2">
+<li>Ma'lumot va axborotning farqi nimada? O'z misolingizni keltiring.</li>
+<li>Ma'lumotlar bazasiga ta'rif bering. Predmet soha nima?</li>
+<li>Axborot tizimi qanday qismlardan iborat? MB uning qayerida turadi?</li>
+<li>Fayllar (Excel) bilan ishlashning kamida to'rtta kamchiligini ayting.</li>
+<li>Maydon, yozuv va jadvalni bitta misolda ko'rsating.</li>
+<li>Telefon raqami va tug'ilgan sana qaysi turda saqlanadi? Nega?</li>
+<li>MBBT'ning asosiy vazifalarini sanang. DDL va DML farqi nima?</li>
+<li>To'rtta zamonaviy MBBT'ni ayting va qayerda ishlatilishini tushuntiring.</li></ol>
+
+<h2 id="a" class="newpage">2-qism. Amaliy mashg'ulot: MBBT'ni o'rnatish va sozlash</h2>
+<div class="goals">
+  <div class="panel"><h4>Maqsad</h4><p style="margin:0">Kompyuterga PostgreSQL MBBT'ni o'rnatish, pgAdmin orqali ulanish va o'z familiyangiz bilan birinchi bazani yaratish.</p></div>
+  <div class="panel"><h4>Nima kerak</h4><ul><li>Windows 10/11 (64-bit), ~1 GB bo'sh joy</li><li>Internet va administrator huquqi</li><li>Kompyuter bo'lmasa — 2.7-bo'lim</li></ul></div>
+</div>
+
+<h3>2.1. O'rnatishdan oldin: asosiy tushunchalar</h3>
+<table class="t"><thead><tr><th style="width:19%">Tushuncha</th><th>Ma'nosi</th><th style="width:32%">PostgreSQL'da</th></tr></thead><tbody>
+<tr><td>Server</td><td>fonda ishlaydigan va ma'lumotni saqlaydigan dastur</td><td>PostgreSQL xizmati</td></tr>
+<tr><td>Mijoz</td><td>server bilan «gaplashadigan» oyna: SQL yuboradi, natijani ko'rsatadi</td><td>pgAdmin 4, psql, DBeaver</td></tr>
+<tr><td>Port</td><td>serverning tarmoqdagi «eshik raqami»</td><td><b>5432</b> (MySQL — 3306)</td></tr>
+<tr><td>Superfoydalanuvchi</td><td>barcha huquqlarga ega asosiy foydalanuvchi</td><td><code>postgres</code> (MySQL — <code>root</code>)</td></tr>
+<tr><td>Xizmat (service)</td><td>Windows yonganda avtomatik ishga tushadigan fon dasturi</td><td><code>postgresql-x64-NN</code> (NN — versiya)</td></tr></tbody></table>
+<p>O'rnatuvchilar odatda bir necha variant taklif qiladi: <b>faqat server</b>, <b>faqat mijoz</b> (boshqa kompyuterdagi serverga ulanish uchun), <b>to'liq</b> va <b>tanlab o'rnatish</b> (custom). O'qish uchun bizga bitta kompyuterda ham server, ham mijoz kerak.</p>
+
+<h3>2.2. PostgreSQL'ni o'rnatish (Windows)</h3>
+<ol class="steps">
+<li><b>Yuklab olish.</b> <code>postgresql.org/download</code> → Windows → <i>Download the installer</i> (EDB sayti) → eng so'nggi versiya, Windows x86-64.</li>
+<li><b>Ishga tushirish.</b> Yuklangan faylni oching (kerak bo'lsa — <i>Run as administrator</i>) → <i>Next</i>.</li>
+<li><b>Installation Directory</b> — o'zgartirmang.</li>
+<li><b>Select Components</b> — ✔ PostgreSQL Server, ✔ pgAdmin 4, ✔ Command Line Tools; <i>Stack Builder</i> belgisini olib tashlang.</li>
+<li><b>Data Directory</b> — o'zgartirmang: bazalar shu papkada saqlanadi.</li>
+<li><b>Password</b> — <code>postgres</code> superfoydalanuvchisi uchun parol o'ylab toping va <b>daftarga yozib qo'ying</b>: u har ulanishda so'raladi.</li>
+<li><b>Port</b> — 5432, o'zgartirmang.</li>
+<li><b>Advanced Options → Locale</b> — <i>[Default locale]</i>.</li>
+<li><b>Pre Installation Summary → Ready to Install</b> — <i>Next</i>; o'rnatish 2–5 daqiqa davom etadi.</li>
+<li><b>Completing</b> — <i>Launch Stack Builder at exit?</i> belgisini olib tashlang → <i>Finish</i>.</li>
+</ol>
+<div class="box warn"><span class="t">Eng ko'p uchraydigan xato</span>6-qadamdagi parolni unutish. Uni tiklash qiyin, ko'pincha qayta o'rnatishga to'g'ri keladi. Parolni darhol yozib qo'ying.</div>
+
+<h3>2.3. Tekshirish va ulanish</h3>
+<ol class="steps">
+<li>Pusk → <b>Services</b> (Xizmatlar): <code>postgresql-x64-NN</code> xizmatining holati — <i>Running</i> (ishlamoqda).</li>
+<li>Pusk → <b>pgAdmin 4</b>. Birinchi ochilishda pgAdmin o'zining «master password»ini so'rashi mumkin — bu faqat pgAdmin uchun parol; o'ylab toping va eslab qoling.</li>
+<li>Chap panelda <b>Servers → PostgreSQL NN</b> → o'rnatishdagi parolni kiriting. Ulanish bo'lsa, ichida <i>Databases</i> va <i>Login/Group Roles</i> ko'rinadi.</li></ol>
+
+<h3>2.4. Birinchi baza va birinchi so'rov</h3>
+<ol class="steps">
+<li><b>Databases</b> → o'ng tugma → <b>Create → Database…</b> → nomi: <code>familiya_db</code> (masalan, <code>karimov_db</code>: kichik harf, lotin, bo'sh joysiz) → <i>Save</i>.</li>
+<li><code>karimov_db</code> ni tanlang → o'ng tugma → <b>Query Tool</b>.</li>
+<li>Quyidagini yozing va ▶ (yoki F5) bosing:</li></ol>
+<pre>SELECT version();                                -- PostgreSQL versiyasi
+SELECT current_database(), current_user, now();  -- qaysi baza, kim, qachon</pre>
+<p>Kutilgan natija (sana va vaqt sizda boshqacha bo'ladi):</p>
+<pre> current_database | current_user |              now
+------------------+--------------+-------------------------------
+ karimov_db       | postgres     | 2026-12-10 15:35:12.481927+05</pre>
+<p>Grafik oyna orqada SQL buyruqlarni bajaradi. Tekshirib ko'ring: Query Tool'da <code>CREATE DATABASE karimov_test;</code> ni bajaring, so'ng <i>Databases</i> ustida o'ng tugma → <i>Refresh</i> — yangi baza paydo bo'ladi.</p>
+<div class="box ex"><span class="t">Qo'shimcha: psql — buyruqlar qatori</span>Pusk → <b>SQL Shell (psql)</b> → to'rt marta Enter (server, baza, port, foydalanuvchi — standart qiymatlar) → parol.
+<pre>postgres=# \l                 -- bazalar ro'yxati
+postgres=# \c karimov_db      -- bazaga o'tish
+karimov_db=# SELECT now();
+karimov_db=# \q               -- chiqish</pre></div>
+
+<h3>2.5. Muammolar va yechimlar</h3>
+<table class="t"><thead><tr><th style="width:33%">Belgi</th><th>Yechim</th></tr></thead><tbody>
+<tr><td>Parol o'tmaydi</td><td>klaviatura tili va Caps Lock'ni tekshiring; parol unutilgan bo'lsa — qayta o'rnatish: <i>Uninstall</i> + <code>C:\Program Files\PostgreSQL</code> papkasini o'chirish</td></tr>
+<tr><td>Port bosqichida 5432 emas, 5433 taklif qilindi</td><td>kompyuterda boshqa PostgreSQL bor (5432 band); 5433 ni qoldiring va ulanishda ham 5433 ni yozing</td></tr>
+<tr><td>O'rnatish oxirida «database cluster initialisation failed» yoki «Failed to load SQL modules»</td><td>o'rnatuvchini administrator sifatida qayta ishga tushiring, antivirusni vaqtincha o'chiring, Locale'da <i>C</i> ni tanlang. Windows foydalanuvchi nomida kirill harf yoki bo'sh joy bo'lsa ham shu xato chiqishi mumkin</td></tr>
+<tr><td>pgAdmin uzoq ochiladi, oq ekran</td><td>1–2 daqiqa kuting yoki qayta oching</td></tr>
+<tr><td><code>database "karimov_db" does not exist</code></td><td>nomda xato bor yoki baza pgAdmin'da katta harf bilan yaratilgan (<code>Karimov_db</code>): bunday nom SQL'da faqat qo'shtirnoq ichida topiladi — <code>"Karimov_db"</code>. Nomlarni doim kichik harf bilan yozing</td></tr><tr><td>Mac yoki Linux</td><td>Mac: <code>postgresapp.com</code>; Linux: <code>sudo apt install postgresql</code></td></tr></tbody></table>
+
+<h3>2.6. Muqobil: MySQL</h3>
+<p>MySQL'ni tanlasangiz: <code>dev.mysql.com/downloads</code> → <i>MySQL Community Server</i> (Windows uchun MSI o'rnatuvchi). O'rnatish oxiridagi sozlash bosqichida quyidagilar so'raladi:</p>
+<table class="t"><thead><tr><th style="width:31%">Sozlama</th><th>Ma'nosi</th><th style="width:27%">Tavsiya</th></tr></thead><tbody>
+<tr><td>Server turi (config type)</td><td>kompyuterning vazifasi</td><td>Development Computer</td></tr>
+<tr><td>TCP/IP va port</td><td>tarmoq orqali ulanish</td><td>✔, 3306</td></tr>
+<tr><td><code>root</code> paroli</td><td>superfoydalanuvchi paroli</td><td>yozib qo'ying</td></tr>
+<tr><td>Windows xizmati nomi</td><td>fon dasturining nomi</td><td>standart nomni qoldiring</td></tr>
+<tr><td>Windows bilan birga ishga tushirish</td><td>kompyuter yonganda server ham yonadi</td><td>✔</td></tr></tbody></table>
+<p>Mijoz sifatida <b>MySQL Workbench</b> yoki <b>DBeaver</b> ishlatiladi. Keyingi amaliyotlardagi SQL buyruqlari ikkala MBBT'da deyarli bir xil; farqlarini darslarda aytamiz.</p>
+
+<h3>2.7. Kompyuter bo'lmasa — brauzerda mashq qilish</h3>
+<ul><li><code>onecompiler.com/postgresql</code> — PostgreSQL brauzerda, ro'yxatdan o'tmasdan; telefonda ham ishlaydi.</li>
+<li><code>db-fiddle.com</code> — PostgreSQL yoki MySQL tanlash mumkin.</li></ul>
+<p class="small">Bu faqat mashq uchun vaqtinchalik yechim: bunday saytlarda bazangiz saqlanib qolmaydi. O'rnatishni imkon qadar tezroq kompyuterda bajaring.</p>
+
+<h3>2.8. Topshiriq</h3>
+<div class="box key"><span class="t">1-amaliy mashg'ulot</span><ol>
+<li>PostgreSQL'ni (yoki MySQL'ni) o'z kompyuteringizga o'rnating.</li>
+<li><code>familiya_db</code> bazasini yarating va unda <code>SELECT version(), current_database(), now();</code> so'rovini bajaring.</li>
+<li><b>Skrinshot</b> oling: chap panelda baza nomi, o'ngda so'rov natijasi ko'rinsin; butun ekran, soat ko'rinib tursin.</li></ol>
+<p style="margin:5px 0 0">ER-diagramma bo'yicha topshiriq — 2-dars qo'llanmasida. Topshirish tartibi, muddati va baholash — LMS'dagi topshiriqda.</p></div>
+<h4>Nazorat savollari</h4>
+<ol class="q2"><li>Server va mijozning farqi nima? pgAdmin ulardan qaysi biri?</li>
+<li>PostgreSQL va MySQL'ning standart portlari qaysi?</li>
+<li><code>postgres</code> foydalanuvchisi kim va uning paroli qachon beriladi?</li>
+<li>Bitta PostgreSQL serverida nechta baza bo'lishi mumkin?</li>
+<li><code>CREATE DATABASE</code> buyrug'i qaysi tilga (DDL yoki DML) kiradi?</li></ol>
+
+<h2 id="i">Ilovalar</h2>
+<h3>A. Test: o'zingizni tekshiring</h3>
+<div class="test"><ol>
+<li>Ma'lumotning inson tushungan ma'nosi — bu: <div class="opts"><span>A) ma'lumot</span><span>B) axborot</span><span>C) maydon</span><span>D) yozuv</span></div></li>
+<li>Bitta obyekt haqidagi bog'langan maydonlar to'plami: <div class="opts"><span>A) jadval</span><span>B) ma'lumotlar bazasi</span><span>C) yozuv</span><span>D) domen</span></div></li>
+<li>Quyidagilardan qaysi biri MBBT vazifasi emas? <div class="opts"><span>A) tranzaksiyalarni boshqarish</span><span>B) zaxira va tiklash</span><span>C) matn hujjatini bezash</span><span>D) foydalanuvchi huquqlari</span></div></li>
+<li>Jadval tuzilmasini yaratadigan til: <div class="opts"><span>A) DML</span><span>B) DDL</span><span>C) DCL</span><span>D) HTML</span></div></li>
+<li>Tug'ilgan sana uchun to'g'ri tur: <div class="opts"><span>A) VARCHAR(10)</span><span>B) INTEGER</span><span>C) DATE</span><span>D) BOOLEAN</span></div></li>
+<li>Relyatsion modelni kim va qachon taklif qilgan? <div class="opts"><span>A) E. F. Codd, 1970</span><span>B) T. Berners-Lee, 1991</span><span>C) E. F. Codd, 1986</span><span>D) P. Chen, 1976</span></div></li>
+<li>PostgreSQL'ning standart porti: <div class="opts"><span>A) 80</span><span>B) 3306</span><span>C) 1433</span><span>D) 5432</span></div></li>
+<li>Qaysi biri MB'ning fayllarga nisbatan afzalligi emas? <div class="opts"><span>A) takrorlanish kamayadi</span><span>B) ko'p foydalanuvchi bir vaqtda ishlaydi</span><span>C) ma'lumot faqat bitta dasturga bog'liq</span><span>D) yaxlitlik cheklovlari</span></div></li>
+</ol><p class="small">Javoblar qo'llanmaning eng oxirida.</p></div>
+
+<h3>B. Lug'at</h3>
+<table class="t lug"><thead><tr><th style="width:31%">O'zbekcha</th><th style="width:37%">Ruscha</th><th>Inglizcha</th></tr></thead><tbody>
+<tr><td>ma'lumot</td><td>данные</td><td>data</td></tr>
+<tr><td>axborot</td><td>информация</td><td>information</td></tr>
+<tr><td>ma'lumotlar bazasi (MB)</td><td>база данных (БД)</td><td>database (DB)</td></tr>
+<tr><td>MB boshqarish tizimi (MBBT)</td><td>СУБД</td><td>DBMS</td></tr>
+<tr><td>predmet soha</td><td>предметная область</td><td>domain</td></tr>
+<tr><td>axborot tizimi</td><td>информационная система</td><td>information system</td></tr>
+<tr><td>maydon (ustun)</td><td>поле (столбец)</td><td>field (column)</td></tr>
+<tr><td>yozuv (qator)</td><td>запись (строка)</td><td>record (row)</td></tr>
+<tr><td>jadval</td><td>таблица</td><td>table</td></tr>
+<tr><td>tranzaksiya</td><td>транзакция</td><td>transaction</td></tr>
+<tr><td>zaxira nusxa</td><td>резервная копия</td><td>backup</td></tr>
+<tr><td>mijoz / server</td><td>клиент / сервер</td><td>client / server</td></tr></tbody></table>
+
+<h3>C. Qo'shimcha o'qish</h3>
+<ul><li>S. I. Zokirov, M. M. Sobirov. <i>Ma'lumotlar bazasi.</i> Darslik. Farg'ona: Fer-Teach, 2026.</li>
+<li>A. D. Dilshodov. <i>Ma'lumotlar bazasi.</i> Darslik. Farg'ona: Fer-Teach, 2025.</li>
+<li>PostgreSQL rasmiy hujjatlari: <code>postgresql.org/docs</code> (inglizcha).</li>
+<li>SQL bo'yicha boshlang'ich darslar: <code>w3schools.com/sql</code>.</li></ul>
+<div class="ans">Test javoblari: 1 — B, 2 — C, 3 — C, 4 — B, 5 — C, 6 — A, 7 — D, 8 — C.</div>
+
+</body>
+</html>

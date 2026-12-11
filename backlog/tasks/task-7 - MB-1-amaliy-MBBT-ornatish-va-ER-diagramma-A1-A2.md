@@ -1,12 +1,12 @@
 ---
 id: TASK-7
 title: 'MB 1-amaliy: MBBT o''rnatish va ER-diagramma (A1, A2)'
-status: In Progress
+status: To Do
 assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:53:00Z'
-updated_date: '2026-12-09T21:07:00Z'
+updated_date: '2026-12-09T22:01:00Z'
 due_date: '2026-12-10'
 labels:
   - amaliy
@@ -63,4 +63,6 @@ ordinal: 60
 2026-12-09 · Foydalanuvchi: 1-ma'ruza ham shu darsga qo'shildi (TASK-6). konspekt.md, slaydlar (35) va yoriqnoma (4 bet) birlashtirilgan dars uchun qayta yozildi: MB/MBBT/arxitektura, relyatsion model va kalitlar, normallashtirish (vedomost -> 5 jadval) -> ER/draw.io; o'rnatish uyga (shanbagacha). Tekshirildi: PDF'lar rasmga aylantirib ko'rildi.
 
 2026-12-09 · Foydalanuvchi: ma'ruza va amaliyot alohida. 1-amaliy materiallari amaliyot-only holatiga qaytarildi (konspekt + 30 daqiqalik variant, slaydlar 26, yoriqnoma 3 bet); 1-ma'ruza alohida: MB/onlayn/1-maruza/ (TASK-6).
+
+2026-12-09 · To'xtatildi: foydalanuvchi so'rovi bilan TASK-24 (1–2-dars qo'llanmasi) faol. Qolgan: #2 alohida LMS topshiriq matni, #3 tayyorgarlik.md.
 <!-- SECTION:NOTES:END -->

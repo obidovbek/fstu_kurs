@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>КС, практика 1 — во время занятия</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.3pt; line-height: 1.32; color: #111; margin: 0; }
+  h1 { font-size: 15pt; margin: 0; color: #1F3864; }
+  .sub { color: #444; font-size: 9.8pt; border-bottom: 1.5px solid #2E75B6; padding: 2px 0 4px; margin-bottom: 7px; }
+  h2 { font-size: 11.8pt; color: #1F3864; margin: 10px 0 3px; }
+  table { border-collapse: collapse; width: 100%; margin: 3px 0 5px; }
+  th, td { border: 1px solid #b9b9b9; padding: 3px 6px; vertical-align: top; text-align: left; }
+  th { background: #EEF2F7; font-weight: 600; }
+  td.t { white-space: nowrap; font-weight: 600; width: 13mm; }
+  td.s { white-space: nowrap; width: 11mm; color: #444; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; }
+  pre { font-family: Consolas, monospace; font-size: 9pt; background: #F5F5F5; border: 1px solid #ddd; padding: 3px 6px; margin: 2px 0 5px; line-height: 1.25; }
+  .box { border: 1px solid #b9b9b9; padding: 4px 8px; margin: 4px 0 6px; }
+  .a { font-weight: 700; color: #1F3864; }
+  .say { font-style: italic; }
+  ol, ul { margin: 2px 0 4px 17px; padding: 0; }
+  li { margin: 1px 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .small { font-size: 9.3pt; color: #333; }
+  .p2 { line-height: 1.26; }
+  .p2 th, .p2 td { padding: 2px 6px; }
+  .p2 h2 { margin: 7px 0 2px; }
+</style>
+</head>
+<body>
+
+<div class="page">
+<h1>Компьютерные сети · Практика 1 · Packet Tracer и первая LAN</h1>
+<div class="sub">Пятница, 11.12.2026 · 15:20–16:20 (Ташкент) · D7-25 DIr, D5-25 KIr, D3-25 SIr · BBB 23633 (курс 35) · слайды — 25 шт.</div>
+
+<div class="box"><b>До 15:10:</b> ☐ войти в BBB, загрузить <code>slaydlar.pdf</code> &nbsp; ☐ включить запись &nbsp; ☐ Packet Tracer открыт, пустой файл &nbsp; ☐ запасной файл <code>namoyish_1-amaliy.pkt</code> &nbsp; ☐ проверить демонстрацию экрана<br>
+Это <b>первое</b> занятие с этими группами, лекция — после практики, в 16:30 (BBB 23634).</div>
+
+<h2>Ход занятия</h2>
+<table>
+<tr><th>Время</th><th>Слайд</th><th>Что делаю</th><th>Что говорю / ответ</th></tr>
+<tr><td class="t">0–6</td><td class="s">1–5</td><td>Знакомство, план, расписание, опрос, установка PT</td><td class="say">«Здравствуйте! Я буду вести у вас онлайн-занятия по компьютерным сетям. Сегодня практика, а в 16:30 — лекция. Есть Packet Tracer — повторяйте за мной, нет — смотрите, занятие записывается.»</td></tr>
+<tr><td class="t">6–14</td><td class="s">6–10</td><td>LAN, концентратор и коммутатор, кабели, IP и MAC</td><td class="say">«Концентратор рассылает всем подряд. Коммутатор запоминает, кто на каком порту, и шлёт только нужному.» <span class="a" style="font-style:normal">Опрос 1: B</span></td></tr>
+<tr><td class="t">14–16</td><td class="s">11</td><td>Схема окна, затем демонстрация экрана</td><td>Внизу слева — устройства, молния — кабели, внизу справа — Simulation, конверт — Add Simple PDU</td></tr>
+<tr><td class="t">16–31</td><td class="s">12–17</td><td>Демонстрация: сборка → IP → ping → <code>arp -a</code> → <code>show mac address-table</code></td><td class="say">«Кто сделал — поставьте плюс в чат.» <span class="a" style="font-style:normal">Опрос 2: B</span></td></tr>
+<tr><td class="t">31–41</td><td class="s">18–21</td><td>Simulation: PC1 → PC3. ARP — всем, ping — только PC3. Окно PDU → OSI Model</td><td class="say">«Коммутатор открывает только уровни 1 и 2: смотрит на MAC, а не на IP. Подробно — на лекции.» <span class="a" style="font-style:normal">Опрос 3: C</span></td></tr>
+<tr><td class="t">41–52</td><td class="s">22</td><td>Назад в Realtime. Самостоятельная: N = номер в журнале, 2 коммутатора + 6 ПК</td><td>7–10 минут. 1–2 студентам — «Make presenter», пусть покажут экран</td></tr>
+<tr><td class="t">52–60</td><td class="s">23–25</td><td>Задание и оценивание, тестовый вопрос, итоги</td><td>Срок: 13.12, 23:59. <span class="a">Тест: B</span>. «В 16:30 — лекция, ссылка в курсе, раздел 12 недели.»</td></tr>
+</table>
+
+<h2>Демонстрация — шаги</h2>
+<div class="two">
+<div>
+<b>1. Устройства и кабели</b>
+<ol>
+<li>Network Devices → Switches → <b>2960</b></li>
+<li>End Devices → <b>PC</b> × 4 (PC0–PC3)</li>
+<li>Connections → <b>Copper Straight-Through</b></li>
+<li>PC0 FastEthernet0 → Switch0 Fa0/1; PC1 → Fa0/2; PC2 → Fa0/3; PC3 → Fa0/4</li>
+<li>Оранжевые — <b>Fast Forward Time</b> (2–3 раза)</li>
+</ol>
+<b>2. IP-адреса</b>
+<ol>
+<li>PC → Desktop → IP Configuration → Static</li>
+<li>PC0 <code>192.168.1.1</code>, PC1 <code>.2</code>, PC2 <code>.3</code>, PC3 <code>.4</code></li>
+<li>Щёлкнуть в Subnet Mask → <code>255.255.255.0</code></li>
+<li>Gateway пустой, закрыть окно</li>
+</ol>
+</div>
+<div>
+<b>3. Проверка</b>
+<ol>
+<li>PC0 → Desktop → Command Prompt</li>
+<li><code>ipconfig</code>, затем <code>ping 192.168.1.3</code></li>
+<li><code>arp -a</code> — MAC-адрес соседа</li>
+<li>Switch0 → CLI → Enter → <code>show mac address-table</code><br><span class="small">если ошибка: <code>show mac-address-table</code></span></li>
+</ol>
+<b>4. Simulation</b>
+<ol>
+<li>Внизу справа <b>Simulation</b></li>
+<li>Edit Filters: только <b>ARP</b> и <b>ICMP</b></li>
+<li>Add Simple PDU: <b>PC1</b>, затем <b>PC3</b></li>
+<li><b>Capture / Forward</b> — по одному нажатию</li>
+<li>Щёлкнуть конверт → <b>OSI Model</b>; заново — Reset Simulation</li>
+</ol>
+</div>
+</div>
+</div>
+
+<div class="page p2">
+<h2 style="margin-top:0">Готовые фразы</h2>
+<table>
+<tr><th style="width:36mm">Момент</th><th>Что сказать</th></tr>
+<tr><td>Кабель оранжевый</td><td class="say">«Оранжевый — это нормально: коммутатор около 30 секунд проверяет новый порт. Нажмём Fast Forward Time.»</td></tr>
+<tr><td>IP и маска</td><td class="say">«При маске 255.255.255.0 первые три числа — номер сети, последнее — номер компьютера. У всех наших компьютеров сеть 192.168.1.»</td></tr>
+<tr><td>Первая строка ping — timed out</td><td class="say">«Это нормально: компьютер сначала спрашивал MAC-адрес соседа. Повторим ping — придут все четыре ответа.»</td></tr>
+<tr><td>Таблица MAC</td><td class="say">«Мы ничего не настраивали — коммутатор сам узнал, кто на каком порту.»</td></tr>
+<tr><td>Simulation, ARP</td><td class="say">«Время остановлено, пакет шагает по кнопке. PC1 спрашивает у всех: у кого 192.168.1.4? Отвечает только PC3.»</td></tr>
+<tr><td>Ping (ICMP)</td><td class="say">«А теперь ping идёт только к PC3 — коммутатор уже знает, где он. Внизу справа — Successful.»</td></tr>
+<tr><td>Окно PDU</td><td class="say">«Внутри конверта уровни: третий — IP-адреса, второй — MAC-адреса, первый — порт. Это инкапсуляция, на лекции разберём все семь уровней.»</td></tr>
+<tr><td>Самостоятельная</td><td class="say">«N — ваш номер в журнале. Два коммутатора, шесть компьютеров, сеть 192.168.N.0. Имена латиницей, с вашей фамилией.»</td></tr>
+<tr><td>Задание</td><td class="say">«Сдать файл .pkt и четыре скриншота до воскресенья, 23:59. Списанные работы и отчёты, написанные ИИ, не принимаются.»</td></tr>
+</table>
+
+<h2>Ожидаемый результат</h2>
+<div class="two">
+<pre>C:\&gt;ping 192.168.1.3
+Reply from 192.168.1.3: bytes=32 time&lt;1ms TTL=128
+Reply from 192.168.1.3: bytes=32 time&lt;1ms TTL=128
+Reply from 192.168.1.3: bytes=32 time&lt;1ms TTL=128
+Reply from 192.168.1.3: bytes=32 time&lt;1ms TTL=128
+    Packets: Sent = 4, Received = 4, Lost = 0</pre>
+<pre>Switch&gt;show mac address-table
+Vlan    Mac Address       Type      Ports
+   1    0001.c7a3.5b01    DYNAMIC   Fa0/1
+   1    00d0.ba8e.4c21    DYNAMIC   Fa0/3</pre>
+</div>
+<p class="small" style="margin:0">Simulation (PC1 → PC3): ARP-запрос → коммутатор → PC0, PC2, PC3 (всем) → отвечает только PC3 → ICMP: PC1 → коммутатор → только PC3 → ответ → <b>Successful</b>.</p>
+
+<h2>Если что-то не так</h2>
+<table>
+<tr><th>Студент говорит</th><th>Что делать</th></tr>
+<tr><td>«Кабель красный»</td><td>Не тот кабель: удалить, ПК–коммутатор — Straight-Through, коммутатор–коммутатор — Cross-Over</td></tr>
+<tr><td>«Все строки Request timed out»</td><td>Проверить IP: первые три числа совпадают? Маска указана?</td></tr>
+<tr><td>«Invalid Command»</td><td>Пробел и буквы: <code>ping 192.168.1.3</code></td></tr>
+<tr><td>«Нет IP Configuration»</td><td>Открыта вкладка Config, нужна <b>Desktop</b></td></tr>
+<tr><td>«В Simulation ничего не двигается»</td><td>Нажать Capture / Forward; в Edit Filters отмечен ICMP?</td></tr>
+<tr><td>«Слишком много конвертов»</td><td>Edit Filters → только ARP и ICMP</td></tr>
+<tr><td>«Packet Tracer просит логин»</td><td>Аккаунт netacad.com, при первом запуске нужен интернет</td></tr>
+<tr><td>«Можно русификатор?»</td><td>Не нужно: все названия на занятиях — на английском, как в оригинале</td></tr>
+</table>
+
+<h2>Быстрые ответы</h2>
+<ul>
+<li><b>Чем коммутатор отличается от маршрутизатора?</b> — Коммутатор работает внутри одной сети по MAC-адресам, маршрутизатор соединяет разные сети и выбирает путь по IP.</li>
+<li><b>Почему Default Gateway пустой?</b> — Шлюз — выход в другую сеть, то есть маршрутизатор. Сегодня его нет.</li>
+<li><b>Почему 192.168?</b> — Частные адреса для домашних и офисных сетей. Домашний Wi-Fi выдаёт такие же.</li>
+<li><b>Что такое TTL=128?</b> — «Срок жизни» пакета, каждый маршрутизатор уменьшает его на 1. Windows начинает со 128.</li>
+<li><b>На настоящем компьютере так же?</b> — Да: <code>cmd</code> → <code>ping</code>, <code>ipconfig</code>, <code>arp -a</code>.</li>
+<li><b>Не знаю ответа:</b> «Хороший вопрос, точный ответ скажу на следующем занятии».</li>
+</ul>
+</div>
+
+</body>
+</html>

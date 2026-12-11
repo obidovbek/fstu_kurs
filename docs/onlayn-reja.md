@@ -18,7 +18,7 @@
    - `konspekt.md` — o'qituvchi uchun: daqiqalar bo'yicha nima deyiladi, buyruqlar, kutilgan natija, tipik xatolar va ularni tuzatish;
    - `tayyorgarlik.md` — o'qituvchining o'zi uchun kengaytirilgan matn: mavzuni tushuntirish, hayotiy misollar va tayyor hikoyalar, jonli namoyish, ehtimoliy savollarga javoblar (namuna: `KT/onlayn/1-maruza/`);
    - `yoriqnoma.pdf` (manbasi `yoriqnoma.html`) — dars paytida bir qarab eslash uchun: daqiqa/slayd bo'yicha oqim, so'rovnoma javoblari, shpargalka jadvallari;
-   - `slaydlar.pdf` — BBB'ga yuklanadi;
+   - `slaydlar.pptx` + `slaydlar.pdf` — oddiy uslubda (oq fon, Calibri, bitta ko'k rang, emoji yo'q), PowerPoint'da tahrirlanadi; PDF BBB'ga yuklanadi;
    - `topshiriq.md` — talaba uchun, jurnal raqami bo'yicha variantli;
    - `sorovnoma.md` — BBB so'rovnoma va test savollari.
 5. **Yozib olish:** har dars BBB'da yoziladi — kela olmaganlar keyin ko'radi.
@@ -40,6 +40,27 @@
 | 9 | Ju 25.12 14:10 | 3-ma'ruza | Amaliy sath (HTTP, DNS, FTP, pochta), boshqaruv (SNMP, ICMP), xavfsizlik (kriptografiya, TLS, VPN, firewall/IDS), IPv6, SDN, sensor tarmoqlar + yakuniy nazoratga tayyorgarlik | M11–M15 | 10–15-dars ma'ruzalari |
 
 **O'qituvchi tayyorgarligi (KT):** har amaliyotdan oldin namoyishni Packet Tracer'da o'zingiz bir marta to'liq bajarasiz (konspektdagi buyruqlar bilan, ~30–40 daqiqa). Ma'ruzadan oldin konspektni bir marta ovoz chiqarib o'qib chiqasiz.
+
+## KT — D7, D5, D3 guruhlar (kurs 35 "Компьютерные сети", rus tilida)
+
+5 ma'ruza + 7 amaliy, materiallar `KT/onlayn-ru/<N-maruza | N-amaliy>/` (mazmuni o'zbekcha darslar bilan bir xil, slaydlar va yo'riqnoma ruscha; o'qituvchi uchun matn — o'zbekcha `tayyorgarlik.md`).
+
+| # | Sana | Dars | BBB cmid | Mavzu |
+| --- | --- | --- | --- | --- |
+| 1 | Ju 11.12 15:20 | 1-amaliy | 23633 | = KT 1-amaliy (Packet Tracer va birinchi LAN) |
+| 2 | Ju 11.12 16:30 | 1-ma'ruza | 23634 | = KT 1-ma'ruza (tarmoq xaritasi, OSI va TCP/IP), amaliyotdan keyin |
+| 3 | Sha 12.12 13:00 | 2-ma'ruza | 23635 | hali rejalanmagan |
+| 4 | Sha 12.12 16:30 | 2-amaliy | 23636 | hali rejalanmagan |
+| 5 | Pa 17.12 16:30 | 3-ma'ruza | 23637 | hali rejalanmagan |
+| 6 | Ju 18.12 13:00 | 3-amaliy | 23638 | hali rejalanmagan |
+| 7 | Ju 18.12 16:30 | 4-ma'ruza | 23639 | hali rejalanmagan |
+| 8 | Sha 19.12 13:00 | 5-ma'ruza | 23640 | hali rejalanmagan |
+| 9 | Sha 19.12 16:30 | 4-amaliy | 23641 | hali rejalanmagan |
+| 10 | Se 22.12 14:10 | 5-amaliy | 23642 | hali rejalanmagan |
+| 11 | Cho 23.12 13:00 | 6-amaliy | 23643 | hali rejalanmagan |
+| 12 | Ju 25.12 16:30 | 7-amaliy | 23644 | hali rejalanmagan |
+
+Ustma-ust: Sha 12.12 13:00 (kurs 22 2-amaliy) va Sha 19.12 13:00 (kurs 22 6-amaliy) — kurs 35 ma'ruzasi bilan bir vaqtda.
 
 ## MB — Ma'lumotlar bazasi (kurs 19; D7, D5, D3 — kurs 36)
 

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>KT 1-amaliy — dars paytida</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.4pt; line-height: 1.33; color: #111; margin: 0; }
+  h1 { font-size: 15pt; margin: 0; color: #1F3864; }
+  .sub { color: #444; font-size: 9.8pt; border-bottom: 1.5px solid #2E75B6; padding: 2px 0 4px; margin-bottom: 7px; }
+  h2 { font-size: 11.8pt; color: #1F3864; margin: 10px 0 3px; }
+  table { border-collapse: collapse; width: 100%; margin: 3px 0 5px; }
+  th, td { border: 1px solid #b9b9b9; padding: 3px 6px; vertical-align: top; text-align: left; }
+  th { background: #EEF2F7; font-weight: 600; }
+  td.t { white-space: nowrap; font-weight: 600; width: 13mm; }
+  td.s { white-space: nowrap; width: 11mm; color: #444; }
+  code { font-family: Consolas, monospace; font-size: 9.6pt; }
+  pre { font-family: Consolas, monospace; font-size: 9pt; background: #F5F5F5; border: 1px solid #ddd; padding: 3px 6px; margin: 2px 0 5px; line-height: 1.25; }
+  .box { border: 1px solid #b9b9b9; padding: 4px 8px; margin: 4px 0 6px; }
+  .a { font-weight: 700; color: #1F3864; }
+  ol, ul { margin: 2px 0 4px 17px; padding: 0; }
+  li { margin: 1px 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .small { font-size: 9.4pt; color: #333; }
+</style>
+</head>
+<body>
+
+<div class="page">
+<h1>KT 1-amaliy · Packet Tracer va birinchi LAN</h1>
+<div class="sub">Juma, 11.12.2026 · 13:00–14:00 (Toshkent) · BBB 23368 · slaydlar.pdf — 24 ta</div>
+
+<div class="box"><b>12:45 gacha:</b> ☐ BBB'ga kirish, <code>slaydlar.pdf</code> yuklash &nbsp; ☐ yozib olishni yoqish &nbsp; ☐ Packet Tracer ochiq, bo'sh fayl &nbsp; ☐ zaxira fayl <code>namoyish_1-amaliy.pkt</code> &nbsp; ☐ ekran ulashishni sinash</div>
+
+<h2>Dars oqimi</h2>
+<table>
+<tr><th>Vaqt</th><th>Slayd</th><th>Nima qilaman</th><th>Nima deyman / javob</th></tr>
+<tr><td class="t">0–5</td><td class="s">1–4</td><td>Salom, bugungi reja. So'rovnoma: Packet Tracer bormi? O'rnatish — faqat o'qib beraman</td><td>"Bo'lsa — men bilan birga bajaring, bo'lmasa — kuzating, dars yozib olinyapti."</td></tr>
+<tr><td class="t">5–13</td><td class="s">5–9</td><td>LAN, hub va switch, kabellar, IP va MAC</td><td>Hub — hammaga, switch — faqat kerakli portga. Maska 255.255.255.0: birinchi uchta son bir xil = bitta tarmoq. <span class="a">So'rovnoma 1: B</span></td></tr>
+<tr><td class="t">13–15</td><td class="s">10</td><td>Sxema, keyin ekranni ulashib, haqiqiy oyna</td><td>Pastda chapda qurilmalar, chaqmoq — kabellar, pastda o'ngda Simulation, konvert — Add Simple PDU</td></tr>
+<tr><td class="t">15–30</td><td class="s">11–16</td><td>Namoyish: qurish → IP → ping → <code>arp -a</code> → <code>show mac address-table</code></td><td>Har qadamdan keyin: "Kim bajardi — chatga +". <span class="a">So'rovnoma 2: B</span></td></tr>
+<tr><td class="t">30–40</td><td class="s">17–20</td><td>Simulation: PC1 → PC3. ARP hammaga, ping faqat PC3 ga. PDU oynasi → OSI Model</td><td>"Switch faqat 1–2-sathni ochadi — IP'ga qaramaydi, MAC'ga qaraydi." <span class="a">So'rovnoma 3: C</span></td></tr>
+<tr><td class="t">40–52</td><td class="s">21</td><td>Realtime'ga qaytaman. Mustaqil ish: N = jurnal №, 2 switch + 6 PC</td><td>7–10 daqiqa. 1–2 talabaga "Make presenter" — ekranini ko'rsatsin</td></tr>
+<tr><td class="t">52–60</td><td class="s">22–24</td><td>Topshiriq va baholash, test savoli, xulosa, keyingi dars</td><td>Muddat: 13.12, 23:59. <span class="a">Test: B</span>. Shanba 13:00 — 2-amaliy</td></tr>
+</table>
+
+<h2>Namoyish — qadamlar</h2>
+<div class="two">
+<div>
+<b>1. Qurilmalar va kabellar</b>
+<ol>
+<li>Network Devices → Switches → <b>2960</b></li>
+<li>End Devices → <b>PC</b> × 4 (PC0–PC3)</li>
+<li>Connections → <b>Copper Straight-Through</b></li>
+<li>PC0 FastEthernet0 → Switch0 Fa0/1; PC1 → Fa0/2; PC2 → Fa0/3; PC3 → Fa0/4</li>
+<li>To'q sariq bo'lsa — <b>Fast Forward Time</b> (2–3 marta)</li>
+</ol>
+<b>2. IP manzillar</b>
+<ol>
+<li>PC → Desktop → IP Configuration → Static</li>
+<li>PC0 <code>192.168.1.1</code>, PC1 <code>.2</code>, PC2 <code>.3</code>, PC3 <code>.4</code></li>
+<li>Subnet Mask katagini bosish → <code>255.255.255.0</code></li>
+<li>Gateway bo'sh, oynani yopish</li>
+</ol>
+</div>
+<div>
+<b>3. Tekshirish</b>
+<ol>
+<li>PC0 → Desktop → Command Prompt</li>
+<li><code>ipconfig</code>, keyin <code>ping 192.168.1.3</code></li>
+<li><code>arp -a</code> — qo'shnining MAC manzili</li>
+<li>Switch0 → CLI → Enter → <code>show mac address-table</code><br><span class="small">xato bersa: <code>show mac-address-table</code></span></li>
+</ol>
+<b>4. Simulation</b>
+<ol>
+<li>Pastda o'ngda <b>Simulation</b></li>
+<li>Edit Filters: faqat <b>ARP</b> va <b>ICMP</b></li>
+<li>Add Simple PDU: <b>PC1</b>, keyin <b>PC3</b></li>
+<li><b>Capture / Forward</b> — bir martadan</li>
+<li>Konvertni bosish → <b>OSI Model</b>; qayta — Reset Simulation</li>
+</ol>
+</div>
+</div>
+</div>
+
+<div class="page">
+<h2 style="margin-top:0">Kutilgan natijalar</h2>
+<div class="two">
+<div>
+<pre>C:\&gt;ping 192.168.1.3
+Reply from 192.168.1.3: bytes=32 time&lt;1ms TTL=128
+Reply from 192.168.1.3: bytes=32 time&lt;1ms TTL=128
+Reply from 192.168.1.3: bytes=32 time&lt;1ms TTL=128
+Reply from 192.168.1.3: bytes=32 time&lt;1ms TTL=128
+    Packets: Sent = 4, Received = 4, Lost = 0</pre>
+<span class="small">Birinchi qator "Request timed out" bo'lsa — normal (ARP). Yana bir marta ping — 4/4.</span>
+<pre>C:\&gt;arp -a
+  Internet Address   Physical Address   Type
+  192.168.1.3        00d0.ba8e.4c21     dynamic</pre>
+</div>
+<div>
+<pre>Switch&gt;show mac address-table
+Vlan    Mac Address       Type      Ports
+   1    0001.c7a3.5b01    DYNAMIC   Fa0/1
+   1    00d0.ba8e.4c21    DYNAMIC   Fa0/3</pre>
+<span class="small">Faqat ping qilgan ikki kompyuter ko'rinadi — qolganlari hali hech narsa jo'natmagan. MAC raqamlar sizda boshqacha.</span>
+<p style="margin:6px 0 2px"><b>Simulation ketma-ketligi (PC1 → PC3):</b></p>
+<ol>
+<li>PC1: ping kutib turadi, ARP so'rovi chiqadi</li>
+<li>Switch ARP'ni <b>hammaga</b> tarqatadi: PC0, PC2, PC3</li>
+<li>PC0 va PC2 tashlab yuboradi, <b>PC3 javob beradi</b></li>
+<li>Ping (ICMP): PC1 → switch → <b>faqat PC3</b></li>
+<li>Javob PC1 ga → pastda o'ngda <b>Successful</b></li>
+</ol>
+</div>
+</div>
+
+<h2>PDU oynasi (OSI Model) — nimani ko'rsataman</h2>
+<table>
+<tr><th style="width:24mm">Qator</th><th>Nima yozilgan</th><th>Nima deyman</th></tr>
+<tr><td>Layer 3</td><td><code>IP Header Src. IP: 192.168.1.2, Dest. IP: 192.168.1.4</code>, <code>ICMP Message Type: 8</code></td><td>IP manzillar — "qayerdan, qayerga". 8 — so'rov, 0 — javob</td></tr>
+<tr><td>Layer 2</td><td><code>Ethernet II Header 0001.… &gt;&gt; 00D0.…</code>; ARP'da qabul qiluvchi <code>FFFF.FFFF.FFFF</code></td><td>MAC manzillar. FFFF… — "hammaga"</td></tr>
+<tr><td>Layer 1</td><td><code>Port(s): FastEthernet0</code></td><td>Qaysi portdan bitlar chiqdi</td></tr>
+</table>
+<p class="small" style="margin:0">Switch'dagi konvertda faqat Layer 1 va 2 to'lgan — "switch 2-sathda ishlaydi" degan gapning isboti.</p>
+
+<h2>Xato bo'lsa</h2>
+<table>
+<tr><th>Belgi</th><th>Nima qilish kerak</th></tr>
+<tr><td>Kabel uchi qizil</td><td>Kabel turi noto'g'ri: o'chirib, kompyuter–switch Straight-Through, switch–switch Cross-Over bilan qayta ulash</td></tr>
+<tr><td>Uzoq vaqt to'q sariq</td><td>Fast Forward Time yoki 30 soniya kutish</td></tr>
+<tr><td>Hamma qator Request timed out</td><td>IP'ning birinchi uchta soni bir xilmi, maska yozilganmi — IP Configuration'ni tekshirish</td></tr>
+<tr><td>Invalid Command</td><td>Bo'sh joy va harflar: <code>ping 192.168.1.3</code></td></tr>
+<tr><td>IP Configuration yo'q</td><td>Config emas, <b>Desktop</b> yorlig'i</td></tr>
+<tr><td>Simulation'da yurmayapti</td><td>Capture / Forward bosish; Edit Filters'da ICMP bormi</td></tr>
+<tr><td>Simulation'da konvert juda ko'p</td><td>Edit Filters → faqat ARP va ICMP</td></tr>
+<tr><td>Packet Tracer qotdi</td><td>Qayta ochish → File → Open → zaxira fayl</td></tr>
+</table>
+
+<h2>Tez javoblar</h2>
+<ul>
+<li><b>Switch va router farqi?</b> — Switch bitta tarmoq ichida MAC bo'yicha, router tarmoqlarni ulaydi va IP bo'yicha yo'l tanlaydi. Router — ertaga.</li>
+<li><b>Gateway nega bo'sh?</b> — Gateway boshqa tarmoqqa chiqish eshigi (router). Bizda router yo'q.</li>
+<li><b>Nega 192.168?</b> — Uy va ofis ichidagi xususiy manzillar. Uydagi Wi-Fi ham shunday manzil beradi.</li>
+<li><b>TTL=128 nima?</b> — Paketning "umri", har routerdan o'tganda 1 ga kamayadi. Windows 128 dan boshlaydi.</li>
+<li><b>Haqiqiy kompyuterda ham shundaymi?</b> — Ha: <code>cmd</code> → <code>ping</code>, <code>ipconfig</code>, <code>arp -a</code>.</li>
+<li><b>Bilmagan savol:</b> "Hozir Packet Tracer'da sinab ko'ramiz" yoki "Keyingi darsda aniq javob beraman".</li>
+</ul>
+</div>
+
+</body>
+</html>
