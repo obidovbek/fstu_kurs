@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>MB 2-amaliy — dars paytida</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.4pt; line-height: 1.33; color: #111; margin: 0; }
+  h1 { font-size: 15pt; margin: 0; color: #1F3864; }
+  .sub { color: #444; font-size: 9.8pt; border-bottom: 1.5px solid #2E75B6; padding: 2px 0 4px; margin-bottom: 7px; }
+  h2 { font-size: 11.8pt; color: #1F3864; margin: 10px 0 3px; }
+  table { border-collapse: collapse; width: 100%; margin: 3px 0 5px; }
+  th, td { border: 1px solid #b9b9b9; padding: 3px 6px; vertical-align: top; text-align: left; }
+  th { background: #EEF2F7; font-weight: 600; }
+  td.t { white-space: nowrap; font-weight: 600; width: 13mm; }
+  td.s { white-space: nowrap; width: 11mm; color: #444; }
+  td.c, th.c { text-align: center; }
+  code { font-family: Consolas, monospace; font-size: 9.6pt; }
+  pre { font-family: Consolas, monospace; font-size: 9pt; background: #F5F5F5; border: 1px solid #ddd; padding: 3px 6px; margin: 2px 0 5px; line-height: 1.25; white-space: pre-wrap; }
+  .box { border: 1px solid #b9b9b9; padding: 4px 8px; margin: 4px 0 6px; }
+  .a { font-weight: 700; color: #1F3864; }
+  .r { color: #C00000; }
+  ol, ul { margin: 2px 0 4px 17px; padding: 0; }
+  li { margin: 1px 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .small { font-size: 9.5pt; color: #333; }
+  table.res td, table.res th { font-family: Consolas, monospace; font-size: 9pt; padding: 1px 5px; }
+  table.err td { font-size: 9.8pt; padding: 2px 5px; }
+  table.err code { font-size: 8.9pt; }
+  table.fix td { padding: 2px 6px; }
+  table.fix code { font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<div class="page">
+<h1>MB 2-amaliy · Jadvallar, cheklovlar, INSERT / UPDATE / DELETE</h1>
+<div class="sub">Shanba, 12.12.2026 · 14:10–15:10 (Toshkent) · BBB 23046 · slaydlar.pdf — 22 ta · 13:00 da KT darsi, tanaffus 10 daqiqa</div>
+
+<div class="box"><b>KT darsidan oldin:</b> ☐ pgAdmin ochiq, serverga ulangan (parol) &nbsp; ☐ <code>namoyish.sql</code> Bloknotda ochiq &nbsp; ☐ Query Tool shrifti 16 &nbsp; ☐ zaxira baza <code>sinov_univer</code> bor<br>
+<b>14:05:</b> ☐ BBB'ga kirish, <code>slaydlar.pdf</code> yuklash &nbsp; ☐ yozib olishni yoqish &nbsp; ☐ ekran ulashishni sinash (pgAdmin oynasi)</div>
+
+<h2>Dars oqimi</h2>
+<table>
+<tr><th>Vaqt</th><th>Slayd</th><th>Nima qilaman</th><th>Nima deyman / javob</th></tr>
+<tr><td class="t">0–5</td><td class="s">1–3</td><td>Salom, reja. So'rovnoma: mohiyat bazada nimaga aylanadi</td><td>"Payshanba kuni diagramma chizdik — bugun undan haqiqiy jadvallar quramiz." <span class="a">Javob: B (jadval)</span></td></tr>
+<tr><td class="t">5–18</td><td class="s">4–8</td><td>SQL guruhlari, diagramma → jadval, turlar, cheklovlar</td><td>"Javon yasaymiz (DDL), kitob teramiz (DML), qidiramiz (SELECT)." Telefon — VARCHAR, pul — NUMERIC. <span class="a">So'rovnoma 1: B</span></td></tr>
+<tr><td class="t">18–42</td><td class="s">9–18</td><td>Ekranni ulashaman. <code>namoyish.sql</code> — 0–8-bloklar</td><td>Har blokdan keyin: "Bajarganlar chatga +". Qo'riqchilardan oldin: "Nima bo'ladi?" <span class="a">So'rovnoma 2: B · 3: C</span></td></tr>
+<tr><td class="t">42–52</td><td class="s">19</td><td>Ulashishni to'xtataman. Mustaqil ish: ota + bola jadval, 8 daqiqa</td><td>"Chatga: ikki jadval nomi va FK qatori." 1–2 talabaga taqdimotchi huquqi — xatosini birga o'qiymiz</td></tr>
+<tr><td class="t">52–60</td><td class="s">20–22</td><td>Topshiriq, test savoli, xulosa</td><td>Muddat: Du 14.12, <b>12:00</b>. <span class="a">Test: B (ALTER TABLE)</span>. Du 14.12 14:10 — 3-amaliy (SELECT)</td></tr>
+</table>
+
+<h2>Namoyish — bloklar <span class="small" style="font-weight:normal">(blokni belgilayman → F5; bitta buyruq — kursorni qo'yib Alt+F5)</span></h2>
+<div class="two">
+<div>
+<b>0. Baza</b>
+<ol>
+<li>Databases → o'ng tugma → Create → Database → <code>familiya_univer</code> (kichik harf) → Save</li>
+<li>Shu bazani tanlab → Tools → <b>Query Tool</b>. Yorliqda baza nomi bor</li>
+</ol>
+<b>1-blok.</b> <code>fakultet</code>, keyin <code>guruh</code> — "avval ota, keyin bola". Messages: <code>CREATE TABLE</code>. Ko'rinmasa: Tables → o'ng tugma → <b>Refresh</b><br>
+<b>2-blok.</b> <code>talaba</code>, <code>fan</code>, <code>baho</code>. "PK (talaba_id, fan_id) — bitta fandan bitta baho. CASCADE — 7-blokda ko'ramiz"<br>
+<b>3-blok — INSERT.</b> fakultet → guruh → talaba → fan → baho
+<ul>
+<li><code>'G''ulomov'</code>, <code>'Ma''lumotlar bazasi'</code> — "apostrof ikki marta"</li>
+<li>fan 3 — kredit yozilmadi → <b>6</b> (DEFAULT); baho (4, 1, 77) — sana <b>bugun</b></li>
+<li>SELECT'larni <b>bittadan</b>: talaba 5 qator (Yusupova telefoni <code>[null]</code>), fan 3 (kredit 6, 5, 6), baho 7</li>
+</ul>
+<b>4-blok — qo'riqchilar.</b> Har birini <b>alohida</b>, oldin chatga "Nima bo'ladi?". Xabarlar — 2-bet. 6-buyruq (Qodirov, +998915550011) — o'tadi
+<div style="margin-top:7px"><b>Tez javoblar</b>
+<ul class="small">
+<li>ALTER — tuzilma (ustun), UPDATE — ma'lumot (qator)</li>
+<li>DELETE — qatorlar, jadval qoladi; DROP — jadvalning o'zi</li>
+<li>Telefon — VARCHAR: boshida + va 0, hisob qilinmaydi</li>
+<li>Ikki NULL telefon — UNIQUE buzilmaydi</li>
+<li>MySQL — FK alohida qatorda; <code>MODIFY COLUMN</code></li>
+<li>Bilmagan savol — "Hozir sinab ko'ramiz"</li>
+</ul></div>
+</div>
+<div>
+<b>5-blok — ALTER.</b> ADD <code>email</code> → <code>telefon</code> TYPE VARCHAR(20) → RENAME <code>email</code> TO <code>pochta</code> → DROP <code>pochta</code>; <code>sinov</code> → <code>sinov_eski</code> → DROP. "ALTER — tuzilma, UPDATE — ma'lumot"<br>
+<b>6-blok — UPDATE, DELETE.</b> Messages: <code>UPDATE 1</code>, <code>UPDATE 1</code>, <code>DELETE 1</code>. <code>SELECT * FROM baho</code> — 6 qator, (3, 3, 70) oxirida. <span class="r">WHERE'siz buyruqni bajarmayman</span> — faqat slaydda<br>
+<b>7-blok — bog'langan.</b>
+<ol>
+<li><code>DELETE FROM guruh WHERE guruh_id = 3</code> → xato: "Yusupova bor, ota o'chmaydi"</li>
+<li><code>SELECT ... WHERE talaba_id = 4</code> — 1 qator → DELETE talaba 4 → yana SELECT — 0 (CASCADE)</li>
+<li>Guruh 3 ni qayta o'chiraman → <code>DELETE 1</code></li>
+</ol>
+<b>8-blok.</b> <code>DROP TABLE guruh;</code> → xato. To'g'ri tartibni faqat aytaman: baho → talaba → fan → guruh → fakultet. <b>Bajarmayman</b> — jadvallar 3-amaliyda kerak<br>
+<b>Vaqt ortsa:</b> baza → o'ng tugma → <b>ERD For Database</b> — "payshanbadagi diagramma bilan solishtiring"
+<div class="box" style="margin-top:6px"><b>B reja</b> (chalkashib ketsa):<br><code>DROP TABLE IF EXISTS baho, talaba, fan, guruh, fakultet CASCADE;</code> → 1-blokdan qayta (2–3 daqiqa) yoki <code>sinov_univer</code> dagi natijani ko'rsataman</div>
+</div>
+</div>
+</div>
+
+<div class="page">
+<h2 style="margin-top:0">Qo'riqchilar — kutilgan xabarlar (PostgreSQL'da tekshirilgan)</h2>
+<table class="err">
+<tr><th style="width:36mm">XATO</th><th>ERROR / DETAIL</th></tr>
+<tr><td><b>1 · NOT NULL</b><br><span class="small">familiyasiz talaba yo'q</span></td><td><code>null value in column "familiya" of relation "talaba" violates not-null constraint</code><br><code>DETAIL: Failing row contains (6, null, Bobur, null, null, 1).</code></td></tr>
+<tr><td><b>2 · UNIQUE</b><br><span class="small">telefon Karimovniki</span></td><td><code>duplicate key value violates unique constraint "talaba_telefon_key"</code><br><code>DETAIL: Key (telefon)=(+998901112233) already exists.</code></td></tr>
+<tr><td><b>3 · CHECK</b><br><span class="small">ball 0–100</span></td><td><code>new row for relation "baho" violates check constraint "baho_ball_check"</code><br><code>DETAIL: Failing row contains (2, 2, 120, 2026-12-12).</code></td></tr>
+<tr><td><b>4 · FOREIGN KEY</b><br><span class="small">99-guruh yo'q</span></td><td><code>insert or update on table "talaba" violates foreign key constraint "talaba_guruh_id_fkey"</code><br><code>DETAIL: Key (guruh_id)=(99) is not present in table "guruh".</code></td></tr>
+<tr><td><b>5 · PRIMARY KEY</b><br><span class="small">bu fandan bahosi bor</span></td><td><code>duplicate key value violates unique constraint "baho_pkey"</code><br><code>DETAIL: Key (talaba_id, fan_id)=(1, 1) already exists.</code></td></tr>
+<tr><td><b>6 · 7-blok</b><br><span class="small">guruhda talaba bor</span></td><td><code>update or delete on table "guruh" violates foreign key constraint "talaba_guruh_id_fkey" on table "talaba"</code><br><code>DETAIL: Key (guruh_id)=(3) is still referenced from table "talaba".</code></td></tr>
+<tr><td><b>7 · 8-blok</b><br><span class="small">avval bola, keyin ota</span></td><td><code>cannot drop table guruh because other objects depend on it</code><br><code>HINT: Use DROP ... CASCADE to drop the dependent objects too.</code></td></tr>
+</table>
+<p class="small" style="margin:0">O'qish: <b>ERROR</b> — nima buzildi, <b>DETAIL</b> — qaysi qiymat. Nom oxiri: _pkey — PK, _key — UNIQUE, _fkey — FK, _check — CHECK. Ruscha chiqsa: ОШИБКА / ПОДРОБНОСТИ — ma'nosi bir xil.</p>
+
+<div class="two" style="margin-top:6px">
+<div>
+<h2 style="margin-top:0">3-blokdan keyin: talaba</h2>
+<table class="res">
+<tr><th>id</th><th>familiya</th><th>ism</th><th>tug'ilgan</th><th>telefon</th><th>g</th></tr>
+<tr><td>1</td><td>Karimov</td><td>Aziz</td><td>2006-03-15</td><td>+998901112233</td><td>1</td></tr>
+<tr><td>2</td><td>Rahimova</td><td>Dilnoza</td><td>2005-11-02</td><td>+998935554466</td><td>1</td></tr>
+<tr><td>3</td><td>Toshmatov</td><td>Jasur</td><td>2006-07-21</td><td>+998977001122</td><td>2</td></tr>
+<tr><td>4</td><td>Yusupova</td><td>Madina</td><td>2004-01-30</td><td>[null]</td><td>3</td></tr>
+<tr><td>5</td><td>G'ulomov</td><td>Sardor</td><td>2006-09-09</td><td>+998998887766</td><td>2</td></tr>
+</table>
+</div>
+<div>
+<h2 style="margin-top:0">6-blokdan keyin: baho</h2>
+<table class="res">
+<tr><th>talaba_id</th><th>fan_id</th><th>ball</th><th>sana</th></tr>
+<tr><td>1</td><td>1</td><td>86</td><td>2026-12-10</td></tr>
+<tr><td>1</td><td>2</td><td>74</td><td>2026-12-11</td></tr>
+<tr><td>2</td><td>1</td><td>92</td><td>2026-12-10</td></tr>
+<tr><td>5</td><td>2</td><td>81</td><td>2026-12-11</td></tr>
+<tr><td>4</td><td>1</td><td>77</td><td>2026-12-12</td></tr>
+<tr><td>3</td><td>3</td><td>70</td><td>2026-12-11</td></tr>
+</table>
+<p class="small" style="margin:0">(3, 1, 58) o'chdi; (3, 3) 65 → 70 va oxiriga tushdi.</p>
+</div>
+</div>
+
+<h2>Talabalarda xato bo'lsa</h2>
+<table class="fix">
+<tr><th style="width:66mm">Xabar / holat</th><th>Nima qilish kerak</th></tr>
+<tr><td><code>syntax error at or near "..."</code></td><td>Shu so'zdan <b>oldin</b>: vergul tushgan yoki ortiqcha, qavs yopilmagan</td></tr>
+<tr><td><code>syntax error at or near "ulomov"</code></td><td>Apostrof ikki marta: <code>'G''ulomov'</code></td></tr>
+<tr><td><code>column "Karimov" does not exist</code></td><td>Matn bittalik qo'shtirnoqda: <code>'Karimov'</code></td></tr>
+<tr><td><code>relation "talaba" does not exist</code></td><td>Boshqa bazada ishlayapti, jadval yo'q yoki nomi katta harf bilan</td></tr>
+<tr><td><code>violates foreign key</code> (INSERT'da)</td><td>Ota jadvalda bunday id yo'q — avval ota</td></tr>
+<tr><td><code>value too long for type ...</code></td><td>Matn uzun: <code>ALTER ... TYPE VARCHAR(20)</code></td></tr>
+<tr><td>Nom <code>o'quvchi</code>, <code>order</code>, <code>user</code></td><td>Apostrofsiz, band so'zsiz: <code>oquvchi</code>, <code>buyurtma</code></td></tr>
+<tr><td>"Hammasini bajardim, hech narsa yo'q"</td><td>Bitta xato butun paketni bekor qiladi — bloklab bajarish</td></tr>
+<tr><td>"Jadval ko'rinmayapti"</td><td>Tables → o'ng tugma → Refresh</td></tr>
+<tr><td>pgAdmin yo'q</td><td>onecompiler.com/postgresql — har Run boshidan</td></tr>
+</table>
+</div>
+
+</body>
+</html>

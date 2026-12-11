@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>KT 2-amaliy — dars paytida</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.4pt; line-height: 1.33; color: #111; margin: 0; }
+  h1 { font-size: 15pt; margin: 0; color: #1F3864; }
+  .sub { color: #444; font-size: 9.8pt; border-bottom: 1.5px solid #2E75B6; padding: 2px 0 4px; margin-bottom: 7px; }
+  h2 { font-size: 11.8pt; color: #1F3864; margin: 10px 0 3px; }
+  table { border-collapse: collapse; width: 100%; margin: 3px 0 5px; }
+  th, td { border: 1px solid #b9b9b9; padding: 3px 6px; vertical-align: top; text-align: left; }
+  th { background: #EEF2F7; font-weight: 600; }
+  td.t { white-space: nowrap; font-weight: 600; width: 13mm; }
+  td.s { white-space: nowrap; width: 11mm; color: #444; }
+  td.c, th.c { text-align: center; }
+  code { font-family: Consolas, monospace; font-size: 9.6pt; }
+  pre { font-family: Consolas, monospace; font-size: 9pt; background: #F5F5F5; border: 1px solid #ddd; padding: 3px 6px; margin: 2px 0 5px; line-height: 1.25; }
+  .box { border: 1px solid #b9b9b9; padding: 4px 8px; margin: 4px 0 6px; }
+  .a { font-weight: 700; color: #1F3864; }
+  ol, ul { margin: 2px 0 4px 17px; padding: 0; }
+  li { margin: 1px 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .small { font-size: 9.4pt; color: #333; }
+  table.key td { font-size: 9.8pt; padding: 2px 5px; }
+  table.sh td, table.sh th { text-align: center; padding: 2px 6px; }
+</style>
+</head>
+<body>
+
+<div class="page">
+<h1>KT 2-amaliy · IP manzillash, subnetting, router</h1>
+<div class="sub">Shanba, 12.12.2026 · 13:00–14:00 (Toshkent) · BBB 23369 · slaydlar.pdf — 24 ta · diqqat: 13:00 da kurs 35 ma'ruzasi ham bor</div>
+
+<div class="box"><b>12:45 gacha:</b> ☐ BBB'ga kirish, <code>slaydlar.pdf</code> yuklash &nbsp; ☐ yozib olishni yoqish &nbsp; ☐ Packet Tracer ochiq, bo'sh fayl &nbsp; ☐ zaxira fayl <code>namoyish_2-amaliy.pkt</code> &nbsp; ☐ qog'ozda jadval (2-bet) &nbsp; ☐ ekran ulashishni sinash</div>
+
+<h2>Dars oqimi</h2>
+<table>
+<tr><th>Vaqt</th><th>Slayd</th><th>Nima qilaman</th><th>Nima deyman / javob</th></tr>
+<tr><td class="t">0–5</td><td class="s">1–3</td><td>Salom, reja. So'rovnoma: 192.168.2.5 ni kechagi tarmoqqa ulasak?</td><td>"Boshqa tarmoq — switch ulay olmaydi. Uni router ulaydi, oxirida quramiz." <span class="a">Javob: B</span></td></tr>
+<tr><td class="t">5–14</td><td class="s">4–7</td><td>32 bit, 8 ta "chiroq" 128…1. Maska va prefiks. Klasslar — tez</td><td>Chatga: <code>11100000</code> = 224 · 200 = <code>11001000</code>. "Maskadagi birlar soni — prefiks." <span class="a">So'rovnoma 1: C</span></td></tr>
+<tr><td class="t">14–27</td><td class="s">8–12</td><td>Tarmoq / hostlar / broadcast. Jadval. 4 ga bo'lish. VLSM</td><td>"256 : 4 = 64 → /26." 192.168.10.100 → 2-qism (.64–.127). VLSM: kattasidan, +1 router, ketma-ket. <span class="a">So'rovnoma 2: C</span></td></tr>
+<tr><td class="t">27–45</td><td class="s">13–20</td><td>Ekranni ulashaman. Router 2911 + 2 switch + 4 PC → interfeyslar → PC'lar → ping → CLI</td><td>Gateway'siz ping — <b>ataylab</b>: "Nega ishlamayapti?" Keyin gateway → Reply, TTL=127. <span class="a">So'rovnoma 3: B</span></td></tr>
+<tr><td class="t">45–53</td><td class="s">21</td><td>Realtime, ulashishni to'xtataman. Mustaqil ish</td><td>"192.168.N.0/24, oxirgi raqam — jadvaldan. Chatga uch LAN'ning prefiksi va tarmog'i." Kalit — 2-bet</td></tr>
+<tr><td class="t">53–60</td><td class="s">22–24</td><td>Topshiriq, test savoli, xulosa, keyingi dars</td><td>Muddat: 14.12, 23:59. <span class="a">Test: B (62)</span>. Se 15.12 15:20 — 3-amaliy (CLI, SSH)</td></tr>
+</table>
+
+<h2>Namoyish — qadamlar</h2>
+<div class="two">
+<div>
+<b>1. Qurilmalar va kabellar</b>
+<ol>
+<li>Network Devices → Routers → <b>2911</b> (o'rtaga)</li>
+<li>Switches → <b>2960</b> × 2; End Devices → <b>PC</b> × 4</li>
+<li>Hamma kabel — <b>Copper Straight-Through</b></li>
+<li>Router <b>Gig0/0</b> → Switch0 <b>Gig0/1</b>; Router <b>Gig0/1</b> → Switch1 <b>Gig0/1</b></li>
+<li>PC0, PC1 → Switch0 Fa0/1, Fa0/2; PC2, PC3 → Switch1 Fa0/1, Fa0/2</li>
+<li>Router tomoni qizil — normal (port o'chiq)</li>
+</ol>
+<b>2. Router interfeyslari</b>
+<ol>
+<li>Router0 → <b>Config</b> → INTERFACE → GigabitEthernet0/0</li>
+<li><b>Port Status: On</b> ✓</li>
+<li><code>192.168.10.1</code>, maska <code>255.255.255.192</code> (.0 ni o'chirib)</li>
+<li>Gig0/1: On, <code>192.168.10.65</code>, <code>255.255.255.192</code></li>
+<li>Pastdagi Equivalent IOS Commands'ni ko'rsataman</li>
+</ol>
+</div>
+<div>
+<b>3. Kompyuterlar</b> (maska hammasida <code>255.255.255.192</code>)
+<table>
+<tr><th>PC</th><th>IP</th><th>Gateway</th></tr>
+<tr><td>PC0</td><td><code>192.168.10.2</code></td><td><b>avval bo'sh!</b> keyin <code>.1</code></td></tr>
+<tr><td>PC1</td><td><code>192.168.10.3</code></td><td><code>192.168.10.1</code></td></tr>
+<tr><td>PC2</td><td><code>192.168.10.66</code></td><td><code>192.168.10.65</code></td></tr>
+<tr><td>PC3</td><td><code>192.168.10.67</code></td><td><code>192.168.10.65</code></td></tr>
+</table>
+<b>4. Tekshirish</b>
+<ol>
+<li>PC0: <code>ping 192.168.10.3</code> — bor (o'z tarmog'i)</li>
+<li><code>ping 192.168.10.66</code> — timeout → "nega?" → gateway <code>.1</code> yozaman</li>
+<li>Yana ping → Reply, <b>TTL=127</b>; <code>tracert 192.168.10.66</code></li>
+<li>Router → CLI → <code>no</code> → <code>enable</code> → <code>show ip interface brief</code>, <code>show ip route</code></li>
+</ol>
+</div>
+</div>
+</div>
+
+<div class="page">
+<div class="two">
+<div>
+<h2 style="margin-top:0">Jadval</h2>
+<table class="sh">
+<tr><th>Prefiks</th><th>Maska</th><th>Blok</th><th>Hostlar</th></tr>
+<tr><td>/24</td><td>255.255.255.0</td><td>256</td><td>254</td></tr>
+<tr><td>/25</td><td>255.255.255.128</td><td>128</td><td>126</td></tr>
+<tr><td>/26</td><td>255.255.255.192</td><td>64</td><td>62</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td>32</td><td>30</td></tr>
+<tr><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td></tr>
+<tr><td>/29</td><td>255.255.255.248</td><td>8</td><td>6</td></tr>
+<tr><td>/30</td><td>255.255.255.252</td><td>4</td><td>2</td></tr>
+</table>
+<p class="small" style="margin:2px 0">Blok = 256 − maskaning oxirgi soni · hostlar = blok − 2 = 2ⁿ − 2</p>
+<p style="margin:5px 0 2px"><b>"Qaysi tarmoqda?"</b> — blokka karrali sonlar: 0, blok, 2·blok… IP'dan kichik/teng eng kattasi — tarmoq; + blok − 1 — broadcast.</p>
+<p class="small" style="margin:0">.100/26 → .64 – .127 · .200/28 → .192 – .207 · .45/27 → .32 – .63</p>
+</div>
+<div>
+<h2 style="margin-top:0">Kutilgan natijalar</h2>
+<pre>C:\&gt;ping 192.168.10.66
+Request timed out.
+Reply from 192.168.10.66: bytes=32 time&lt;1ms TTL=127
+Reply from 192.168.10.66: bytes=32 time&lt;1ms TTL=127
+Reply from 192.168.10.66: bytes=32 time&lt;1ms TTL=127
+
+C:\&gt;tracert 192.168.10.66
+  1   0 ms   0 ms   0 ms   192.168.10.1
+  2   0 ms   0 ms   0 ms   192.168.10.66</pre>
+<pre>Router#show ip interface brief
+Gig0/0  192.168.10.1   YES manual up    up
+Gig0/1  192.168.10.65  YES manual up    up
+Gig0/2  unassigned     YES unset  administratively down
+Router#show ip route
+C  192.168.10.0/26 is directly connected, Gig0/0
+L  192.168.10.1/32 is directly connected, Gig0/0
+C  192.168.10.64/26 is directly connected, Gig0/1
+L  192.168.10.65/32 is directly connected, Gig0/1</pre>
+<span class="small">C — router o'ziga ulangan tarmoqlarni o'zi biladi. L — o'z manzili.</span>
+</div>
+</div>
+
+<h2>Variantlar kaliti — tarmoq 192.168.N.0/24, qator = N ning oxirgi raqami</h2>
+<table class="key">
+<tr><th class="c">Raqam</th><th>Kerak</th><th>LAN-A: tarmoq · router · broadcast</th><th>LAN-B</th><th>LAN-C</th></tr>
+<tr><td class="c">0</td><td>100, 50, 20</td><td>.0/25 · .1 · .127</td><td>.128/26 · .129 · .191</td><td>.192/27 · .193 · .223</td></tr>
+<tr><td class="c">1</td><td>60, 25, 12</td><td>.0/26 · .1 · .63</td><td>.64/27 · .65 · .95</td><td>.96/28 · .97 · .111</td></tr>
+<tr><td class="c">2</td><td>45, 12, 5</td><td>.0/26 · .1 · .63</td><td>.64/28 · .65 · .79</td><td>.80/29 · .81 · .87</td></tr>
+<tr><td class="c">3</td><td>100, 55, 40</td><td>.0/25 · .1 · .127</td><td>.128/26 · .129 · .191</td><td>.192/26 · .193 · .255</td></tr>
+<tr><td class="c">4</td><td>55, 28, 5</td><td>.0/26 · .1 · .63</td><td>.64/27 · .65 · .95</td><td>.96/29 · .97 · .103</td></tr>
+<tr><td class="c">5</td><td>90, 50, 12</td><td>.0/25 · .1 · .127</td><td>.128/26 · .129 · .191</td><td>.192/28 · .193 · .207</td></tr>
+<tr><td class="c">6</td><td>25, 20, 10</td><td>.0/27 · .1 · .31</td><td>.32/27 · .33 · .63</td><td>.64/28 · .65 · .79</td></tr>
+<tr><td class="c">7</td><td>70, 26, 13</td><td>.0/25 · .1 · .127</td><td>.128/27 · .129 · .159</td><td>.160/28 · .161 · .175</td></tr>
+<tr><td class="c">8</td><td>50, 40, 20</td><td>.0/26 · .1 · .63</td><td>.64/26 · .65 · .127</td><td>.128/27 · .129 · .159</td></tr>
+<tr><td class="c">9</td><td>120, 10, 5</td><td>.0/25 · .1 · .127</td><td>.128/28 · .129 · .143</td><td>.144/29 · .145 · .151</td></tr>
+</table>
+<p class="small" style="margin:0">Oxirgi host = broadcast − 1. Talaba xato qilsa so'rang: "Nechta kompyuter? Qaysi blokka sig'adi? Oldingi blok qayerda tugadi?"</p>
+
+<h2>Xato bo'lsa</h2>
+<table>
+<tr><th style="width:52mm">Belgi</th><th>Nima qilish kerak</th></tr>
+<tr><td>Router porti qizil</td><td>Config → interfeys → Port Status: On</td></tr>
+<tr><td>O'z tarmog'iga ping bor, boshqasiga yo'q</td><td>Gateway bo'sh yoki boshqa tarmoqniki: chapda .1, o'ngda .65</td></tr>
+<tr><td>Hech qayerga ping yo'q</td><td>Maska 255.255.255.0 qolgan; IP boshqa qismdan</td></tr>
+<tr><td>IP'ni qabul qilmayapti</td><td>Tarmoq manzili yoki broadcast berilgan (.0, .63, .64, .127)</td></tr>
+<tr><td>CLI'da [yes/no]</td><td><code>no</code>, Enter; keyin <code>enable</code></td></tr>
+<tr><td>Packet Tracer qotdi</td><td>Qayta ochish → File → Open → zaxira fayl</td></tr>
+</table>
+
+<h2>Tez javoblar</h2>
+<ul>
+<li><b>Nega 256 dan ayiramiz?</b> — To'rtinchi sonda 256 ta qiymat (0–255), maska bir qismini oladi, qolgani — blok.</li>
+<li><b>Nega −2?</b> — Birinchisi tarmoq nomi, oxirgisi broadcast — kompyuterga berilmaydi.</li>
+<li><b>Gateway albatta .1 mi?</b> — Yo'q, odat. Muhimi — routerning shu tarmoqdagi manzili bilan bir xil.</li>
+<li><b>Router o'rniga switch?</b> — Switch faqat bitta tarmoq ichida, MAC bo'yicha. Tarmoqlarni router ulaydi.</li>
+<li><b>TTL=127?</b> — Router paketni uzatganda TTL'dan 1 ayiradi: 128 − 1.</li>
+<li><b>Bilmagan savol:</b> "Hozir Packet Tracer'da sinab ko'ramiz" yoki "Keyingi darsda aniq javob beraman".</li>
+</ul>
+</div>
+
+</body>
+</html>
