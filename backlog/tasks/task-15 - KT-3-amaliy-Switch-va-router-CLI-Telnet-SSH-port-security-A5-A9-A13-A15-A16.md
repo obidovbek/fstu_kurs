@@ -8,7 +8,7 @@ assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:54:00Z'
-updated_date: '2026-12-08T18:38:00Z'
+updated_date: '2026-12-14T21:51:00Z'
 due_date: '2026-12-15'
 labels:
   - amaliy
@@ -38,9 +38,9 @@ ordinal: 130
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 @claude Konspekt: 60 daqiqalik reja, qadam-baqadam namoyish, kutilgan natija va tipik xatolar (konspekt.md)
-- [ ] #2 @claude Talaba topshirig'i (jurnal raqami bo'yicha variant) va qisqa slaydlar PDF
-- [ ] #3 @claude O'qituvchi uchun tayyorgarlik matni — hayotiy misollar bilan (tayyorgarlik.md) va dars paytida qarash uchun yo'riqnoma (yoriqnoma.pdf)
+- [x] #1 @claude Konspekt: 60 daqiqalik reja, qadam-baqadam namoyish, kutilgan natija va tipik xatolar (konspekt.md)
+- [x] #2 @claude Talaba topshirig'i (jurnal raqami bo'yicha variant) va qisqa slaydlar PDF
+- [x] #3 @claude O'qituvchi uchun tayyorgarlik matni — hayotiy misollar bilan (tayyorgarlik.md) va dars paytida qarash uchun yo'riqnoma (yoriqnoma.pdf)
 - [ ] #4 @bekzod Namoyishni Packet Tracer'da o'zingiz bajarib ko'rish
 - [ ] #5 @bekzod @claude LMS'ga topshiriq yoki e'lon joylash (ruxsat bilan)
 - [ ] #6 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (15.12 15:20)
@@ -52,3 +52,9 @@ ordinal: 130
 - [ ] #1 Materiallar dars oldidan tekshirildi
 - [ ] #2 Dars xulosasi yozildi
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-14 · #1–#3 tayyor (@claude): KT/onlayn/3-amaliy/ — slaydlar.pptx/pdf (33 ta, A/B juftlari, so'rovnomalar sl. 9 B, 14 A, 23 D, 31 C), packet-tracer.md (0–10-qadam, boshlash/tayyor .pkt), buyruqlar.txt (Paste uchun bloklar), konspekt.md, topshiriq.md (N va familiya, 100 ball, muddat Pa 17.12 23:59), yoriqnoma.pdf (3 bet), tayyorgarlik.md (~5 000 so'z). Buyruqlar PT 9.0.1 ma'lumotnomasi (2960, 2911), xabarlar PacketTracer.exe matnlari va eski LMS skrinshotlari bilan tekshirilgan; PT'da jonli yurgizilmagan — #4 da @bekzod bir marta bajarib ko'rsin.
+<!-- SECTION:NOTES:END -->

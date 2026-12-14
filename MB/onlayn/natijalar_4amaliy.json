@@ -1,0 +1,1569 @@
+{
+ "setup1": {
+  "tag": "ok",
+  "affected": 45,
+  "n": 10,
+  "ms": 1751
+ },
+ "setup2": {
+  "tag": "ok",
+  "affected": 2,
+  "n": 2,
+  "ms": 1.3
+ },
+ "check": {
+  "cols": [
+   "fakultet",
+   "guruh",
+   "talaba",
+   "fan",
+   "baho"
+  ],
+  "rows": [
+   [
+    "3",
+    "3",
+    "13",
+    "4",
+    "24"
+   ]
+  ],
+  "affected": 0,
+  "ms": 2.4
+ },
+ "j_guruh": {
+  "cols": [
+   "familiya",
+   "ism",
+   "nomi"
+  ],
+  "rows": [
+   [
+    "Hamidov",
+    "Otabek",
+    "IQ-24"
+   ],
+   [
+    "Sobirova",
+    "Shahzoda",
+    "IQ-24"
+   ],
+   [
+    "Yusupova",
+    "Madina",
+    "IQ-24"
+   ],
+   [
+    "Abdullayev",
+    "Javohir",
+    "KI-25"
+   ],
+   [
+    "Ergasheva",
+    "Nodira",
+    "KI-25"
+   ],
+   [
+    "Karimov",
+    "Aziz",
+    "KI-25"
+   ],
+   [
+    "Qodirov",
+    "Bobur",
+    "KI-25"
+   ],
+   [
+    "Rahimova",
+    "Dilnoza",
+    "KI-25"
+   ],
+   [
+    "G'ulomov",
+    "Sardor",
+    "SI-25"
+   ],
+   [
+    "Nurmatova",
+    "Malika",
+    "SI-25"
+   ],
+   [
+    "Tolipov",
+    "Sardor",
+    "SI-25"
+   ],
+   [
+    "Toshmatov",
+    "Jasur",
+    "SI-25"
+   ],
+   [
+    "Usmonov",
+    "Jahongir",
+    "SI-25"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.8
+ },
+ "j_alias": {
+  "cols": [
+   "familiya",
+   "ism",
+   "guruh"
+  ],
+  "rows": [
+   [
+    "Hamidov",
+    "Otabek",
+    "IQ-24"
+   ],
+   [
+    "Sobirova",
+    "Shahzoda",
+    "IQ-24"
+   ],
+   [
+    "Yusupova",
+    "Madina",
+    "IQ-24"
+   ],
+   [
+    "Abdullayev",
+    "Javohir",
+    "KI-25"
+   ],
+   [
+    "Ergasheva",
+    "Nodira",
+    "KI-25"
+   ],
+   [
+    "Karimov",
+    "Aziz",
+    "KI-25"
+   ],
+   [
+    "Qodirov",
+    "Bobur",
+    "KI-25"
+   ],
+   [
+    "Rahimova",
+    "Dilnoza",
+    "KI-25"
+   ],
+   [
+    "G'ulomov",
+    "Sardor",
+    "SI-25"
+   ],
+   [
+    "Nurmatova",
+    "Malika",
+    "SI-25"
+   ],
+   [
+    "Tolipov",
+    "Sardor",
+    "SI-25"
+   ],
+   [
+    "Toshmatov",
+    "Jasur",
+    "SI-25"
+   ],
+   [
+    "Usmonov",
+    "Jahongir",
+    "SI-25"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.8
+ },
+ "j_ambig_err": {
+  "error": "column reference \"guruh_id\" is ambiguous",
+  "ms": 1.4
+ },
+ "j_alias_err": {
+  "error": "invalid reference to FROM-clause entry for table \"talaba\"",
+  "ms": 0.6
+ },
+ "j_noon_err": {
+  "error": "syntax error at or near \";\"",
+  "ms": 0.4
+ },
+ "cross": {
+  "cols": [
+   "familiya",
+   "nomi"
+  ],
+  "rows": [
+   [
+    "Karimov",
+    "KI-25"
+   ],
+   [
+    "Karimov",
+    "SI-25"
+   ],
+   [
+    "Karimov",
+    "IQ-24"
+   ],
+   [
+    "Rahimova",
+    "KI-25"
+   ],
+   [
+    "Rahimova",
+    "SI-25"
+   ],
+   [
+    "Rahimova",
+    "IQ-24"
+   ],
+   [
+    "Toshmatov",
+    "KI-25"
+   ],
+   [
+    "Toshmatov",
+    "SI-25"
+   ],
+   [
+    "Toshmatov",
+    "IQ-24"
+   ],
+   [
+    "Yusupova",
+    "KI-25"
+   ],
+   [
+    "Yusupova",
+    "SI-25"
+   ],
+   [
+    "Yusupova",
+    "IQ-24"
+   ],
+   [
+    "G'ulomov",
+    "KI-25"
+   ],
+   [
+    "G'ulomov",
+    "SI-25"
+   ],
+   [
+    "G'ulomov",
+    "IQ-24"
+   ],
+   [
+    "Qodirov",
+    "KI-25"
+   ],
+   [
+    "Qodirov",
+    "SI-25"
+   ],
+   [
+    "Qodirov",
+    "IQ-24"
+   ],
+   [
+    "Ergasheva",
+    "KI-25"
+   ],
+   [
+    "Ergasheva",
+    "SI-25"
+   ],
+   [
+    "Ergasheva",
+    "IQ-24"
+   ],
+   [
+    "Hamidov",
+    "KI-25"
+   ],
+   [
+    "Hamidov",
+    "SI-25"
+   ],
+   [
+    "Hamidov",
+    "IQ-24"
+   ],
+   [
+    "Nurmatova",
+    "KI-25"
+   ],
+   [
+    "Nurmatova",
+    "SI-25"
+   ],
+   [
+    "Nurmatova",
+    "IQ-24"
+   ],
+   [
+    "Abdullayev",
+    "KI-25"
+   ],
+   [
+    "Abdullayev",
+    "SI-25"
+   ],
+   [
+    "Abdullayev",
+    "IQ-24"
+   ],
+   [
+    "Sobirova",
+    "KI-25"
+   ],
+   [
+    "Sobirova",
+    "SI-25"
+   ],
+   [
+    "Sobirova",
+    "IQ-24"
+   ],
+   [
+    "Tolipov",
+    "KI-25"
+   ],
+   [
+    "Tolipov",
+    "SI-25"
+   ],
+   [
+    "Tolipov",
+    "IQ-24"
+   ],
+   [
+    "Usmonov",
+    "KI-25"
+   ],
+   [
+    "Usmonov",
+    "SI-25"
+   ],
+   [
+    "Usmonov",
+    "IQ-24"
+   ]
+  ],
+  "affected": 0,
+  "ms": 2
+ },
+ "cross_ok": {
+  "cols": [
+   "familiya",
+   "nomi"
+  ],
+  "rows": [
+   [
+    "Hamidov",
+    "IQ-24"
+   ],
+   [
+    "Sobirova",
+    "IQ-24"
+   ],
+   [
+    "Yusupova",
+    "IQ-24"
+   ],
+   [
+    "Abdullayev",
+    "KI-25"
+   ],
+   [
+    "Ergasheva",
+    "KI-25"
+   ],
+   [
+    "Karimov",
+    "KI-25"
+   ],
+   [
+    "Qodirov",
+    "KI-25"
+   ],
+   [
+    "Rahimova",
+    "KI-25"
+   ],
+   [
+    "G'ulomov",
+    "SI-25"
+   ],
+   [
+    "Nurmatova",
+    "SI-25"
+   ],
+   [
+    "Tolipov",
+    "SI-25"
+   ],
+   [
+    "Toshmatov",
+    "SI-25"
+   ],
+   [
+    "Usmonov",
+    "SI-25"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.7
+ },
+ "j_qarz": {
+  "cols": [
+   "familiya",
+   "ism",
+   "fan",
+   "ball"
+  ],
+  "rows": [
+   [
+    "Hamidov",
+    "Otabek",
+    "Ma'lumotlar bazasi",
+    "45"
+   ],
+   [
+    "Tolipov",
+    "Sardor",
+    "Oliy matematika",
+    "52"
+   ],
+   [
+    "Abdullayev",
+    "Javohir",
+    "Kompyuter tarmoqlari",
+    "55"
+   ],
+   [
+    "Toshmatov",
+    "Jasur",
+    "Ma'lumotlar bazasi",
+    "58"
+   ]
+  ],
+  "affected": 0,
+  "ms": 2.4
+ },
+ "j_ergasheva": {
+  "cols": [
+   "fan",
+   "ball",
+   "sana"
+  ],
+  "rows": [
+   [
+    "Ma'lumotlar bazasi",
+    "95",
+    "2026-12-10"
+   ],
+   [
+    "Kompyuter tarmoqlari",
+    "96",
+    "2026-12-11"
+   ],
+   [
+    "Oliy matematika",
+    "91",
+    "2026-12-12"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.7
+ },
+ "j_fan_avg": {
+  "cols": [
+   "fan",
+   "baholar",
+   "ortacha"
+  ],
+  "rows": [
+   [
+    "Oliy matematika",
+    "8",
+    "73.4"
+   ],
+   [
+    "Ma'lumotlar bazasi",
+    "10",
+    "76.5"
+   ],
+   [
+    "Kompyuter tarmoqlari",
+    "6",
+    "78.8"
+   ]
+  ],
+  "affected": 0,
+  "ms": 3.8
+ },
+ "j_guruh_avg": {
+  "cols": [
+   "guruh",
+   "baholar",
+   "ortacha"
+  ],
+  "rows": [
+   [
+    "KI-25",
+    "10",
+    "85.7"
+   ],
+   [
+    "IQ-24",
+    "6",
+    "72.5"
+   ],
+   [
+    "SI-25",
+    "8",
+    "66.6"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.3
+ },
+ "j_fak": {
+  "cols": [
+   "fakultet",
+   "talabalar"
+  ],
+  "rows": [
+   [
+    "Kompyuter injiniringi",
+    "10"
+   ],
+   [
+    "Iqtisodiyot",
+    "3"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.3
+ },
+ "j_nomi_err": {
+  "error": "column reference \"nomi\" is ambiguous",
+  "ms": 0.5
+ },
+ "l_inner": {
+  "cols": [
+   "familiya",
+   "ism",
+   "imtihonlar"
+  ],
+  "rows": [
+   [
+    "Abdullayev",
+    "Javohir",
+    "1"
+   ],
+   [
+    "Qodirov",
+    "Bobur",
+    "1"
+   ],
+   [
+    "G'ulomov",
+    "Sardor",
+    "2"
+   ],
+   [
+    "Hamidov",
+    "Otabek",
+    "2"
+   ],
+   [
+    "Nurmatova",
+    "Malika",
+    "2"
+   ],
+   [
+    "Rahimova",
+    "Dilnoza",
+    "2"
+   ],
+   [
+    "Sobirova",
+    "Shahzoda",
+    "2"
+   ],
+   [
+    "Tolipov",
+    "Sardor",
+    "2"
+   ],
+   [
+    "Toshmatov",
+    "Jasur",
+    "2"
+   ],
+   [
+    "Yusupova",
+    "Madina",
+    "2"
+   ],
+   [
+    "Ergasheva",
+    "Nodira",
+    "3"
+   ],
+   [
+    "Karimov",
+    "Aziz",
+    "3"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.3
+ },
+ "l_count": {
+  "cols": [
+   "familiya",
+   "ism",
+   "imtihonlar"
+  ],
+  "rows": [
+   [
+    "Usmonov",
+    "Jahongir",
+    "0"
+   ],
+   [
+    "Abdullayev",
+    "Javohir",
+    "1"
+   ],
+   [
+    "Qodirov",
+    "Bobur",
+    "1"
+   ],
+   [
+    "G'ulomov",
+    "Sardor",
+    "2"
+   ],
+   [
+    "Hamidov",
+    "Otabek",
+    "2"
+   ],
+   [
+    "Nurmatova",
+    "Malika",
+    "2"
+   ],
+   [
+    "Rahimova",
+    "Dilnoza",
+    "2"
+   ],
+   [
+    "Sobirova",
+    "Shahzoda",
+    "2"
+   ],
+   [
+    "Tolipov",
+    "Sardor",
+    "2"
+   ],
+   [
+    "Toshmatov",
+    "Jasur",
+    "2"
+   ],
+   [
+    "Yusupova",
+    "Madina",
+    "2"
+   ],
+   [
+    "Ergasheva",
+    "Nodira",
+    "3"
+   ],
+   [
+    "Karimov",
+    "Aziz",
+    "3"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.7
+ },
+ "l_star": {
+  "cols": [
+   "familiya",
+   "imtihonlar"
+  ],
+  "rows": [
+   [
+    "Abdullayev",
+    "1"
+   ],
+   [
+    "Qodirov",
+    "1"
+   ],
+   [
+    "Usmonov",
+    "1"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.3
+ },
+ "l_raw": {
+  "cols": [
+   "familiya",
+   "fan_id",
+   "ball"
+  ],
+  "rows": [
+   [
+    "Karimov",
+    "1",
+    "86"
+   ],
+   [
+    "Karimov",
+    "2",
+    "74"
+   ],
+   [
+    "Karimov",
+    "3",
+    "94"
+   ],
+   [
+    "Rahimova",
+    "1",
+    "92"
+   ],
+   [
+    "Rahimova",
+    "2",
+    "89"
+   ],
+   [
+    "Toshmatov",
+    "1",
+    "58"
+   ],
+   [
+    "Toshmatov",
+    "3",
+    "65"
+   ],
+   [
+    "Yusupova",
+    "1",
+    "77"
+   ],
+   [
+    "Yusupova",
+    "3",
+    "70"
+   ],
+   [
+    "G'ulomov",
+    "1",
+    "64"
+   ],
+   [
+    "G'ulomov",
+    "2",
+    "81"
+   ],
+   [
+    "Qodirov",
+    "1",
+    "85"
+   ],
+   [
+    "Ergasheva",
+    "1",
+    "95"
+   ],
+   [
+    "Ergasheva",
+    "2",
+    "96"
+   ],
+   [
+    "Ergasheva",
+    "3",
+    "91"
+   ],
+   [
+    "Hamidov",
+    "1",
+    "45"
+   ],
+   [
+    "Hamidov",
+    "3",
+    "60"
+   ],
+   [
+    "Nurmatova",
+    "1",
+    "73"
+   ],
+   [
+    "Nurmatova",
+    "3",
+    "62"
+   ],
+   [
+    "Abdullayev",
+    "2",
+    "55"
+   ],
+   [
+    "Sobirova",
+    "1",
+    "90"
+   ],
+   [
+    "Sobirova",
+    "3",
+    "93"
+   ],
+   [
+    "Tolipov",
+    "2",
+    "78"
+   ],
+   [
+    "Tolipov",
+    "3",
+    "52"
+   ],
+   [
+    "Usmonov",
+    null,
+    null
+   ]
+  ],
+  "affected": 0,
+  "ms": 2.8
+ },
+ "l_none": {
+  "cols": [
+   "familiya",
+   "ism"
+  ],
+  "rows": [
+   [
+    "Usmonov",
+    "Jahongir"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.6
+ },
+ "l_fan_none": {
+  "cols": [
+   "nomi"
+  ],
+  "rows": [
+   [
+    "Dasturlash asoslari"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.9
+ },
+ "l_fan_count": {
+  "cols": [
+   "fan",
+   "baholar"
+  ],
+  "rows": [
+   [
+    "Ma'lumotlar bazasi",
+    "10"
+   ],
+   [
+    "Oliy matematika",
+    "8"
+   ],
+   [
+    "Kompyuter tarmoqlari",
+    "6"
+   ],
+   [
+    "Dasturlash asoslari",
+    "0"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1
+ },
+ "l_fak": {
+  "cols": [
+   "fakultet",
+   "guruhlar"
+  ],
+  "rows": [
+   [
+    "Kompyuter injiniringi",
+    "2"
+   ],
+   [
+    "Iqtisodiyot",
+    "1"
+   ],
+   [
+    "Energetika",
+    "0"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.6
+ },
+ "l_where": {
+  "cols": [
+   "familiya",
+   "ball"
+  ],
+  "rows": [
+   [
+    "Ergasheva",
+    "95"
+   ],
+   [
+    "G'ulomov",
+    "64"
+   ],
+   [
+    "Hamidov",
+    "45"
+   ],
+   [
+    "Karimov",
+    "86"
+   ],
+   [
+    "Nurmatova",
+    "73"
+   ],
+   [
+    "Qodirov",
+    "85"
+   ],
+   [
+    "Rahimova",
+    "92"
+   ],
+   [
+    "Sobirova",
+    "90"
+   ],
+   [
+    "Toshmatov",
+    "58"
+   ],
+   [
+    "Yusupova",
+    "77"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.1
+ },
+ "l_on": {
+  "cols": [
+   "familiya",
+   "ball"
+  ],
+  "rows": [
+   [
+    "Abdullayev",
+    null
+   ],
+   [
+    "Ergasheva",
+    "95"
+   ],
+   [
+    "G'ulomov",
+    "64"
+   ],
+   [
+    "Hamidov",
+    "45"
+   ],
+   [
+    "Karimov",
+    "86"
+   ],
+   [
+    "Nurmatova",
+    "73"
+   ],
+   [
+    "Qodirov",
+    "85"
+   ],
+   [
+    "Rahimova",
+    "92"
+   ],
+   [
+    "Sobirova",
+    "90"
+   ],
+   [
+    "Tolipov",
+    null
+   ],
+   [
+    "Toshmatov",
+    "58"
+   ],
+   [
+    "Usmonov",
+    null
+   ],
+   [
+    "Yusupova",
+    "77"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.7
+ },
+ "v_inner": {
+  "cols": [
+   "jurnalda",
+   "bbb_da"
+  ],
+  "rows": [
+   [
+    "Rahimova",
+    "Rahimova"
+   ],
+   [
+    "Toshmatov",
+    "Toshmatov"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.1
+ },
+ "v_left": {
+  "cols": [
+   "jurnalda",
+   "bbb_da"
+  ],
+  "rows": [
+   [
+    "Karimov",
+    null
+   ],
+   [
+    "Rahimova",
+    "Rahimova"
+   ],
+   [
+    "Toshmatov",
+    "Toshmatov"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.5
+ },
+ "v_right": {
+  "cols": [
+   "jurnalda",
+   "bbb_da"
+  ],
+  "rows": [
+   [
+    null,
+    "Mehmon_77"
+   ],
+   [
+    "Rahimova",
+    "Rahimova"
+   ],
+   [
+    "Toshmatov",
+    "Toshmatov"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.3
+ },
+ "v_full": {
+  "cols": [
+   "jurnalda",
+   "bbb_da"
+  ],
+  "rows": [
+   [
+    "Karimov",
+    null
+   ],
+   [
+    null,
+    "Mehmon_77"
+   ],
+   [
+    "Rahimova",
+    "Rahimova"
+   ],
+   [
+    "Toshmatov",
+    "Toshmatov"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.3
+ },
+ "s_avg_err": {
+  "error": "aggregate functions are not allowed in WHERE",
+  "ms": 0.3
+ },
+ "s_avg_in": {
+  "cols": [
+   "round"
+  ],
+  "rows": [
+   [
+    "76.5"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.3
+ },
+ "s_avg": {
+  "cols": [
+   "familiya",
+   "ball"
+  ],
+  "rows": [
+   [
+    "Ergasheva",
+    "95"
+   ],
+   [
+    "Rahimova",
+    "92"
+   ],
+   [
+    "Sobirova",
+    "90"
+   ],
+   [
+    "Karimov",
+    "86"
+   ],
+   [
+    "Qodirov",
+    "85"
+   ],
+   [
+    "Yusupova",
+    "77"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.4
+ },
+ "s_in_in": {
+  "cols": [
+   "talaba_id"
+  ],
+  "rows": [
+   [
+    "3"
+   ],
+   [
+    "8"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.3
+ },
+ "s_in": {
+  "cols": [
+   "familiya",
+   "ism",
+   "telefon"
+  ],
+  "rows": [
+   [
+    "Hamidov",
+    "Otabek",
+    null
+   ],
+   [
+    "Toshmatov",
+    "Jasur",
+    "+998977001122"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.7
+ },
+ "s_notin": {
+  "cols": [
+   "familiya",
+   "ism"
+  ],
+  "rows": [
+   [
+    "Hamidov",
+    "Otabek"
+   ],
+   [
+    "Nurmatova",
+    "Malika"
+   ],
+   [
+    "Qodirov",
+    "Bobur"
+   ],
+   [
+    "Sobirova",
+    "Shahzoda"
+   ],
+   [
+    "Toshmatov",
+    "Jasur"
+   ],
+   [
+    "Usmonov",
+    "Jahongir"
+   ],
+   [
+    "Yusupova",
+    "Madina"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.8
+ },
+ "s_exists": {
+  "cols": [
+   "familiya",
+   "ism"
+  ],
+  "rows": [
+   [
+    "Ergasheva",
+    "Nodira"
+   ],
+   [
+    "Karimov",
+    "Aziz"
+   ],
+   [
+    "Rahimova",
+    "Dilnoza"
+   ],
+   [
+    "Sobirova",
+    "Shahzoda"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1
+ },
+ "s_none_in": {
+  "cols": [
+   "familiya",
+   "ism"
+  ],
+  "rows": [
+   [
+    "Usmonov",
+    "Jahongir"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.4
+ },
+ "s_none_ex": {
+  "cols": [
+   "familiya",
+   "ism"
+  ],
+  "rows": [
+   [
+    "Usmonov",
+    "Jahongir"
+   ]
+  ],
+  "affected": 0,
+  "ms": 2.1
+ },
+ "v_create": {
+  "cols": [],
+  "rows": [],
+  "affected": 0,
+  "ms": 2
+ },
+ "v_select": {
+  "cols": [
+   "familiya",
+   "fan",
+   "ball"
+  ],
+  "rows": [
+   [
+    "Hamidov",
+    "Ma'lumotlar bazasi",
+    "45"
+   ],
+   [
+    "Hamidov",
+    "Oliy matematika",
+    "60"
+   ],
+   [
+    "Sobirova",
+    "Ma'lumotlar bazasi",
+    "90"
+   ],
+   [
+    "Sobirova",
+    "Oliy matematika",
+    "93"
+   ],
+   [
+    "Yusupova",
+    "Ma'lumotlar bazasi",
+    "77"
+   ],
+   [
+    "Yusupova",
+    "Oliy matematika",
+    "70"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.4
+ },
+ "v_group": {
+  "cols": [
+   "guruh",
+   "ortacha"
+  ],
+  "rows": [
+   [
+    "KI-25",
+    "85.7"
+   ],
+   [
+    "IQ-24",
+    "72.5"
+   ],
+   [
+    "SI-25",
+    "66.6"
+   ]
+  ],
+  "affected": 0,
+  "ms": 0.9
+ },
+ "v_before": {
+  "cols": [
+   "fan",
+   "ball"
+  ],
+  "rows": [
+   [
+    "Ma'lumotlar bazasi",
+    "45"
+   ],
+   [
+    "Oliy matematika",
+    "60"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1
+ },
+ "v_update": {
+  "cols": [],
+  "rows": [],
+  "affected": 1,
+  "ms": 1.1
+ },
+ "v_after": {
+  "cols": [
+   "fan",
+   "ball"
+  ],
+  "rows": [
+   [
+    "Ma'lumotlar bazasi",
+    "71"
+   ],
+   [
+    "Oliy matematika",
+    "60"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.2
+ },
+ "big": {
+  "tag": "ok",
+  "affected": 1000000,
+  "n": 3,
+  "ms": 4713.5
+ },
+ "big_count": {
+  "cols": [
+   "count"
+  ],
+  "rows": [
+   [
+    "1000000"
+   ]
+  ],
+  "affected": 0,
+  "ms": 140.6
+ },
+ "big_find": {
+  "cols": [
+   "id",
+   "pasport",
+   "familiya",
+   "viloyat",
+   "ball"
+  ],
+  "rows": [
+   [
+    "777777",
+    "AD0777777",
+    "Yusupova",
+    "Toshkent",
+    "60.9"
+   ]
+  ],
+  "affected": 0,
+  "ms": 95.8
+ },
+ "big_set": {
+  "cols": [],
+  "rows": [],
+  "affected": 0,
+  "ms": 0.4
+ },
+ "e_before": {
+  "cols": [
+   "QUERY PLAN"
+  ],
+  "rows": [
+   [
+    "Seq Scan on abituriyent  (cost=0.00..21048.00 rows=1 width=36) (actual time=51.579..66.602 rows=1.00 loops=1)"
+   ],
+   [
+    "  Filter: ((pasport)::text = 'AD0777777'::text)"
+   ],
+   [
+    "  Rows Removed by Filter: 999999"
+   ],
+   [
+    "  Buffers: shared hit=8548"
+   ],
+   [
+    "Planning Time: 0.142 ms"
+   ],
+   [
+    "Execution Time: 66.810 ms"
+   ]
+  ],
+  "affected": 0,
+  "ms": 70.4
+ },
+ "ix": {
+  "cols": [],
+  "rows": [],
+  "affected": 0,
+  "ms": 648.6
+ },
+ "e_after": {
+  "cols": [
+   "QUERY PLAN"
+  ],
+  "rows": [
+   [
+    "Index Scan using idx_pasport on abituriyent  (cost=0.42..8.44 rows=1 width=36) (actual time=0.039..0.042 rows=1.00 loops=1)"
+   ],
+   [
+    "  Index Cond: ((pasport)::text = 'AD0777777'::text)"
+   ],
+   [
+    "  Index Searches: 1"
+   ],
+   [
+    "  Buffers: shared hit=1 read=3"
+   ],
+   [
+    "Planning:"
+   ],
+   [
+    "  Buffers: shared hit=15 read=1"
+   ],
+   [
+    "Planning Time: 0.366 ms"
+   ],
+   [
+    "Execution Time: 0.072 ms"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1.6
+ },
+ "big_size": {
+  "cols": [
+   "jadval",
+   "indeks"
+  ],
+  "rows": [
+   [
+    "67 MB",
+    "30 MB"
+   ]
+  ],
+  "affected": 0,
+  "ms": 1
+ },
+ "pk_idx": {
+  "cols": [
+   "indexname"
+  ],
+  "rows": [
+   [
+    "talaba_pkey"
+   ],
+   [
+    "talaba_telefon_key"
+   ]
+  ],
+  "affected": 0,
+  "ms": 3.6
+ }
+}

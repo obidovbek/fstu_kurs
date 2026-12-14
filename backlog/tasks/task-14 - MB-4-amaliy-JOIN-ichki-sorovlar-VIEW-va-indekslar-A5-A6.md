@@ -6,7 +6,7 @@ assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:54:00Z'
-updated_date: '2026-12-08T18:38:00Z'
+updated_date: '2026-12-14T21:51:00Z'
 due_date: '2026-12-15'
 labels:
   - amaliy
@@ -36,9 +36,9 @@ ordinal: 120
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 @claude Konspekt: 60 daqiqalik reja, qadam-baqadam namoyish, kutilgan natija va tipik xatolar (konspekt.md)
-- [ ] #2 @claude Talaba topshirig'i (jurnal raqami bo'yicha variant) va qisqa slaydlar PDF
-- [ ] #3 @claude O'qituvchi uchun tayyorgarlik matni — hayotiy misollar bilan (tayyorgarlik.md) va dars paytida qarash uchun yo'riqnoma (yoriqnoma.pdf)
+- [x] #1 @claude Konspekt: 60 daqiqalik reja, qadam-baqadam namoyish, kutilgan natija va tipik xatolar (konspekt.md)
+- [x] #2 @claude Talaba topshirig'i (jurnal raqami bo'yicha variant) va qisqa slaydlar PDF
+- [x] #3 @claude O'qituvchi uchun tayyorgarlik matni — hayotiy misollar bilan (tayyorgarlik.md) va dars paytida qarash uchun yo'riqnoma (yoriqnoma.pdf)
 - [ ] #4 @bekzod Namoyishni MBBT'da o'zingiz bajarib ko'rish
 - [ ] #5 @bekzod @claude LMS'ga topshiriq yoki e'lon joylash (ruxsat bilan)
 - [ ] #6 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (15.12 14:10; D-guruhlar 17.12 14:10)
@@ -50,3 +50,9 @@ ordinal: 120
 - [ ] #1 Materiallar dars oldidan tekshirildi
 - [ ] #2 Dars xulosasi yozildi
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-14 · #1–#3 tayyor (@claude): MB/onlayn/4-amaliy/ — slaydlar.pptx/pdf (43 ta, A/B juftlari, so'rovnomalar sl. 17 B, 28 B, 37 D, 42 B), namoyish.sql, pgadmin.md, konspekt.md, topshiriq.md (muddat Ju 18.12 23:59), yoriqnoma.pdf (3 bet), tayyorgarlik.md (~4 900 so'z). PostgreSQL so'rovlari PGlite'da tekshirilgan; MySQL qismlari tekshirilmagan.
+<!-- SECTION:NOTES:END -->

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>MB 4-amaliy — dars paytida</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.3pt; line-height: 1.32; color: #111; margin: 0; }
+  h1 { font-size: 15pt; margin: 0; color: #1F3864; }
+  .sub { color: #444; font-size: 9.8pt; border-bottom: 1.5px solid #2E75B6; padding: 2px 0 4px; margin-bottom: 7px; }
+  h2 { font-size: 11.6pt; color: #1F3864; margin: 9px 0 3px; }
+  table { border-collapse: collapse; width: 100%; margin: 3px 0 5px; }
+  th, td { border: 1px solid #b9b9b9; padding: 2.5px 5px; vertical-align: top; text-align: left; }
+  th { background: #EEF2F7; font-weight: 600; }
+  td.t { white-space: nowrap; font-weight: 600; width: 12mm; }
+  td.s { white-space: nowrap; width: 11mm; color: #444; }
+  td.c, th.c { text-align: center; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; }
+  .box { border: 1px solid #b9b9b9; padding: 4px 8px; margin: 4px 0 6px; }
+  .a { font-weight: 700; color: #1F3864; }
+  .r { color: #C00000; }
+  ol, ul { margin: 2px 0 4px 17px; padding: 0; }
+  li { margin: 1px 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .small { font-size: 9.6pt; color: #222; }
+  table.ex td, table.ex th { font-size: 9.5pt; padding: 1.2px 4px; line-height: 1.2; }
+  table.ex code { font-size: 9.3pt; }
+  table.er td, table.er th { font-size: 9.6pt; padding: 1.5px 4px; line-height: 1.22; }
+  table.er code { font-size: 9.4pt; }
+  table.ex td:first-child { white-space: nowrap; color: #444; }
+  table.ex { table-layout: fixed; }
+  .p2 { font-size: 10pt; line-height: 1.28; }
+  .p2 td, .p2 th { padding: 2px 5px; }
+  .p2 h2 { margin: 7px 0 2px; }
+  pre { font-family: Consolas, monospace; font-size: 9.3pt; margin: 2px 0 4px; padding: 3px 6px; border: 1px solid #b9b9b9; background: #F6F6F6; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<!-- ===================== 1-BET ===================== -->
+<div class="page">
+<h1>MB 4-amaliy · JOIN, ichki so'rovlar, VIEW va indeks</h1>
+<div class="sub">Se 15.12, 14:10 (BBB 23048) · <code>4-amaliy/slaydlar.pdf</code> — 43 ta · <code>namoyish.sql</code> (1–7-bloklar) · baza <code>karimov_univer2</code> (kechagi) · har misol: A — ma'lumot va natija, B — so'rov</div>
+
+<div class="box"><b>Kechqurun:</b> ☐ <code>karimov_sinov4</code> da 1–7-bloklar sinab ko'rilgan, sinov bazasi o'chirilgan &nbsp; ☐ mening Execution Time: indekssiz ____ ms, indeks bilan ____ ms &nbsp; ☐ <code>karimov_univer2</code> da <code>SELECT COUNT(*) FROM talaba;</code> → 12<br>
+<b>15 daqiqa oldin:</b> ☐ BBB, <code>slaydlar.pdf</code> (4-amaliy) &nbsp; ☐ yozib olish &nbsp; ☐ Query Tool shrifti 16 &nbsp; ☐ 1-blok Shared notes'da &nbsp; ☐ 2-blok va 7-blok Bloknotda &nbsp; ☐ Polling A/B/C/D<br>
+<b>Qoidalar:</b> 2-blokka 2 daqiqadan ortiq kutmayman · "chatga" — 30–40 soniya, qolganida 10 soniya → B · pgAdmin'ga 7 marta: sl. 2, 7, 18, 20, 30, 34–35, 36–40</div>
+
+<h2>Dars oqimi</h2>
+<table>
+<tr><th>Vaqt</th><th>Slayd</th><th>Nima qilaman</th><th>Nima deyman / javob</th></tr>
+<tr><td class="t">0–6</td><td class="s">1–4</td><td>Ekranni ulashaman. 2-blok chatga → F5 → <code>INSERT 0 1</code> → <code>SELECT * FROM talaba;</code> 13 qator. Kechagi muammo. JOIN rasmi</td><td>"8 kim? Qaysi fan 1?" Yangi: Dasturlash asoslari (bahosi yo'q), Usmonov (SI-25, bahosi yo'q). Click: "merchant 4521" emas — do'kon nomi. ON'da FK = PK. Dars yozilyapti</td></tr>
+<tr><td class="t">6–12</td><td class="s">5–9</td><td>Guruh nomi bilan ro'yxat · pgAdmin: <code>j_ambig_err</code> · qarzdorlar (chatga)</td><td>13 qator — har talabaga bittadan. "Qaysi guruh_id?" → <code>t.guruh_id</code>. Alias — oxirigacha. 3 jadval — 2 ta JOIN: Hamidov 45, Tolipov 52, Abdullayev 55, Toshmatov 58</td></tr>
+<tr><td class="t">12–19</td><td class="s">10–18</td><td>Ergasheva · eng qiyin fan · guruh reytingi (chatga) · fakultet (tez) · so'rovnoma 1 · pgAdmin: <code>cross</code></td><td>95, 96, 91. Oliy mat. 73.4 — "<b>Dasturlash qani?</b>" KI-25 85.7, IQ-24 72.5, SI-25 66.6. <span class="a">So'rovnoma 1: B</span> (13). 39 qator: "Karimov uch guruhda o'qiydimi?"</td></tr>
+<tr><td class="t">19–31</td><td class="s">19–28</td><td>pgAdmin: <code>l_inner</code> → <code>l_count</code> · 25 qator · bahosi yo'qlar (chatga) · fan (chatga) · WHERE tuzog'i · JOIN turlari · so'rovnoma 2</td><td>12 → 13: "LEFT — chap jadval to'liq qoladi". <code>COUNT(*)</code> 1, <code>COUNT(b.fan_id)</code> 0. <code>IS NULL</code> → Usmonov; Dasturlash asoslari. WHERE → 10, ON → 13. <span class="a">So'rovnoma 2: B</span></td></tr>
+<tr><td class="t">31–39</td><td class="s">29–33</td><td>O'rtachadan yuqori (chatga) · pgAdmin: avval ichki qism, keyin butuni · telefonlar · uch yechim</td><td>76.5 → 6 kishi (Ergasheva 95 … Yusupova 77). "Qavs ichidagisi avval." IN → Hamidov [null], Toshmatov. Uchalasi — Usmonov. EXISTS → 4 kishi</td></tr>
+<tr><td class="t">39–44</td><td class="s">34–35</td><td>pgAdmin: <code>v_create</code> → Views → Refresh → <code>v_select</code> · <code>v_before</code> → <code>v_update</code> → <code>v_after</code></td><td>"Ichida ma'lumot yo'q — so'rov." IQ-24 — 6 qator. Telegram papka. Hamidov 45 → 71: "VIEW'ni qayta yaratmadik"</td></tr>
+<tr><td class="t">44–55</td><td class="s">36–40</td><td>pgAdmin: 7-blok (3–10 s) · so'rovnoma 3 · SET + EXPLAIN · CREATE INDEX + EXPLAIN · hajm</td><td>DTM pasport. <span class="a">So'rovnoma 3: D</span>. Seq Scan, 999999, 8 548 sahifa, "menda __ ms". Index Scan, 4 sahifa, "menda __ ms". "Chatga — sizda necha?" 67 MB + 30 MB. PK o'zi indeks</td></tr>
+<tr><td class="t">55–60</td><td class="s">41–43</td><td>Xatolar · so'rovnoma 4 · uyga</td><td><span class="a">So'rovnoma 4: B</span>. Uyga: <code>familiya_db</code> — 5 JOIN, 2 ichki, 1 VIEW, 100 000+ qator + EXPLAIN; 4 skrinshot; <b>Ju 18.12, 23:59</b>. Keyingi: Sha 19.12 14:10 — 2-ma'ruza. Yozishni to'xtataman</td></tr>
+</table>
+<p class="small" style="margin:2px 0">Vaqt kam bo'lsa tashlab ketiladi: sl. 16, 26, 27, 33, 40 (har biri ~1 daqiqa), sl. 18 — pgAdmin'siz. Indeksni (36–39) qisqartirmayman. 30 daqiqalik variant: 2–4 → 5–6 → 8–9 → 17 → 19–20 → 22–23 → 29–30 → 34 → 36 → 38–39 → 43.</p>
+<p class="small" style="margin:2px 0"><b>Darsdan keyin:</b> <code>DROP TABLE abituriyent;</code> &nbsp;·&nbsp; <code>UPDATE baho SET ball = 45 WHERE talaba_id = 8 AND fan_id = 1;</code> (Hamidov asliga).</p>
+</div>
+
+<!-- ===================== 2-BET ===================== -->
+<div class="page p2">
+<h2 style="margin-top:0">Misollar: savol → so'rovning asosiy qismi → natija</h2>
+<table class="ex">
+<colgroup><col style="width:10mm"><col style="width:30mm"><col style="width:92mm"><col></colgroup>
+<tr><th>Sl.</th><th>Savol</th><th>So'rovning asosiy qismi</th><th>Natija</th></tr>
+<tr><td>5–6</td><td>Ro'yxat guruh nomi bilan</td><td><code>talaba JOIN guruh ON talaba.guruh_id = guruh.guruh_id</code></td><td>13 qator (har talabaga bitta)</td></tr>
+<tr><td>7</td><td>Ambiguous</td><td><code>SELECT familiya, guruh_id, nomi …</code></td><td><span class="r">column reference "guruh_id" is ambiguous</span></td></tr>
+<tr><td>8–9</td><td>Qarzdorlar nomi bilan</td><td><code>baho b JOIN talaba t ON … JOIN fan f ON … WHERE b.ball &lt; 60</code></td><td>Hamidov MB 45 · Tolipov Oliy 52 · Abdullayev KT 55 · Toshmatov MB 58</td></tr>
+<tr><td>10–11</td><td>Ergasheva baholari</td><td><code>… WHERE t.familiya = 'Ergasheva'</code></td><td>MB 95 · KT 96 · Oliy mat. 91</td></tr>
+<tr><td>12–13</td><td>Eng qiyin fan</td><td><code>JOIN fan f … GROUP BY f.nomi ORDER BY ortacha</code></td><td>Oliy 73.4 · MB 76.5 · KT 78.8 (Dasturlash yo'q!)</td></tr>
+<tr><td>14–15</td><td>Guruh reytingi</td><td><code>baho → talaba → guruh, GROUP BY g.nomi</code></td><td>KI-25 85.7 (10) · IQ-24 72.5 (6) · SI-25 66.6 (8)</td></tr>
+<tr><td>16</td><td>Fakultetda nechta</td><td><code>talaba → guruh → fakultet</code></td><td>KI 10 · Iqtisodiyot 3 · <span class="r">nomi ambiguous</span></td></tr>
+<tr><td>18</td><td>Eski yozuv</td><td><code>FROM talaba t, guruh g</code> (WHERE'siz / bilan)</td><td>39 / 13 qator</td></tr>
+<tr><td>19–20</td><td>Nechta imtihon</td><td><code>talaba t LEFT JOIN baho b … COUNT(b.fan_id)</code></td><td>JOIN 12 · LEFT 13: Usmonov 0</td></tr>
+<tr><td>21</td><td>LEFT ichida</td><td>guruhlashsiz · <code>COUNT(*)</code> / <code>COUNT(b.fan_id)</code></td><td>25 qator · Usmonov: 1 / 0</td></tr>
+<tr><td>22–23</td><td>Bahosi yo'qlar</td><td><code>LEFT JOIN baho b … WHERE b.talaba_id IS NULL</code></td><td>Usmonov Jahongir</td></tr>
+<tr><td>24–25</td><td>Imtihoni yo'q fan</td><td><code>fan f LEFT JOIN baho b … WHERE b.fan_id IS NULL</code></td><td>Dasturlash asoslari · COUNT: 10, 8, 6, 0</td></tr>
+<tr><td>26</td><td>MB jurnali</td><td><code>WHERE b.fan_id = 1</code> / <code>ON … AND b.fan_id = 1</code></td><td>10 qator / 13 (Abdullayev, Tolipov, Usmonov [null])</td></tr>
+<tr><td>27</td><td>Davomat</td><td>jurnal: Karimov, Rahimova, Toshmatov · BBB: Rahimova, Toshmatov, Mehmon_77</td><td>INNER 2 · LEFT 3 · RIGHT 3 · FULL 4</td></tr>
+<tr><td>29–30</td><td>O'rtachadan yuqori</td><td><code>b.ball &gt; (SELECT AVG(ball) FROM baho WHERE fan_id = 1)</code></td><td>76.5 → 95, 92, 90, 86, 85, 77</td></tr>
+<tr><td>31–32</td><td>Qarzdorlar telefoni</td><td><code>talaba_id IN (SELECT talaba_id FROM baho WHERE … ball &lt; 60)</code></td><td>Hamidov [null] · Toshmatov +998977001122</td></tr>
+<tr><td>33</td><td>Uch yechim · EXISTS</td><td>LEFT JOIN + IS NULL · NOT IN · NOT EXISTS · <code>EXISTS (… ball &gt;= 90)</code></td><td>Usmonov ×3 · 90+: 4 kishi</td></tr>
+<tr><td>34</td><td>VIEW jurnal</td><td><code>CREATE VIEW jurnal AS SELECT … 3 ta JOIN</code></td><td>IQ-24 — 6 qator · guruhlar: 85.7, 72.5, 66.6</td></tr>
+<tr><td>35</td><td>VIEW nusxa emas</td><td><code>UPDATE baho SET ball = 71 WHERE talaba_id = 8 AND fan_id = 1</code></td><td>Hamidov MB 45 → 71</td></tr>
+<tr><td>36</td><td>Katta jadval</td><td><code>generate_series(1, 1000000)</code> · <code>pasport = 'AD0777777'</code></td><td>1000000 · Yusupova, Toshkent, 60.9</td></tr>
+<tr><td>38–39</td><td>EXPLAIN ANALYZE</td><td>indekssiz / <code>CREATE INDEX idx_pasport ON abituriyent (pasport)</code></td><td>Seq Scan, 8 548 sahifa / Index Scan, 4</td></tr>
+<tr><td>40</td><td>Narxi</td><td><code>pg_relation_size</code> · <code>pg_indexes</code></td><td>67 MB / 30 MB · talaba_pkey, talaba_telefon_key</td></tr>
+</table>
+<p class="small" style="margin:2px 0">Ismlar: 1 Karimov · 2 Rahimova · 3 Toshmatov · 4 Yusupova · 5 G'ulomov · 6 Qodirov · 7 Ergasheva · 8 Hamidov · 9 Nurmatova · 10 Abdullayev · 11 Sobirova · 12 Tolipov · <b>13 Usmonov</b>. Fanlar: 1 MB · 2 KT · 3 Oliy matematika · <b>4 Dasturlash asoslari</b>. Guruhlar: 1 KI-25 · 2 SI-25 · 3 IQ-24.</p>
+
+<div class="box"><b>So'rovnomalar:</b> 1 (sl. 17, JOIN nechta qator) — <span class="a">B, 13</span> · 2 (sl. 28, bahosi yo'qlar) — <span class="a">B</span> · 3 (sl. 37, indekssiz nechta qator) — <span class="a">D, hammasi</span> · 4 (sl. 42, VIEW) — <span class="a">B, so'rovni saqlaydi</span></div>
+<h2>Uy vazifasini tekshirish — har ishga 5 savol</h2>
+<ol class="small">
+<li>8 ta so'rov bormi: 1–5 JOIN (natijada nom, biri uch jadvalli, biri LEFT JOIN), 6–7 ichki so'rov, 8 VIEW + undan SELECT?</li>
+<li>LEFT JOIN natijasida juftsiz qator (NULL yoki 0) haqiqatan bormi? Bo'lmasa — oddiy JOIN'dan farqi ko'rinmaydi.</li>
+<li>Indeks: 100 000+ qator (generate_series), skrinshotlarda <code>Seq Scan</code> va <code>Index Scan</code>, ikkala Execution Time izohda?</li>
+<li>Jadvallar o'z variantidami? <code>talaba</code>/<code>baho</code>/<code>abituriyent</code>, Usmonov, <code>AD0777777</code> — darsdan ko'chirilgan.</li>
+<li>Skrinshotda sarlavhada <code>familiya_db</code>, so'rov va natija bitta rasmda? "Kutilgan natija" — bajarilmagan. Ikki ish bir xil — ikkalasiga 0.</li>
+</ol>
+</div>
+
+<!-- ===================== 3-BET ===================== -->
+<div class="page p2">
+<h2 style="margin-top:0">Xato chiqsa</h2>
+<table class="er">
+<tr><th style="width:80mm">Xato / belgi</th><th>Sabab → nima qilish</th></tr>
+<tr><td><code>relation "talaba" does not exist</code></td><td>Query Tool boshqa bazada → sarlavha, <code>familiya_univer2</code> → Query Tool</td></tr>
+<tr><td><code>duplicate key … "fan_nomi_key"</code></td><td>2-blok ikkinchi marta → hech narsa qilmang (Usmonov ham qayta qo'shilmaydi)</td></tr>
+<tr><td><code>column reference "guruh_id" is ambiguous</code></td><td>Ikkala jadvalda bor → <code>t.guruh_id</code></td></tr>
+<tr><td><code>invalid reference to FROM-clause entry for table "talaba"</code></td><td>Alias berilgan → <code>t.familiya</code></td></tr>
+<tr><td><code>missing FROM-clause entry for table "g"</code></td><td><code>g</code> e'lon qilinmagan → <code>JOIN guruh g ON …</code></td></tr>
+<tr><td><code>syntax error at or near ";"</code></td><td>ON yo'q → <code>ON t.guruh_id = g.guruh_id</code></td></tr>
+<tr><td>39 qator / guruhlar aralash, xato yo'q</td><td>Vergulli FROM WHERE'siz; ON'da noto'g'ri ustun (<code>t.talaba_id = g.guruh_id</code>) → FK = PK</td></tr>
+<tr><td>Usmonov chiqmadi / unga 1 chiqdi</td><td>JOIN → LEFT JOIN · <code>COUNT(*)</code> → <code>COUNT(b.fan_id)</code></td></tr>
+<tr><td>LEFT JOIN, lekin [null] yo'q</td><td>O'ng jadval sharti WHERE'da → ON'ga</td></tr>
+<tr><td><code>must appear in the GROUP BY clause</code></td><td>Ustunni GROUP BY'ga qo'shish</td></tr>
+<tr><td><code>aggregate functions are not allowed in WHERE</code></td><td><code>&gt; (SELECT AVG(ball) FROM baho WHERE fan_id = 1)</code></td></tr>
+<tr><td><code>more than one row returned by a subquery …</code> · <code>subquery has too many columns</code></td><td><code>&gt;</code> dan keyin bir nechta qator → AVG/MAX yoki IN · IN ichida bitta ustun</td></tr>
+<tr><td><code>cannot update view "jurnal"</code></td><td>Ko'p jadvalli VIEW → <code>UPDATE baho …</code></td></tr>
+<tr><td><code>cannot drop desired object(s) because other objects depend on them</code></td><td>Jadvallarni o'chirishda VIEW bor → avval <code>DROP VIEW jurnal;</code></td></tr>
+<tr><td><code>relation "jurnal"/"abituriyent"/"idx_pasport" already exists</code></td><td>Ikkinchi marta yaratilyapti → davom etish (VIEW'ni o'zgartirish — <code>CREATE OR REPLACE VIEW</code>)</td></tr>
+</table>
+
+<div class="box"><b>B reja:</b> <code>DROP VIEW IF EXISTS jurnal;</code> → <code>DROP TABLE IF EXISTS baho, talaba, fan, guruh, fakultet;</code> → 1-blok → 2-blok. pgAdmin ishlamasa — onecompiler.com/postgresql (1- va 2-blok tepada, so'rov pastida, Run; 7-blokni slayddan ko'rsataman).</div>
+
+
+<div class="two">
+<div>
+<h2 style="margin-top:4px">Tez javoblar</h2>
+<ul class="small">
+<li><b>JOIN va INNER JOIN?</b> Bir xil</li>
+<li><b>Vergulli FROM xatomi?</b> Yo'q, eski yozuv; WHERE'ni unutish oson</li>
+<li><b>MySQL?</b> FULL JOIN yo'q; generate_series yo'q — WITH RECURSIVE</li>
+<li><b>IN yoki EXISTS?</b> Natija bir xil. NOT IN ichida NULL bo'lsa — 0 qator, NOT EXISTS xavfsizroq</li>
+<li><b>Hamma ustunga indeks qo'yaymi?</b> Yo'q: joy, yozish sekinlashadi</li>
+<li><b>Kichik jadvalda indeks?</b> Baza baribir Seq Scan tanlaydi — 13 qatorni o'qish tezroq</li>
+<li><b>Vaqt boshqacha?</b> Normal; sahifalar soni deyarli bir xil</li>
+</ul>
+</div>
+<div>
+<h2 style="margin-top:4px">Baza bo'yicha faktlar</h2>
+<p class="small" style="margin:0 0 3px">13 talaba (Usmonov — bugun, bahosiz) · 4 fan (Dasturlash — bugun, bahosiz) · 24 baho · Energetikada guruh yo'q · JOIN 13, CROSS 39, LEFT guruhlashsiz 25 · imtihonlar: Usmonov 0, Karimov va Ergasheva 3 · MB o'rtacha 76.5 · MB qarzdorlari 3, 8 · KT'ga kirmaganlar 7 · 90+ — 4 kishi · UPDATE'dan keyin Hamidov MB 71 · 1 mln: 67 MB + 30 MB</p>
+<p class="small" style="margin:4px 0 0"><b>Bilmagan savolga:</b> "Keling, hozir bazada sinab ko'ramiz" yoki "Xato matnini LMS forumiga yozing". Taxmin qilib javob bermayman.</p>
+<h2 style="margin-top:4px">EXPLAIN'ni o'qish (sl. 38–39)</h2>
+<table class="er" style="font-size:9.4pt">
+<tr><th>Qator</th><th>Ma'nosi</th></tr>
+<tr><td><code>Seq Scan</code></td><td>boshidan oxirigacha o'qidi</td></tr>
+<tr><td><code>Rows Removed by Filter</code></td><td>ko'rib, tashlab yuborgani</td></tr>
+<tr><td><code>Buffers</code></td><td>o'qilgan sahifalar (8 KB): hit — xotiradan, read — diskdan</td></tr>
+<tr><td><code>Parallel Seq Scan</code></td><td>o'sha Seq Scan, bir necha jarayonda (SET'siz)</td></tr>
+<tr><td><code>Bitmap Heap Scan</code></td><td>indeks ishlatildi; ANALYZE'siz shunday</td></tr>
+</table>
+</div>
+</div>
+
+
+</div>
+
+</body>
+</html>
