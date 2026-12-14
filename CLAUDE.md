@@ -98,6 +98,9 @@ Kursning oxirigacha har hafta FAQAT amaliy mashg'ulot topshirig'i qo'yiladi (ora
 - backlog-starter lokal `setup.mjs` bilan o'rnatildi (GitHub bilan bir xil versiya, 88f5edd): `.claude/`, `.obsidian/`, `backlog/`, `scripts/board.mjs`, `AGENTS.md`, `.gitignore`. DoD: "Materiallar dars oldidan tekshirildi", "Dars xulosasi yozildi"; label: maruza, amaliy, tashkiliy.
 - 23 vazifa. Tashkiliy: TASK-1 (Packet Tracer), 2 (KT e'lon), 3 (MB e'lon), 5 (MBBT muhiti), 11 (kurs 36). KT darslari: 4 (1-ma'ruza), 8, 9, 15, 16, 17, 18 (1–6-amaliy), 22, 23 (2–3-ma'ruza). MB darslari: 6 (1-ma'ruza), 7, 10, 12, 14 (1–4-amaliy), 13, 19 (2–3-ma'ruza), 20, 21 (5–6-amaliy). Ko'p qatorli tavsifli vazifani PowerShell orqali emas, Node `spawnSync(node, [cli.js, ...])` bilan yarating (`C:/nvm4w/nodejs/node_modules/backlog.md/cli.js`).
 
+## Bajarilgan (2026-12-14)
+- KT: "13-amaliy mashg'ulot topshirig'i", cmid 23857, 13-hafta (test 3484 oldida), OCHIQ (foydalanuvchi ruxsati bilan), `13-Amaliy.pdf` (8 bet: CLI rejimlari, parollar, Telnet/SSH, port security) biriktirilgan; mazmuni onlayn 3-amaliy darsi (15.12) bilan bir xil. Generator: `KT/onlayn/make_amaliy13_pdf.py <scratch dir>`. KT 12-hafta topshirig'i qo'yilmadi (faqat joriy hafta). MB 13-hafta: 3620 eski yildan bor.
+
 ## Keyingi rejalar (foydalanuvchi aytgan, hali boshlanmagan)
 - Ma'ruza uchun **video dars matni** (nutq/speech): "N-dars" PDF'laridan, jonli so'zlashuv tilida, o'zbekcha, kamera oldida o'qishga qulay tuzilma bilan.
 Boshlashdan oldin qaysi kurs/hafta/mavzu ekanini va kerakli uzunlikni so'rang.

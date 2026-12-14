@@ -8,7 +8,7 @@ assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:54:00Z'
-updated_date: '2026-12-14T21:51:00Z'
+updated_date: '2026-12-14T22:29:00Z'
 due_date: '2026-12-15'
 labels:
   - amaliy
@@ -57,4 +57,8 @@ ordinal: 130
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-14 · #1–#3 tayyor (@claude): KT/onlayn/3-amaliy/ — slaydlar.pptx/pdf (33 ta, A/B juftlari, so'rovnomalar sl. 9 B, 14 A, 23 D, 31 C), packet-tracer.md (0–10-qadam, boshlash/tayyor .pkt), buyruqlar.txt (Paste uchun bloklar), konspekt.md, topshiriq.md (N va familiya, 100 ball, muddat Pa 17.12 23:59), yoriqnoma.pdf (3 bet), tayyorgarlik.md (~5 000 so'z). Buyruqlar PT 9.0.1 ma'lumotnomasi (2960, 2911), xabarlar PacketTracer.exe matnlari va eski LMS skrinshotlari bilan tekshirilgan; PT'da jonli yurgizilmagan — #4 da @bekzod bir marta bajarib ko'rsin.
+
+2026-12-14 · LMS: KT 13-hafta -> '13-amaliy mashg'ulot topshirig'i' (cmid 23857, test 3484 oldida) yaratildi, BERKITILGAN; 13-Amaliy.pdf (8 bet, metodik qo'llanma) biriktirilgan, 100 ball, 1 fayl (ZIP), muddatsiz (matnda 17.12 23:59). Matn: KT/13-dars/topshiriq.txt. topshiriq.md va konspekt.md LMS nomlariga moslandi (Familiya_13-amaliy.zip).
+
+2026-12-14 · cmid 23857 talabalarga ochildi (@bekzod ruxsati bilan), DOM'da tekshirildi: 13-bo'lim, berkitilgan emas.
 <!-- SECTION:NOTES:END -->

@@ -228,7 +228,7 @@ So'rovnoma javoblari: sl. 9 — **B**, sl. 14 — **A**, sl. 23 — **D**, sl. 3
 ## Darsdan keyin (5 daqiqa)
 
 - BBB → yozuv paydo bo'lganini tekshiring (10–20 daqiqadan keyin).
-- LMS'da 3-amaliy topshirig'i talabalarga ko'rinib turganini tekshiring (matni — `topshiriq.md`).
+- LMS'da 13-hafta → "13-amaliy mashg'ulot topshirig'i" (cmid 23857) talabalarga ochiq ekanini tekshiring. Matni — `KT/13-dars/topshiriq.txt`, qo'llanma — `KT/13-dars/13-Amaliy.pdf`, batafsil variant va baholash — `topshiriq.md`.
 - Chatdagi savollardan javob berilmaganlarini yozib qo'ying — keyingi dars boshida 1 daqiqa.
 
 ---

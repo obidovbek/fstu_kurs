@@ -1,4 +1,6 @@
-# 3-amaliy mashg'ulot topshirig'i
+# 13-amaliy mashg'ulot topshirig'i
+
+LMS: 13-hafta → "13-amaliy mashg'ulot topshirig'i" (15.12 dagi onlayn 3-amaliy darsi bo'yicha).
 
 **Mavzu:** Switch va routerni buyruqlar bilan sozlash: parollar, SSH, port security
 **Muddat:** payshanba, 17-dekabr 2026, 23:59
@@ -30,7 +32,7 @@ Parollar hammada bir xil — o'qituvchi faylingizni ochib tekshira olishi uchun:
 
 | Nima | Qiymat |
 |---|---|
-| konsol va vty paroli | `cisco` |
+| konsol paroli | `cisco` |
 | `enable secret` | `class` |
 | SSH foydalanuvchisi | familiyangiz kichik harfda (`karimov`), paroli `cisco123` |
 | domen | `familiya.uz` (`karimov.uz`) |
@@ -89,18 +91,18 @@ Tekshirish: `show ip ssh` → `SSH Enabled - version 2.0`. PC2 → Command Promp
 ## 6-qism. Saqlash
 
 1. Uchala qurilmada: `copy running-config startup-config` (Enter).
-2. File → Save As → `Familiya_3-amaliy.pkt`.
+2. File → Save As → `Familiya_13-amaliy.pkt`.
 
 ## Nima topshiriladi (LMS)
 
-1. `Familiya_3-amaliy.pkt` fayli.
+LMS bitta fayl qabul qiladi — hammasini bitta ZIP arxivga joylang: `Familiya_13-amaliy.zip`. Ichida:
+
+1. `Familiya_13-amaliy.pkt` fayli.
 2. 4 ta skrinshot:
    1. butun topologiya — hamma nomlar ko'rinib tursin;
    2. PC2 → `ssh -l familiya 192.168.N.2`: kirish (`Familiya-SW1>`) va `show ip interface brief` (Vlan1 qatori ko'rinsin);
    3. Familiya-R1 → `show running-config` dan parcha: `hostname`, `enable secret 5 …`, `username`, `line vty` ostidagi `login local` va `transport input ssh`;
    4. Familiya-SW1 → `show port-security interface fa0/1`: `Secure-shutdown`, `Security Violation Count : 1`.
-
-Fayllarni alohida yoki bitta ZIP arxivda yuklashingiz mumkin.
 
 ## Baholash
 
