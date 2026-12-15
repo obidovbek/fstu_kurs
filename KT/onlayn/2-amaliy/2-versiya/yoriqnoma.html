@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>KT 2-amaliy (2-versiya) — dars paytida</title>
+<style>
+  @page { size: A4; margin: 10mm 11mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.2pt; line-height: 1.3; color: #111; margin: 0; }
+  h1 { font-size: 14.5pt; margin: 0; color: #1F3864; }
+  .sub { color: #444; font-size: 9.6pt; border-bottom: 1.5px solid #2E75B6; padding: 2px 0 4px; margin-bottom: 6px; }
+  h2 { font-size: 11.5pt; color: #1F3864; margin: 8px 0 3px; }
+  table { border-collapse: collapse; width: 100%; margin: 3px 0 5px; }
+  th, td { border: 1px solid #b9b9b9; padding: 2.5px 5px; vertical-align: top; text-align: left; }
+  th { background: #EEF2F7; font-weight: 600; }
+  td.t { white-space: nowrap; font-weight: 600; width: 12mm; }
+  td.s { white-space: nowrap; width: 11mm; color: #444; }
+  td.c, th.c { text-align: center; }
+  code { font-family: Consolas, monospace; font-size: 9.4pt; }
+  pre { font-family: Consolas, monospace; font-size: 9.2pt; background: #F5F5F5; border: 1px solid #ddd; padding: 3px 6px; margin: 2px 0 4px; line-height: 1.22; }
+  .box { border: 1px solid #b9b9b9; padding: 4px 8px; margin: 4px 0 6px; }
+  .a { font-weight: 700; color: #1F3864; }
+  .q { background: #FFE699; padding: 0 3px; }
+  ol, ul { margin: 2px 0 4px 17px; padding: 0; }
+  li { margin: 1px 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  table.key td, table.key th { font-size: 9.5pt; padding: 2px 4px; }
+  table.sh td, table.sh th { text-align: center; padding: 2px 5px; }
+</style>
+</head>
+<body>
+
+<div class="page">
+<h1>KT 2-amaliy (2-versiya) · IP, mask, gateway — 6 daraja</h1>
+<div class="sub">Chorshanba, 16.12.2026 · kurs 22 · slaydlar.pdf — 39 ta (2-versiya) · Packet Tracer — sl. 11–12 · brauzer — sl. 22–23 (mask_animatsiya.html)</div>
+
+<div class="box"><b>Darsdan oldin:</b> ☐ BBB, <code>slaydlar.pdf</code> (2-versiya), yozib olish ☐ Packet Tracer — bo'sh fayl ☐ zaxira <code>namoyish_2v.pkt</code> ☐ <code>mask_animatsiya.html</code> tabda ☐ Polling A/B/C/D</div>
+
+<h2>Dars oqimi</h2>
+<table>
+<tr><th>Vaqt</th><th>Slayd</th><th>Nima qilaman</th><th>Nima deyman / javob</th></tr>
+<tr><td class="t">0–5</td><td class="s">1–3</td><td><b>Chatga:</b> Win+R → cmd → <code>ipconfig</code>, Subnet Mask va Gateway</td><td>"Hammangizda 255.255.255.0 — nega? Oxirida javob berasiz." 6 ta zina: avval savol, keyin javob</td></tr>
+<tr><td class="t">5–11</td><td class="s">4–7</td><td>IP = ko'cha + uy · mask = trafaret · router / switch / gateway</td><td>"255 — bir xil bo'lsin, 0 — qaralmaydi." .0 — nomi, .255 — hammaga. Gateway — mahalla darvozasi. <span class="a">So'rovnoma 1: B</span></td></tr>
+<tr><td class="t">11–15</td><td class="s">8–10</td><td><b>Chatga:</b> 1-misol, PC IP va gateway. Paket yo'li 1–4</td><td>"Router IP → kompyuter gateway'i." "Kompyuter avval solishtiradi: mening tarmog'immi?"</td></tr>
+<tr><td class="t">15–22</td><td class="s">11–12</td><td><b>Packet Tracer:</b> 2911 + 2×2960 + 2 PC. PC1 gateway'siz — <b>ataylab</b></td><td>Timeout → "Nega?" → gateway 192.168.1.1 → Reply, TTL=127</td></tr>
+<tr><td class="t">22–24</td><td class="s">13–14</td><td><b>Chatga:</b> xatoni toping, 4 holat</td><td>1 — gateway yo'q · 2 — gateway boshqa tarmoqdan · 3 — <code>no shutdown</code> · 4 — 255.255.0.0, overlaps</td></tr>
+<tr><td class="t">24–29</td><td class="s">15–19</td><td>2-misol (2 PC) · <b>chatga:</b> 3-misol (G0/2) · 193?</td><td>"Bitta tarmoqda gateway bir xil." PC4 → .3.11. Haqiqiy tarmoqda: 10., 172.16–31., 192.168.</td></tr>
+<tr><td class="t">29–35</td><td class="s">20–23</td><td><b>Chatga:</b> mask 248 — yetadimi? Qoida. Javob. <b>Brauzer</b>: "mask 248" misollari</td><td>"256 − 248 = 8: 0–7, 8–15… Bir podyezd — qo'shni." .1 va .10 — har xil quti → yo'q. Chat: .5 ha · .8 yo'q · .7 broadcast</td></tr>
+<tr><td class="t">35–41</td><td class="s">24–29</td><td>Mask sonlari · prefiks · <b>chatga:</b> 5-misol (/28) · nechta sig'adi</td><td>128+64+32+16 → 4 → /28. <span class="a">So'rovnoma 2: C</span>. Quti 16: G0/1 = .17. 13 ta PC; .15 — broadcast, .32 — 3-quti</td></tr>
+<tr><td class="t">41–47</td><td class="s">30–31</td><td><b>Chatga, 5 daqiqa:</b> 6-misol (/27) o'zlari</td><td>Quti 32 · R .1 .33 .65 · PC .30 .62 .94 · gw — o'z qutisidagi R</td></tr>
+<tr><td class="t">47–55</td><td class="s">32–36</td><td>Mask tanlash · <b>chatga:</b> 7-misol VLSM · xato</td><td>Kerak = PC + 3. <span class="a">So'rovnoma 3: B</span> (14+3=17). 64/32/16 → .0, .64, .96. "/27 faqat 0, 32, 64…"</td></tr>
+<tr><td class="t">55–60</td><td class="s">37–39</td><td>Uy vazifasi, test, xulosa</td><td>Muddat: du 21.12, 23:59. <span class="a">Test: B (30)</span>. "ipconfig'ni yana oching."</td></tr>
+</table>
+
+<div class="two">
+<div>
+<h2>Packet Tracer (sl. 11–12)</h2>
+<ol>
+<li>Routers → <b>2911</b>, Switches → <b>2960</b> ×2, PC ×2</li>
+<li>Copper Straight-Through: R G0/0 → SW1 G0/1 · R G0/1 → SW2 G0/1 · PC → Fa0/1</li>
+<li>Router → CLI → <code>no</code> →</li>
+</ol>
+<pre>enable
+configure terminal
+interface g0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+end</pre>
+<ol start="4">
+<li>PC1: 192.168.1.10 · 255.255.255.0 · gateway <b>bo'sh</b>!<br>PC2: 192.168.2.10 · 255.255.255.0 · 192.168.2.1</li>
+<li>PC1: <code>ping 192.168.1.1</code> ✓ → <code>ping 192.168.2.10</code> ✗ → gateway 192.168.1.1 → ✓ TTL=127</li>
+</ol>
+</div>
+<div>
+<h2>Qoidalar — og'zaki</h2>
+<ul>
+<li><b>IP</b> — ko'cha (tarmoq) + uy (qurilma). Raqamni biz yozamiz.</li>
+<li><b>Mask</b> — trafaret: 255 — bir xil bo'lsin, 0 — qaralmaydi.</li>
+<li><b>256 − son = quti.</b> 0 dan boshlab qutilarga. Bitta quti — bitta tarmoq.</li>
+<li>Qutining birinchisi — <b>nomi</b>, oxirgisi — <b>broadcast</b>: berilmaydi.</li>
+<li><b>Gateway</b> — router porti, PC bilan bitta qutida.</li>
+<li>Router porti = alohida tarmoq. Switch'ga IP shart emas.</li>
+<li>Mask tanlash: PC + 3 → eng kichik quti. VLSM — kattasidan, ketma-ket.</li>
+</ul>
+<table class="sh">
+<tr><th>Son</th><th>0</th><th>128</th><th>192</th><th>224</th><th>240</th><th>248</th><th>252</th></tr>
+<tr><td>Prefiks</td><td>/24</td><td>/25</td><td>/26</td><td>/27</td><td>/28</td><td>/29</td><td>/30</td></tr>
+<tr><td>Quti</td><td>256</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td></tr>
+<tr><td>PC (−3)</td><td>253</td><td>125</td><td>61</td><td>29</td><td>13</td><td>5</td><td>1</td></tr>
+</table>
+<p style="margin:2px 0">/28 = 8+8+8+4: 240 = 128+64+32+16 — to'rtta son.</p>
+</div>
+</div>
+</div>
+
+<div class="page">
+<h2 style="margin-top:0">Misollar javoblari (slaydda ham bor)</h2>
+<table>
+<tr><th>Misol</th><th>Mask</th><th>Router portlari</th><th>Kompyuterlar (IP → gateway)</th></tr>
+<tr><td style="white-space:nowrap">1 · sl. 8–9</td><td>/24</td><td>G0/0 192.168.1.1 · G0/1 192.168.2.1</td><td>PC1 .1.10 → .1.1 · PC2 .2.10 → .2.1</td></tr>
+<tr><td style="white-space:nowrap">2 · sl. 15–16</td><td>/24</td><td>o'sha</td><td>PC2 .1.11 → .1.1 · PC4 .2.11 → .2.1</td></tr>
+<tr><td style="white-space:nowrap">3 · sl. 17–18</td><td>/24</td><td>.1.1 · .2.1 · .3.1 (G0/2)</td><td>PC1 .1.10 · PC2 .2.10 · PC3 .3.10 → o'z .1</td></tr>
+<tr><td style="white-space:nowrap">5 · sl. 27–28</td><td>/28, quti 16</td><td>G0/0 .1 · G0/1 <b>.17</b></td><td>PC1 .10 → .1 · PC2 .20 → .17 (qutilar 0–15, 16–31)</td></tr>
+<tr><td style="white-space:nowrap">6 · sl. 30–31</td><td>/27, quti 32</td><td>.1 · .33 · .65 (192.168.5.x)</td><td>PC1 .30 → .1 · PC2 .62 → .33 · PC3 .94 → .65</td></tr>
+<tr><td style="white-space:nowrap">7 · sl. 34–35</td><td colspan="3">192.168.20.0/24: sinf 50 → 64 (.0/26, R .1, bc .63) · kafedra 25 → 32 (.64/27, R .65, bc .95) · dekanat 10 → 16 (.96/28, R .97, bc .111)</td></tr>
+</table>
+
+<h2>Topshiriq kaliti — 2-qism (192.168.N.x, oxirgi son)</h2>
+<table class="key"><tr><th>Oxirgi raqam</th><th>Mask · quti</th><th>1-tarmoq: nomi · R · PC-1 · PC-2 · bc</th><th>2-tarmoq: nomi · R · PC-1 · PC-2 · bc</th></tr>
+<tr><td class="c">0</td><td>255.255.255.192 (/26) · 64</td><td>.0 · .1 · .2 · .62 · .63</td><td>.64 · .65 · .66 · .126 · .127</td></tr>
+<tr><td class="c">1</td><td>255.255.255.224 (/27) · 32</td><td>.0 · .1 · .2 · .30 · .31</td><td>.32 · .33 · .34 · .62 · .63</td></tr>
+<tr><td class="c">2</td><td>255.255.255.240 (/28) · 16</td><td>.0 · .1 · .2 · .14 · .15</td><td>.16 · .17 · .18 · .30 · .31</td></tr>
+<tr><td class="c">3</td><td>255.255.255.248 (/29) · 8</td><td>.0 · .1 · .2 · .6 · .7</td><td>.8 · .9 · .10 · .14 · .15</td></tr>
+<tr><td class="c">4</td><td>255.255.255.224 (/27) · 32</td><td>.0 · .1 · .2 · .30 · .31</td><td>.32 · .33 · .34 · .62 · .63</td></tr>
+<tr><td class="c">5</td><td>255.255.255.240 (/28) · 16</td><td>.0 · .1 · .2 · .14 · .15</td><td>.16 · .17 · .18 · .30 · .31</td></tr>
+<tr><td class="c">6</td><td>255.255.255.192 (/26) · 64</td><td>.0 · .1 · .2 · .62 · .63</td><td>.64 · .65 · .66 · .126 · .127</td></tr>
+<tr><td class="c">7</td><td>255.255.255.248 (/29) · 8</td><td>.0 · .1 · .2 · .6 · .7</td><td>.8 · .9 · .10 · .14 · .15</td></tr>
+<tr><td class="c">8</td><td>255.255.255.240 (/28) · 16</td><td>.0 · .1 · .2 · .14 · .15</td><td>.16 · .17 · .18 · .30 · .31</td></tr>
+<tr><td class="c">9</td><td>255.255.255.224 (/27) · 32</td><td>.0 · .1 · .2 · .30 · .31</td><td>.32 · .33 · .34 · .62 · .63</td></tr>
+</table>
+
+<h2>Topshiriq kaliti — 3-qism (172.16.N.x, VLSM: kompyuter → quti · tarmoq/prefiks · router · broadcast)</h2>
+<table class="key"><tr><th>Oxirgi raqam</th><th>A</th><th>B</th><th>C</th></tr>
+<tr><td class="c">0</td><td>100 → 128 · .0/25 · R .1 · bc .127</td><td>50 → 64 · .128/26 · R .129 · bc .191</td><td>20 → 32 · .192/27 · R .193 · bc .223</td></tr>
+<tr><td class="c">1</td><td>60 → 64 · .0/26 · R .1 · bc .63</td><td>25 → 32 · .64/27 · R .65 · bc .95</td><td>12 → 16 · .96/28 · R .97 · bc .111</td></tr>
+<tr><td class="c">2</td><td>45 → 64 · .0/26 · R .1 · bc .63</td><td>12 → 16 · .64/28 · R .65 · bc .79</td><td>5 → 8 · .80/29 · R .81 · bc .87</td></tr>
+<tr><td class="c">3</td><td>100 → 128 · .0/25 · R .1 · bc .127</td><td>55 → 64 · .128/26 · R .129 · bc .191</td><td>40 → 64 · .192/26 · R .193 · bc .255</td></tr>
+<tr><td class="c">4</td><td>55 → 64 · .0/26 · R .1 · bc .63</td><td>28 → 32 · .64/27 · R .65 · bc .95</td><td>5 → 8 · .96/29 · R .97 · bc .103</td></tr>
+<tr><td class="c">5</td><td>90 → 128 · .0/25 · R .1 · bc .127</td><td>50 → 64 · .128/26 · R .129 · bc .191</td><td>12 → 16 · .192/28 · R .193 · bc .207</td></tr>
+<tr><td class="c">6</td><td>25 → 32 · .0/27 · R .1 · bc .31</td><td>20 → 32 · .32/27 · R .33 · bc .63</td><td>10 → 16 · .64/28 · R .65 · bc .79</td></tr>
+<tr><td class="c">7</td><td>70 → 128 · .0/25 · R .1 · bc .127</td><td>26 → 32 · .128/27 · R .129 · bc .159</td><td>13 → 16 · .160/28 · R .161 · bc .175</td></tr>
+<tr><td class="c">8</td><td>50 → 64 · .0/26 · R .1 · bc .63</td><td>40 → 64 · .64/26 · R .65 · bc .127</td><td>20 → 32 · .128/27 · R .129 · bc .159</td></tr>
+<tr><td class="c">9</td><td>120 → 128 · .0/25 · R .1 · bc .127</td><td>10 → 16 · .128/28 · R .129 · bc .143</td><td>5 → 8 · .144/29 · R .145 · bc .151</td></tr>
+</table>
+<p class="small" style="margin:2px 0">1-qism: R 10.N.1.1 / 10.N.2.1 · Familiya-1, 2 → 10.N.1.10, .11 (gw 10.N.1.1) · Familiya-3, 4 → 10.N.2.10, .11 (gw 10.N.2.1).</p>
+
+<h2>Xatolar — tez tuzatish</h2>
+<table>
+<tr><th>Belgisi</th><th>Tuzatish</th></tr>
+<tr><td>Router porti qizil</td><td><code>interface g0/0</code> → <code>no shutdown</code> (Config: Port Status On)</td></tr>
+<tr><td>O'z tarmog'iga ping bor, boshqasiga yo'q</td><td>Gateway bo'sh / boshqa tarmoqniki → routerning shu tarmoqdagi IP'si</td></tr>
+<tr><td>Hech qayerga ping yo'q</td><td>Mask 255.255.255.0 qolgan yoki IP boshqa qutidan</td></tr>
+<tr><td><code>% … overlaps with GigabitEthernet0/0</code></td><td>Ikki port bitta qutida → har biriga boshqa quti</td></tr>
+<tr><td>Birinchi ping timeout · CLI'da [yes/no]</td><td>Normal (ARP), yana bir marta · <code>no</code>, Enter</td></tr>
+</table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mask qanday ishlaydi — KT 2-amaliy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1420);--ink:light-dark(#16181d,#eef1f7);--mut:light-dark(#5b6270,#9aa3b5);--line:light-dark(#dde2ea,#2a3346);--soft:light-dark(#eef3fd,#17213a);--blue:light-dark(#1a56db,#6b9bff);--pc:light-dark(#b45309,#f0a04b);--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#c62828,#ff6b6b);--okbg:light-dark(#e8f6ed,#12301f);--badbg:light-dark(#fdecec,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",Calibri,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,4.5vw,44px);line-height:1.08;margin:0 0 8px}
+.lead{margin:0;color:var(--mut);max-width:60ch}
+.key{margin-top:14px;padding:12px 16px;background:var(--soft);border-left:4px solid var(--blue);border-radius:6px;font-size:18px}
+.key b{color:var(--blue)}
+.grid{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));gap:8px;align-items:stretch;margin-top:22px}
+.lab{display:flex;align-items:center;font-weight:600;font-size:15px;color:var(--mut)}
+.lab.r{color:var(--blue)}.lab.p{color:var(--pc)}
+.c{border:2px solid var(--line);border-radius:10px;text-align:center;padding:10px 4px;font-size:clamp(22px,3.4vw,34px);font-weight:700;font-variant-numeric:tabular-nums;transition:border-color .3s,background .3s,opacity .3s,transform .3s}
+.c.r{color:var(--blue)}.c.p{color:var(--pc)}
+.c.m{background:var(--soft);color:var(--ink);border-style:dashed}
+.c.hide{opacity:0;transform:translateY(-26px)}
+.c.act{border-color:var(--blue);transform:scale(1.05);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 20%,transparent)}
+.c.ok{border-color:var(--ok);background:var(--okbg)}
+.c.bad{border-color:var(--bad);background:var(--badbg)}
+.c.skip{opacity:.4}
+.v{font-size:15px;font-weight:600;text-align:center;align-self:center;min-height:24px}
+.v.ok{color:var(--ok)}.v.bad{color:var(--bad)}.v.skip{color:var(--mut)}
+.dots{display:flex;gap:4px;justify-content:center;font-size:13px;color:var(--mut);grid-column:2/-1}
+.explain{margin-top:18px;min-height:150px;padding:16px 18px;border:2px solid var(--line);border-radius:12px}
+.explain h2{font-size:20px;margin:0 0 6px}
+.explain p{margin:4px 0}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.box{display:flex;gap:3px;padding:5px 6px;border:2px solid var(--line);border-radius:8px;animation:pop .35s both}
+.box span{min-width:28px;text-align:center;padding:3px 2px;border-radius:5px;font-weight:600;font-variant-numeric:tabular-nums;font-size:15px}
+.box span.r{background:var(--blue);color:#fff}
+.box span.p{background:var(--pc);color:#fff}
+.box span.rp{background:linear-gradient(90deg,var(--blue) 50%,var(--pc) 50%);color:#fff}
+.box.hit{border-color:var(--ink)}
+.box .cap{font-size:12px;color:var(--mut);align-self:center;padding-left:4px}
+.gap{color:var(--mut);font-weight:700;padding:0 4px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.final{font-size:22px;font-weight:700;padding:14px 18px;border-radius:12px;margin-top:6px}
+.final.ok{background:var(--okbg);color:var(--ok)}.final.bad{background:var(--badbg);color:var(--bad)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);font-weight:600;cursor:pointer}
+button.pri{background:var(--blue);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--pc);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.set{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.set h2{font-size:20px;margin:0 0 10px}
+.pres{display:flex;flex-wrap:wrap;gap:8px}
+.pres button{border-color:var(--line);color:var(--ink);font-weight:400;font-size:15px;text-align:left;padding:6px 12px}
+.pres button b{font-weight:700}
+.own{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.own label{display:grid;gap:4px;font-size:15px;font-weight:600}
+.own input,.own select{min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.err{color:var(--bad);font-size:15px;min-height:20px;margin-top:6px}
+@media(max-width:560px){.grid{grid-template-columns:64px repeat(4,minmax(0,1fr));gap:5px}.lab{font-size:13px}.box span{min-width:24px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Mask raqam tanlamaydi, faqat solishtiradi</h1>
+  <p class="lead">Ikki qurilma bitta tarmoqdami yoki yo'qmi? Kompyuter buni qanday aniqlashini qadamma-qadam ko'ring.</p>
+  <div class="key"><b>IP manzil</b>: raqamlar, ularni biz yozamiz. <b>Mask</b>: shu raqamlarni qanday solishtirish kerakligi haqidagi qoida.</div>
+
+  <div class="grid" id="g"></div>
+
+  <div class="explain" id="ex" aria-live="polite"></div>
+
+  <div class="ctrl">
+    <button id="bBack">← Orqaga</button>
+    <button id="bNext" class="pri">Keyingi qadam →</button>
+    <button id="bPlay">▶ Avtomatik</button>
+    <button id="bReset">Boshidan</button>
+  </div>
+
+  <div class="set">
+    <h2>Misollar (bosing va qadamma-qadam ko'ring)</h2>
+    <div class="pres" id="pres"></div>
+    <div class="own">
+      <label>Router IP<input id="iA" inputmode="decimal" autocomplete="off"></label>
+      <label>PC IP<input id="iB" inputmode="decimal" autocomplete="off"></label>
+      <label>Mask<select id="iM"></select></label>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+</div>
+
+<script>
+{
+const masks=['255.0.0.0','255.255.0.0','255.255.255.0','255.255.255.128','255.255.255.192','255.255.255.224','255.255.255.240','255.255.255.248','255.255.255.252','255.255.255.254'];
+const presets=[
+ ['192.168.1.1','192.168.1.10','255.255.255.0','1-misol'],
+ ['192.168.1.1','192.168.2.10','255.255.255.0','3-son har xil'],
+ ['193.168.1.1','193.168.1.10','255.255.255.0','193 ham ishlaydi'],
+ ['192.168.1.1','192.168.1.10','255.255.255.248','mask 248, ping o\'tmagan'],
+ ['192.168.1.1','192.168.1.5','255.255.255.248','mask 248, .5'],
+ ['192.168.1.0','192.168.1.1','255.255.255.254','mask 254, bitta quti'],
+ ['192.168.1.1','192.168.1.10','255.255.255.254','mask 254, har xil quti'],
+ ['192.168.1.17','192.168.1.20','255.255.255.240','5-misol, 2-tarmoq'],
+ ['192.168.1.1','192.168.1.20','255.255.255.240','5-misol, har xil quti'],
+ ['192.168.1.1','192.168.2.1','255.255.0.0','mask 255.255.0.0 (4-holat)']
+];
+const $=id=>document.getElementById(id);
+let A,B,M,step=0,timer=null;
+const LAST=6;
+const nth=['1-son','2-son','3-son','4-son'];
+
+function parse(s){const p=s.trim().split('.');if(p.length!==4)return null;const n=p.map(x=>/^\d{1,3}$/.test(x)?+x:NaN);return n.every(x=>x>=0&&x<=255)?n:null}
+function judge(i){const m=M[i],a=A[i],b=B[i];if(m===255)return{t:'eq',ok:a===b};if(m===0)return{t:'skip',ok:true};const g=256-m;return{t:'grp',g,ok:Math.floor(a/g)===Math.floor(b/g)}}
+
+function strip(i,g){
+  const a=A[i],b=B[i],ga=Math.floor(a/g),gb=Math.floor(b/g),max=256/g-1;
+  const set=new Set();[ga,gb].forEach(x=>{for(let k=x-1;k<=x+1;k++)if(k>=0&&k<=max)set.add(k)});set.add(0);
+  const gs=[...set].sort((x,y)=>x-y);let h='',prev=-1,d=0;
+  for(const k of gs){
+    if(k-prev>1)h+='<span class="gap">…</span>';
+    const s=k*g,e=s+g-1;let inner='';
+    if(g<=8){for(let n=s;n<=e;n++){const c=n===a&&n===b?'rp':n===a?'r':n===b?'p':'';inner+=`<span class="${c}">${n}</span>`}}
+    else{const ha=a>=s&&a<=e,hb=b>=s&&b<=e;inner=`<span>${s}–${e}</span>`+(ha?`<span class="r">${a}</span>`:'')+(hb?`<span class="p">${b}</span>`:'')}
+    const hit=k===ga||k===gb;
+    h+=`<div class="box${hit?' hit':''}" style="animation-delay:${d*0.08}s">${inner}<span class="cap">${k+1}-quti</span></div>`;
+    prev=k;d++;
+  }
+  return `<div class="strip">${h}</div>`;
+}
+
+function render(){
+  const cell=(v,cls,i)=>{let c='c '+cls;if(cls==='m'&&step<1)c+=' hide';const oi=step-2;
+    if(cls!=='m'&&step>=2){if(i===oi&&step<LAST)c+=' act';else if(i<oi||step>=LAST){const j=judge(i);c+=j.t==='skip'?' skip':j.ok?' ok':' bad'}}
+    if(cls==='m'&&step>=2&&i===oi&&step<LAST)c+=' act';
+    return `<div class="${c}">${v}</div>`};
+  let h='<div class="lab r">Router</div>'+A.map((v,i)=>cell(v,'r',i)).join('');
+  h+='<div class="lab p">PC</div>'+B.map((v,i)=>cell(v,'p',i)).join('');
+  h+='<div class="lab">Mask</div>'+M.map((v,i)=>cell(v,'m',i)).join('');
+  h+='<div class="lab">Natija</div>'+[0,1,2,3].map(i=>{if(step<2+i||(step<LAST&&i>step-2))return '<div class="v"></div>';const j=judge(i);if(j.t==='skip')return '<div class="v skip">qaralmaydi</div>';return `<div class="v ${j.ok?'ok':'bad'}">${j.ok?'✓ mos':'✗ mos emas'}</div>`}).join('');
+  $('g').innerHTML=h;
+
+  let e='';
+  if(step===0)e=`<h2>1-qadam. IP manzillar</h2><p>Router va PC ning manzillari. Bu raqamlarni <b>biz o'zimiz</b> yozdik: 192 o'rniga 193 yoki 10 yozsak ham bo'ladi.</p><p>Hozircha kompyuter bu ikkisi qo'shnimi yoki yo'qmi bilmaydi.</p>`;
+  else if(step===1)e=`<h2>2-qadam. Mask trafaret kabi ustiga tushadi</h2><p>Mask hech qanday raqamni tanlamaydi. U har bir ustun uchun <b>qoida</b> beradi:</p><p><b>255</b>: ikkala raqam bir xil bo'lsin.<br><b>0</b>: bu ustunga qaralmaydi.<br><b>boshqa son</b> (254, 248…): raqamlar qutilarga bo'linadi, ikkalasi bitta qutiga tushsin.</p>`;
+  else if(step<LAST){const i=step-2,j=judge(i),a=A[i],b=B[i];
+    e=`<h2>${step+1}-qadam. ${nth[i]}: mask = ${M[i]}</h2>`;
+    if(j.t==='eq')e+=`<p>Qoida: <b>bir xil bo'lsin</b>. Router: <b style="color:var(--blue)">${a}</b>, PC: <b style="color:var(--pc)">${b}</b>.</p><p>${j.ok?'<b style="color:var(--ok)">Bir xil ✓</b>':'<b style="color:var(--bad)">Har xil ✗</b> Shuning o\'zi yetarli: ular boshqa-boshqa tarmoqda.'}</p>`;
+    else if(j.t==='skip')e+=`<p>Mask 0: bu ustunga <b>qaralmaydi</b>. ${a} va ${b} har xil bo'lsa ham farqi yo'q, chunki bu qism qurilma raqamini bildiradi, tarmoqni emas.</p>`;
+    else e+=`<p>Qoida: 256 − ${M[i]} = <b>${j.g}</b>. Demak 0 dan boshlab <b>${j.g} tadan</b> raqam bitta qutiga solinadi.</p><p>Router <b style="color:var(--blue)">${a}</b> → ${Math.floor(a/j.g)+1}-quti, PC <b style="color:var(--pc)">${b}</b> → ${Math.floor(b/j.g)+1}-quti. ${j.ok?'<b style="color:var(--ok)">Bitta quti ✓</b>':'<b style="color:var(--bad)">Har xil quti ✗</b>'}</p>`+strip(i,j.g);
+  } else {const all=[0,1,2,3].every(i=>judge(i).ok);
+    e=`<h2>Xulosa</h2><div class="final ${all?'ok':'bad'}">${all?'✓ Bitta tarmoq. PC routerga (gateway) to\'g\'ridan-to\'g\'ri yetadi, ping o\'tadi.':'✗ Har xil tarmoq. PC routerni qo\'shni deb hisoblamaydi, gateway yetib bo\'lmaydi va ping o\'tmaydi.'}</div><p style="margin-top:10px">Mask boshqa bo'lsa, xuddi shu IP manzillar uchun javob ham o'zgaradi. Pastdagi misollardan birini bosib ko'ring.</p>`}
+  $('ex').innerHTML=e;
+  $('bBack').disabled=step===0;$('bNext').disabled=step>=LAST;
+}
+
+function go(s){step=Math.max(0,Math.min(LAST,s));render()}
+function stop(){clearInterval(timer);timer=null;$('bPlay').textContent='▶ Avtomatik'}
+function load(a,b,m){A=parse(a);B=parse(b);M=parse(m);$('iA').value=a;$('iB').value=b;$('iM').value=m;$('err').textContent='';stop();go(0)}
+
+$('iM').innerHTML=masks.map(m=>`<option>${m}</option>`).join('');
+$('pres').innerHTML=presets.map((p,k)=>`<button data-k="${k}"><b>${p[0]}</b> va <b>${p[1]}</b><br>${p[2]} · ${p[3]}</button>`).join('');
+$('pres').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const p=presets[b.dataset.k];load(p[0],p[1],p[2]);window.scrollTo({top:0,behavior:'smooth'})});
+const own=()=>{const a=parse($('iA').value),b=parse($('iB').value);if(!a||!b){$('err').textContent='IP manzil 4 ta sondan iborat bo\'lishi kerak, har biri 0–255 (masalan 192.168.1.10).';return}A=a;B=b;M=parse($('iM').value);$('err').textContent='';stop();go(0)};
+['iA','iB'].forEach(id=>$(id).addEventListener('change',own));$('iM').addEventListener('change',own);
+$('bNext').onclick=()=>{stop();go(step+1)};
+$('bBack').onclick=()=>{stop();go(step-1)};
+$('bReset').onclick=()=>{stop();go(0)};
+$('bPlay').onclick=()=>{if(timer){stop();return}if(step>=LAST)go(0);$('bPlay').textContent='❚❚ To\'xtatish';timer=setInterval(()=>{if(step>=LAST){stop();return}go(step+1)},2200)};
+document.addEventListener('keydown',ev=>{if(ev.target.matches('input,select'))return;if(ev.key==='ArrowRight'){stop();go(step+1)}if(ev.key==='ArrowLeft'){stop();go(step-1)}});
+load('192.168.1.1','192.168.1.10','255.255.255.248');
+}
+</script>
+</body>
+</html>

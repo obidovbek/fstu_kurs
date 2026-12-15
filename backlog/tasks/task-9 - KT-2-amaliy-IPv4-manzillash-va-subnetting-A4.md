@@ -6,7 +6,7 @@ assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:53:00Z'
-updated_date: '2026-12-11T22:08:00Z'
+updated_date: '2026-12-15T17:44:00Z'
 due_date: '2026-12-12'
 labels:
   - amaliy
@@ -43,6 +43,7 @@ ordinal: 80
 - [ ] #5 @bekzod @claude LMS'ga topshiriq yoki e'lon joylash (ruxsat bilan)
 - [ ] #6 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (12.12 13:00)
 - [ ] #7 @claude Dars xulosasi va topshiriqlarni tekshirish
+- [x] #8 @claude 2-versiya (16.12 qayta o'tish): oddiydan murakkabga 6 daraja, har misol A/B slayd, konspekt, yo'riqnoma, topshiriq, mask animatsiyasi (KT/onlayn/2-amaliy/2-versiya/)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -57,4 +58,8 @@ ordinal: 80
 2026-12-11 · #1–#3 boshlandi (@bekzod so'rovi: ertangi darslar uchun materiallar, oldingilarga o'xshab — foydali, odam qilgandek, sodda). Konspekt, slaydlar (PPTX + PDF), topshiriq (jurnal № bo'yicha VLSM varianti), tayyorgarlik.md, yoriqnoma.pdf — KT/onlayn/2-amaliy/. Hisoblar Python ipaddress bilan tekshiriladi; Packet Tracer kompyuterda yo'q (TASK-1).
 
 2026-12-11 · #1 tayyor: KT/onlayn/2-amaliy/konspekt.md (60 daq reja sl. bo'yicha; ikkilik, maska/prefiks, jadval, 4 ga bo'lish, VLSM; PT namoyishi: 2911 + 2×2960 + 4 PC, 192.168.10.0/26 va .64/26, gateway'siz ping ataylab, TTL=127, tracert, show ip interface brief / show ip route; so'rovnomalar B/C/C/B/B; tipik xatolar). #2 tayyor: topshiriq.md (192.168.N.0/24, N oxirgi raqami bo'yicha 10 xil VLSM qatori, router 2911 + 3 LAN, .pkt + jadval + 3 skrinshot, 100 ball, muddat 14.12 23:59) va slaydlar.pptx/.pdf (24 ta; generator KT/onlayn/make_slides_2amaliy.py). #3 tayyor: tayyorgarlik.md (ikkilik, maska, 'qaysi tarmoqda' usuli, teng bo'lish, VLSM, klasslar, router/gateway, namoyish nega shunday, kalit, savol-javoblar, B reja, lug'at) va yoriqnoma.pdf (2 bet: oqim, qadamlar, jadval, kutilgan natijalar, 10 variant kaliti, xatolar). Tekshirildi: hamma manzillar Python ipaddress bilan, slaydlar va PDF rasmga aylantirib ko'rildi. Packet Tracer'da ishga tushirib bo'lmadi (kompyuterda yo'q). Waiting for @bekzod: #4 namoyishni PT'da bajarib, namoyish_2-amaliy.pkt saqlash.
+
+2026-12-15 · #8 boshlandi (@bekzod: 2-amaliy talabalarda qolib ketdi, ertaga 16.12 qayta tushuntiradi; 1-versiya tursin, 2-versiya MB 3-amaliy v2 kabi — qiziqarli misollar, oson). Asos: bugungi suhbatdagi tushuntirishlar (ipconfig, ko'cha/uy, trafaret, 256−son = quti hajmi, podyezd, 1→6 daraja). Generator: KT/onlayn/make_slides_2amaliy_v2.py; hisoblar Python ipaddress bilan.
+
+2026-12-15 · #8 tayyor: KT/onlayn/2-amaliy/2-versiya/ — slaydlar.pptx/.pdf (39 ta, generator KT/onlayn/make_slides_2amaliy_v2.py, ikkilik sanoqsiz: ipconfig → ko'cha/uy → trafaret → 1–6 daraja, misollar A/B: 1-misol /24, 2 PC, 3 tarmoq, mask 248, /28, /27 o'zlari, mask tanlash, VLSM + 'xatoni toping' 2 ta; so'rovnomalar B/C/B/B), konspekt.md (60 daq, 30 daq variant), yoriqnoma.pdf (2 bet, topshiriq kaliti), topshiriq.md (3 qism: 10.N /24 PT 30 · 192.168.N mask variant 40 · 172.16.N VLSM jadval 30; muddat 21.12 23:59), mask_animatsiya.html (oflayn). Tekshirildi: hamma manzillar ipaddress assert'lari bilan, slaydlar/PDF rasmga aylantirib ko'rildi. LMS'ga hech narsa joylanmagan.
 <!-- SECTION:NOTES:END -->
