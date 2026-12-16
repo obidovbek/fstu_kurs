@@ -1,128 +1,126 @@
 ! ============================================================================
-! KT 3-amaliy — namoyish buyruqlari (Packet Tracer CLI)
+! KT 3-amaliy (2-versiya) — namoyish buyruqlari (Packet Tracer CLI)
 ! Qurilma → CLI → blokni nusxalab, oyna pastidagi Paste tugmasini bosing.
-! "!" bilan boshlangan qatorlar — izoh, ularni nusxalash shart emas (nusxalanib ketsa va xato chiqsa — e'tibor bermang).
-! Har blok qaysi rejimdan boshlanishi sarlavhada yozilgan. enable paroli so'ralsa — o'zingiz yozing,
-! nusxalangan keyingi qator parol o'rniga ketib qolmasin.
-! Manzillar: LAN-1 192.168.10.0/26 (R1 .1, SW1 .2, PC0 .10, PC1 .11, Laptop0 .20),
-!            LAN-2 192.168.10.64/26 (R1 .65, SW2 .66, PC2 .74). Maska 255.255.255.192.
+! "!" bilan boshlangan qatorlar — izoh, ularni nusxalash shart emas.
+! Password: so'ralsa — parolni o'zingiz yozing (cisco, class, cisco123).
+! Manzillar: 192.168.1.0/24 — R1 G0/0 192.168.1.1, SW1 192.168.1.2, PC1 192.168.1.10, Mehmon 192.168.1.20;
+!            192.168.2.0/24 — R1 G0/1 192.168.2.1, PC2 192.168.2.10. Mask 255.255.255.0.
 ! ============================================================================
 
-! ---- SW1: nom (hostname) (sl. 5–6) — boshlanishi: Switch>
+! ---- 1-misol (sl. 4–5) · SW1: switch'ga nom
 ! SW1 → CLI → Enter. Blok Switch> dan boshlanadi.
 enable
 configure terminal
 hostname SW1
 no ip domain-lookup
 
-! ---- SW1: konsol paroli va enable secret (sl. 7–8) — boshlanishi: SW1(config)#
+! ---- 2-misol (sl. 6–7) · SW1: «#» ga parol
+! Boshlanishi: SW1(config)#
+enable secret class
+end
+! Tekshirish (o'zingiz yozing): exit → Enter → enable → Password: class
+
+! ---- 3-misol (sl. 10–11) · SW1: konsol paroli
+! Boshlanishi: SW1(config)#  (SW1# da bo'lsangiz: configure terminal)
 line console 0
  password cisco
  login
- exit
-enable secret class
-end
-! Tekshirish (o'zingiz yozing): exit → Enter → Password: cisco → enable → Password: class
-! Keyingi blokdan oldin: configure terminal
+ end
+! Tekshirish: exit → Enter → Password: cisco → enable → Password: class
 
-! ---- SW1: parollarni yashirish va ogohlantirish (sl. 10–11) — boshlanishi: SW1(config)#
-! SW1# da bo'lsangiz avval: configure terminal
+! ---- 4-misol (sl. 13–14) · SW1: parol ekranda ochiq
+! Boshlanishi: SW1(config)#
 service password-encryption
 banner motd #Faqat ruxsat etilganlar uchun!#
+do show running-config
 
-! ---- SW1: saqlash (sl. 12–13) — boshlanishi: SW1#
-! (config)# da bo'lsangiz avval: end
-write memory
+! ---- 5-misol (sl. 15–16) · SW1: o'chib-yonsa ham qolsin
+! Boshlanishi: SW1#  ((config)# da bo'lsangiz: end)
+copy running-config startup-config
+! Savolga Enter. Qisqasi: write memory
 
-! ---- R1: router: nom va interfeyslar (sl. 15–16) — boshlanishi: Router(config)#
-! R1 → CLI. "initial configuration dialog? [yes/no]" savoliga o'zingiz: no → Enter.
-! Keyin: enable → configure terminal (o'zingiz yozing), so'ng blokni qo'ying.
-hostname R1
-no ip domain-lookup
-interface g0/0
- ip address 192.168.10.1 255.255.255.192
- no shutdown
-interface g0/1
- ip address 192.168.10.65 255.255.255.192
- no shutdown
-
-! ---- SW1: switch'ga IP (Vlan1) (sl. 17–18) — boshlanishi: SW1(config)#
-! SW1# da bo'lsangiz avval: configure terminal
+! ---- 6-misol (sl. 17–18) · SW1: switch'ga IP
+! Boshlanishi: SW1(config)#
 interface vlan 1
- ip address 192.168.10.2 255.255.255.192
+ ip address 192.168.1.2 255.255.255.0
  no shutdown
+ end
+! PC1 → Desktop → Command Prompt: ping 192.168.1.2
 
-! ---- SW1: Telnet: masofaviy kirish paroli (sl. 19–20) — boshlanishi: SW1(config)#
+! ---- 7-misol (sl. 19–20) · SW1: Telnet — masofadan kirish
+! Boshlanishi: SW1(config)#
 line vty 0 15
  password cisco
  login
+ end
+! PC1: telnet 192.168.1.2 → Password: cisco → enable → Password: class. Chiqish: exit
 
-! ---- SW1: switch'ning darvozasi (sl. 21–22) — boshlanishi: SW1(config)#
-ip default-gateway 192.168.10.1
+! ---- 8-misol (sl. 22–23) · R1: router porti o'chiq
+! R1 → CLI. "initial configuration dialog? [yes/no]" savoliga: no → Enter.
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+interface g0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+ end
+show ip interface brief
 
-! ---- R1: router: SSH (sl. 25–26) — boshlanishi: R1(config)#
-! R1# da bo'lsangiz avval: configure terminal. Kalit yaratilganda chiqadi:
-! %SSH-5-ENABLED: SSH 1.99 has been enabled
+! ---- 9-misol (sl. 24–25) · SW1: boshqa tarmoqdan switch'ga
+! Boshlanishi: SW1(config)#
+ip default-gateway 192.168.1.1
+! PC2: ping 192.168.1.2 → Reply ... TTL=254
+
+! ---- 10-misol (sl. 28–29) · R1: SSH uchun kalit
+! Boshlanishi: R1(config)#
 enable secret class
 ip domain-name fstu.uz
 crypto key generate rsa general-keys modulus 1024
+
+! ---- 11-misol (sl. 30–31) · R1: SSH: kim kira oladi
+! Boshlanishi: R1(config)#
 username admin secret cisco123
 line vty 0 4
  login local
  transport input ssh
  exit
 ip ssh version 2
+end
+! PC1: ssh -l admin 192.168.1.1 → Password: cisco123 → enable → Password: class
 
-! ---- SW1: port security (Fa0/1) (sl. 28–29) — boshlanishi: SW1(config)#
-! Keyin: end → PC0 dan ping 192.168.10.1 → show port-security interface fa0/1 (Sticky: 1).
-! So'ng PC0 kabelini o'chirib, Laptop0 ni Fa0/1 ga ulang va Laptop0 dan ping qiling.
+! ---- 12-misol (sl. 32–33) · SW1: begona noutbuk
+! Avval: Mehmon kabelini o'chiring, PC1 ni SW1 Fa0/1 ga qayta ulang. Boshlanishi: SW1(config)#
 interface fa0/1
  switchport mode access
  switchport port-security
  switchport port-security maximum 1
  switchport port-security mac-address sticky
  switchport port-security violation shutdown
+ end
+! PC1: ping 192.168.1.1 → SW1# show port-security interface fa0/1 → Secure-up
+! Keyin PC1 kabelini o'chiring, Mehmon'ni Fa0/1 ga ulang, Mehmon: ping 192.168.1.1 → port o'chadi
 
-! ---- SW1: port security: portni qayta yoqish (sl. 30) — boshlanishi: SW1(config)#
-! Avval Laptop0 kabelini o'chiring va PC0 ni Fa0/1 ga qayta ulang.
+! ---- 13-misol (sl. 34–35) · SW1: port o'chdi — qanday yoqamiz
+! Avval: Mehmon kabelini o'chiring, PC1 ni Fa0/1 ga qayta ulang. Boshlanishi: SW1(config)#
 interface fa0/1
  shutdown
  no shutdown
+ end
+show port-security interface fa0/1
 
-! ---- Uy vazifasi uchun namuna: R1 ga konsol paroli, shifrlash, banner (R1(config)# dan)
-line console 0
- password cisco
- login
- exit
-service password-encryption
-banner motd #Faqat ruxsat etilganlar uchun!#
-end
-write memory
-
-! ---- Uy vazifasi uchun namuna: SW1 ga SSH (SW1(config)# dan)
-ip domain-name fstu.uz
-crypto key generate rsa general-keys modulus 1024
-username admin secret cisco123
-line vty 0 15
- login local
- transport input ssh
- exit
-ip ssh version 2
-end
-write memory
-
-! ---- Oxirida har qurilmada saqlash: (config)# da turgan bo'lsangiz
-end
-write memory
+! ---- Oxirida: SW1 va R1 da saqlash (# rejimida)
+copy running-config startup-config
 
 ! ---- Tekshirish buyruqlari (# rejimida)
 show running-config
 show ip interface brief
 show ip ssh
 show port-security interface fa0/1
-show port-security address
-show mac address-table
 
 ! ---- Kompyuterlarda (Desktop → Command Prompt)
-! ping 192.168.10.1          ping 192.168.10.2
-! telnet 192.168.10.2        ssh -l admin 192.168.10.1
+! ping 192.168.1.2            telnet 192.168.1.2
+! ssh -l admin 192.168.1.1

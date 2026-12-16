@@ -1,309 +1,226 @@
-# KT 3-amaliy — Switch va router CLI: parollar, Telnet va SSH, port security
+# KT 3-amaliy, 2-versiya — Switch va router buyruqlar bilan: oddiydan murakkabga
 
-**Qachon:** seshanba, 15.12.2026, 15:20–16:20 (Toshkent vaqti) · BBB: https://lms.fstu.uz/mod/bigbluebuttonbn/view.php?id=23370 (kurs 22)
+**Qachon:** 2-amaliy 16.12 da qayta o'tilgani uchun darslar bittaga suriladi. Jadvaldagi eng yaqin KT darsi — payshanba, 18.12.2026, 15:20 (BBB, 5-amaliy uchun ochilgan xona: https://lms.fstu.uz/mod/bigbluebuttonbn/view.php?id=23372). Boshqa kun bo'lsa, shu qatorni o'zgartiring.
 **Guruhlar:** D8-25 AX, D6-25 DI, D4-25 KI, D2-25 SI, D1-25 ATT, D1A-25 ATT, 2OTD2A-25 SI, 2OTD8A-25 AX, D4A-25 KI
-**Materiallar (shu papkada):** `slaydlar.pdf` (33 ta, BBB'ga yuklanadi), `slaydlar.pptx` (tahrirlash uchun), `packet-tracer.md` (namoyish qadam-baqadam: nimani bosasiz, nima yozasiz, ekranda nima chiqadi, shu payt nima deysiz), `buyruqlar.txt` (hamma buyruqlar bloklarda — nusxalab CLI'ga Paste qilish uchun), `yoriqnoma.pdf` (dars paytida yoningizda), `topshiriq.md` (uy vazifasi), `tayyorgarlik.md` (nazariya, o'zingiz uchun).
-**Dasturdan:** A5 — kommutatorni dastlabki sozlash (CLI, hostname, banner, parollar); A13 — routerni dastlabki sozlash; A15 — Telnet; A16 — SSH; A9 — port security.
+**Materiallar (shu papkada):**
+- `slaydlar.pdf` — 41 ta, BBB'ga yuklanadi;
+- `slaydlar.pptx` — tahrirlash uchun;
+- `buyruqlar.txt` — hamma misol buyruqlari bloklarda: nusxalab, CLI oynasi pastidagi **Paste** bilan qo'yasiz;
+- `yoriqnoma.pdf` — dars paytida yoningizda tursin (2 bet: dars oqimi, javoblar, kutilmagan holatlar);
+- `topshiriq.md` — uy vazifasi (LMS'dagi 13-amaliy topshirig'ining shu versiyaga moslangani).
 
-## 2-amaliydan davomi
+Nazariya kerak bo'lsa: `../tayyorgarlik.md` (1-versiya uchun yozilgan; qaysi bo'limi qaysi slaydga mosligi pastda). Packet Tracer'dagi har bir qadam batafsil: `../packet-tracer.md` (u yerda manzillar 192.168.10.x/26, bu yerda 192.168.1.x va 192.168.2.x — buyruqlar bir xil).
 
-- **Tarmoq o'sha:** 2911 router, ikkita 2960 switch, 192.168.10.0/26 va 192.168.10.64/26. 2-amaliyda routerni Config oynasida sichqoncha bilan sozlagan edik, bugun hammasi CLI'da, buyruqlar bilan. Kompyuter manzillari boshqa (.10, .11, .74), chunki .2 endi switch'niki.
-- **Har muammo ikki slaydda (A va B)**, MB darslaridagidek:
-  - A: 1) Holat — mini-sxema (gap qaysi qurilma haqida — sariq) va CLI yoki kompyuter ekrani; 2) Kerakli natija; 3) "Qanday yozamiz?" — bo'sh, ichida ishora.
-  - B: xuddi shu slayd, buyruqlar va izoh bilan.
-- **Har B slayddan keyin — Packet Tracer:** shu buyruqlarni yozasiz, ekranda slayddagi natija chiqadi. Slaydlardagi xabarlar Packet Tracer 9.0 dagi matnlar bilan solishtirilgan. MAC manzillar va `time<1ms` sizda boshqacha bo'lishi mumkin.
+## 1-versiyadan farqi
+
+1-versiya darhol katta tarmoqdan boshlangan edi: router, ikkita switch, uchta kompyuter, /26 manzillar. Bu versiyada esa:
+- **Tarmoq bittadan qurilmaga o'sadi (7 daraja).** Avval bitta switch: rejimlar, nom, parollar, saqlash. Keyin unga kompyuter qo'shiladi: switch'ga IP va Telnet. Keyin router: portlar va switch'ning darvozasi, SSH. Oxirida begona noutbuk: port security. Har bir slaydning chap tepasidagi kichik sxemada shu darajadagi tarmoq ko'rinadi, buyruq yoziladigan qurilma sariq.
+- **Manzillar sodda — /24.** Bu 2-amaliy 2-versiyasidagi 1-misol, siz Packet Tracer'da o'zingiz qurgan tarmoq: R1 192.168.1.1 va 192.168.2.1, PC1 .1.10, PC2 .2.10. Switch'ga 192.168.1.2 qo'shiladi.
+- **Har misol ikki slaydda** (2-amaliy v2 va MB'dagidek). A slaydda buyruqlar o'rnida sariq **?** turadi, lekin taklifnomalar (`Switch>`, `SW1(config-line)#` …) va natija ko'rinib turadi. Talaba buyruqni taklifnoma o'zgarishiga qarab topadi: `>` dan `#` ga o'tgan bo'lsa — `enable`, `Switch` dan `SW1` ga — `hostname SW1`. B slaydda xuddi shu oyna, buyruqlar sariq fonda, pastida izoh.
+- **13 ta misol, 2 ta "Xatoni toping"** (sl. 8–9, 37–38), 3 ta so'rovnoma, oxirida bitta jadval: qaysi buyruq qaysi rejimda yoziladi (sl. 39).
+- 1- va 2-misolni (nom, `enable secret`, konsol paroli) siz bugun Packet Tracer'da o'zingiz bajargansiz.
 
 Dars oxirida talaba uchta narsani qila olsin:
-1. CLI rejimlari orasida yuradi (`>`, `#`, `(config)#`, `(config-if)#`, `(config-line)#`). Qurilmaga nom, parollar va banner qo'yadi, sozlamani saqlaydi.
-2. Router portiga IP berib yoqadi, switch'ga boshqaruv IP'si va gateway beradi. Kompyuterdan Telnet va SSH bilan kiradi.
+1. Taklifnomaga qarab qayerda turganini aytadi va rejimlar orasida yuradi. Qurilmaga nom, uchta parol va banner qo'yadi, sozlamani saqlaydi.
+2. Switch'ga boshqaruv IP'si va darvoza, router portlariga IP beradi. Kompyuterdan Telnet va SSH bilan kiradi.
 3. Switch portiga port security qo'yadi, begona qurilma ulanganda port o'chishini ko'rsatadi va portni qayta yoqadi.
-
-Eng muhim joylar:
-
-| Mavzu | Slayd |
-|---|---|
-| Rejimlar | 3 |
-| Parollar | 7–8 |
-| Saqlash | 12–13 |
-| Router porti | 15–16 |
-| SSH | 25–27 |
-| Port security | 28–30 |
-
-Shu kuni 14:10 da MB 4-amaliy (kurs 19), oraliqda 10 daqiqa. Packet Tracer faylini MB darsidan **oldin** ochib qo'ying.
 
 ---
 
 ## A va B slaydlar bilan qanday ishlanadi
 
-1. **A slayd.** Sarlavhadagi muammoni o'qing, holatga ishora qiling: "Mana hozir shunday." Keyin "Kerakli natija": "Mana shunday bo'lishi kerak. Qaysi rejimda, qanday buyruq yozamiz?"
-2. **Kuting.**
-   - Chatga yozdiriladigan joylar 6 ta (rejada "chatga"): sl. 5, 7, 12, 15, 21, 28. Ularda 30–40 soniya kuting.
-   - Qolgan A slaydlarda 10 soniya jim turing va B'ga o'ting.
-3. **B slayd.** Buyruqlarni qatorma-qator o'qing, taklifnomadagi belgiga e'tibor qarating: "Qarang, `(config-line)#` — konsol ichida turibmiz." Chatdagi birinchi to'g'ri javob egasini ismi bilan ayting.
-4. **Packet Tracer.** Shu buyruqlarni yozing (`packet-tracer.md`, rejadagi qadam).
-   - Birinchi 3–4 qadamda qo'lda, sekin yozing: talabalar Tab va `?` ni ko'rsin.
-   - Keyingi qadamlarda `buyruqlar.txt` dan nusxalab CLI pastidagi **Paste** tugmasi bilan qo'yish mumkin.
+1. **A slayd.** Chapdan o'qing: "**Hozir** — mana shunday. **Kerak** — mana shunday bo'lsin." Keyin o'ngdagi oynaga ishora qiling: "Sariq **?** o'rniga nima yoziladi? Taklifnomaga qarang — u buyruqni aytib turibdi." Pastdagi punktir ramkani ("Qanday topamiz?") ovoz chiqarib o'qing.
+2. **Kuting.** Chatga yozdiriladigan joylar: sl. 4, 6, 8, 10, 17, 22, 24, 30, 32. Ularda 30–40 soniya kuting. Qolgan A slaydlarda 10 soniya jim turing, keyin B ga o'ting.
+3. **B slayd.** Sariq buyruqlarni qatorma-qator o'qing, har biriga pastdagi izohdan bitta gap qo'shing. Chatdagi birinchi to'g'ri javob egasini ismi bilan ayting.
+4. **Packet Tracer.** Shu buyruqlarni yozing — ekranda slayddagi natija chiqadi.
+   - 1–3-misolda qo'lda, sekin yozing: talabalar **Tab** va `?` ni ko'rsin.
+   - Keyingilarida `buyruqlar.txt` dan blokni nusxalab, **Paste** qilsangiz bo'ladi. Faqat `Password:` so'ralganda parolni o'zingiz yozasiz.
 
 ---
 
 ## Bugun kechqurun (darsdan oldin)
 
-1. **Boshlang'ich fayl** (15 daqiqa): `packet-tracer.md` → "Kechqurun: boshlang'ich fayl". Natija — `3-amaliy_boshlash.pkt`:
-   - qurilmalar va kabellar bor, kompyuterlarga IP berilgan;
-   - router va switch'lar toza, router bilan switch orasidagi uchlar qizil.
-2. **Bir marta to'liq bajaring** (25–30 daqiqa): `packet-tracer.md` dagi 0–10-qadam.
-   - Oxirida **Save As** → `3-amaliy_tayyor.pkt` (B reja shu).
-   - Ekrandagi natijani slayddagi bilan solishtiring.
-   - PC0 va Laptop0 ning MAC manzilini yozib qo'ying (sl. 30 dagi MAC'lar namuna).
-3. Uchta narsaga alohida qarang — darsda kutilmagan bo'lmasin:
-   - `shw` deb xato yozganda `Translating...` qancha kuttiradi (0-qadam);
-   - router portini yoqqanda uchlar qancha vaqtda yashil bo'ladi (5-qadam);
-   - Laptop0 ulangandan keyin port qancha vaqtda o'chadi (10-qadam).
-4. **`3-amaliy_boshlash.pkt` ni qayta oching:** SW1 → CLI → Enter → `Switch>` chiqishi kerak. Agar `SW1>` yoki `Password:` chiqsa — fayl ustidan saqlab yuborilgan, 1-bandni qaytaring.
-5. `slaydlar.pdf` ni bir marta varaqlang (15 daqiqa). `tayyorgarlik.md` dan kamida 2–5-bo'limlar (rejimlar, parollar, saqlash) — savollar ko'pincha shularga.
+1. **Slaydlar** (20 daqiqa): `slaydlar.pdf` ni varaqlab chiqing. Har A slaydda avval o'zingiz javob bering, keyin B da tekshiring.
+2. **Boshlang'ich fayl** (10–15 daqiqa) — `3-amaliy_v2_boshlash.pkt`:
+   1. File → New. Qo'ying: router **2911**, ikkita switch **2960**, ikkita **PC**, bitta **Laptop** (chetroqqa).
+   2. Display Name (Config → Display Name): `R1`, `SW1`, `SW2`, `PC1`, `PC2`, `Mehmon`. Bu faqat rasm ostidagi yozuv — qurilmaning o'z nomini darsda CLI'da beramiz (1-misol shu haqida).
+   3. **Copper Straight-Through:** R1 G0/0 → SW1 G0/1; R1 G0/1 → SW2 G0/1; PC1 → SW1 **Fa0/1**; PC2 → SW2 Fa0/1. Mehmon'ni ulamang.
+   4. Desktop → IP Configuration: PC1 — 192.168.1.10, 255.255.255.0, gateway 192.168.1.1; PC2 — 192.168.2.10, 255.255.255.0, 192.168.2.1; Mehmon — 192.168.1.20, 255.255.255.0, 192.168.1.1.
+   5. R1, SW1, SW2 ning CLI va Config oynasiga kirmang — toza qolsin. Router tomonidagi uchlar qizil bo'ladi, bu to'g'ri.
+   6. Save As → `3-amaliy_v2_boshlash.pkt`.
+3. **Bir marta to'liq bajaring** (25–30 daqiqa): `buyruqlar.txt` dagi 1–13-misol bloklarini ketma-ket. Oxirida Save As → `3-amaliy_v2_tayyor.pkt` — bu B reja. Boshlang'ich faylni ustidan saqlab yubormang.
+4. Uchta narsaga alohida qarang — darsda kutilmagan bo'lmasin:
+   - `shw` deb xato yozsangiz, `Translating "shw"...` qancha kuttiradi (sl. 8, 4-holat);
+   - router portini yoqqanda uchlar qancha vaqtda yashil bo'ladi (8-misol). Sekin bo'lsa — pastdagi **Fast Forward Time**;
+   - port security'da tartib: avval PC1 dan ping, keyin Mehmon (12-misol). Aks holda switch Mehmon'ni "o'ziniki" deb eslab qoladi va port o'chmaydi.
+5. `yoriqnoma.pdf` ni chop eting yoki ikkinchi ekranda ochiq qoldiring.
 
-## MB darsidan oldin (14:00 gacha) va tanaffusda (15:10–15:20)
+## Darsdan 15 daqiqa oldin
 
-- **14:00 gacha:**
-  - Packet Tracer'da `3-amaliy_boshlash.pkt` ni oching va oynani kichraytirib qo'ying (yuklanishi 20–30 soniya).
-  - `buyruqlar.txt` Bloknotda ochiq bo'lsin.
-  - `yoriqnoma.pdf` chop etilgan yoki ikkinchi ekranda tursin.
-- **15:10 da** MB xonasidan chiqing → KT 3-amaliy xonasi (23370) → `slaydlar.pdf` (**KT 3-amaliy**, MB'niki emas) → yozib olishni yoqing.
-- So'rovnomalar uchun **Polling → A/B/C/D** shabloni (4 marta kerak bo'ladi).
-- Packet Tracer: **Options → Preferences → Font → CLI Font Size** ni kattalashtiring. Talabalar BBB'da kichik oynani o'qiy olishi kerak.
-- **Ekran ulashish.** Bugun PT'ga 10 marta o'tasiz, har safar ulashib-to'xtatish (1-amaliydagidek) noqulay.
-  - Butun ekranni (**Entire screen**) bir marta ulashing.
-  - Slaydlarni o'zingizdagi `slaydlar.pdf` dan to'liq ekranda ko'rsating, PT'ga **Alt+Tab** bilan o'ting.
-  - So'rovnomalarda (sl. 9, 14, 23, 31) ulashishni to'xtatib, BBB'dagi slaydni shu raqamga o'tkazing, so'rovnomadan keyin yana ulashing.
-- Packet Tracer'da **Options → Preferences → Always Show Port Labels in Logical Workspace** ni yoqing: rasmda port nomlari (Gig0/0, Fa0/1) ko'rinadi.
+- BBB'ga kiring, `slaydlar.pdf` ni yuklang (**2-versiyadagisini**). Yozib olishni yoqing.
+- Packet Tracer'da `3-amaliy_v2_boshlash.pkt` ochiq. CLI shrifti katta bo'lsin: Options → Preferences → Font. Zaxira `3-amaliy_v2_tayyor.pkt` qo'l ostida.
+- `buyruqlar.txt` Notepad'da ochiq.
+- So'rovnomalar uchun **Polling → A/B/C/D** shabloni kerak bo'ladi (3 marta).
 
 ---
 
 ## Vaqt rejasi (60 daqiqa)
 
-| Vaqt | Slayd | Nima qilinadi | Packet Tracer |
-|---|---|---|---|
-| 0–5 | 1–2 | Kirish, bugungi tarmoq; talabalar topologiyani quradi | fayl ochiq |
-| 5–10 | 3–4 | CLI rejimlari, `?`, Tab, qisqartmalar, xato xabarlari | 0-qadam |
-| 10–20 | 5–9 | Hostname (chatga), konsol paroli va enable secret (chatga), so'rovnoma 1 | 1–2-qadam |
-| 20–27 | 10–14 | Parollarni yashirish, banner, saqlash (chatga), so'rovnoma 2 | 3–4-qadam |
-| 27–36 | 15–18 | Router porti (chatga), switch'ga IP — Vlan1 | 5–6-qadam |
-| 36–44 | 19–23 | Telnet, boshqa tarmoqdan — default gateway (chatga), so'rovnoma 3 | 7–8-qadam |
-| 44–51 | 24–27 | Telnet va SSH farqi, routerda SSH | 9-qadam |
-| 51–58 | 28–31 | Port security: begona noutbuk (chatga), tekshirish va tiklash, so'rovnoma 4 | 10-qadam |
-| 58–60 | 32–33 | Xatolar jadvali, xulosa va uy vazifasi | — |
+| Vaqt | Slayd | Nima qilinadi |
+|---|---|---|
+| 0–4 | 1–3 | Kirish, 7 ta daraja, rejimlar (PT: SW1 → CLI → Enter) |
+| 4–13 | 4–9 | 1-daraja: 1-misol (chatga) + PT, 2-misol (chatga) + PT, xatoni toping (chatga) |
+| 13–23 | 10–16 | 2-daraja: 3-misol (chatga) + PT, so'rovnoma 1, 4-misol + PT, 5-misol + PT |
+| 23–31 | 17–20 | 3–4-daraja: 6-misol (chatga) + PT ping, 7-misol + PT Telnet |
+| 31–40 | 21–26 | 5-daraja: tarmoq, 8-misol (chatga) + PT, 9-misol (chatga) + PT, so'rovnoma 2 |
+| 40–48 | 27–31 | 6-daraja: Telnet va SSH, 10-misol + PT, 11-misol (chatga) + PT ssh |
+| 48–56 | 32–38 | 7-daraja: 12-misol (chatga) + PT, 13-misol + PT, so'rovnoma 3, xatoni toping |
+| 56–60 | 39–41 | Jadval, uy vazifasi, xulosa |
 
-So'rovnoma javoblari: sl. 9 — **B**, sl. 14 — **A**, sl. 23 — **D**, sl. 31 — **C**.
+So'rovnoma javoblari: sl. 12 — **B**, sl. 26 — **D**, sl. 36 — **C**.
 
 ---
 
-## 0–5 · Kirish va tarmoq (sl. 1–2)
+## 0–4 · Kirish (sl. 1–3)
 
-- **sl. 1:** "2-amaliyda routerni sichqoncha bilan sozladik: Config oynasi, katakchalar. Haqiqiy routerda bunday oyna yo'q — qora ekran va buyruqlar, xolos. Bugun hammasini buyruq bilan qilamiz. Dars oxirida switch sizdan parol so'raydi — o'zingiz qo'ygan parolni." Slayddagi CLI parchasini ko'rsating.
-- **sl. 2:** "Tarmoq tanish, 2-amaliydagi. Farqi: kompyuter manzillari boshqa va switch ham manzil oladi (.2)."
-- Talabalarga topologiyani hozir qurishni ayting:
-  - qurilmalar va kabellar 2-amaliydagidek, PC'larga IP — jadvaldan;
-  - 3–4-slaydni gapirayotganimda ham davom eting;
-  - 2-amaliy faylini ishlatmang, u yerda router allaqachon sozlangan;
-  - router va switch'larning Config oynasiga kirmang.
-- Ekraningizda `3-amaliy_boshlash.pkt`. "Router bilan switch orasidagi uchlar qizil. Bu to'g'ri: router porti o'chiq keladi, uni bugun buyruq bilan yoqamiz."
+- **sl. 1:** "Assalomu alaykum. Bugun switch va routerni sichqonchasiz, faqat buyruqlar bilan sozlaymiz. Dars oxirida switch sizdan o'zingiz qo'ygan parolni so'raydi. Dars yozib olinmoqda."
+- **sl. 2:** "Yetti zina. Bitta switch'dan boshlaymiz, har zinada tarmoqqa bitta qurilma qo'shiladi. Har misolda buyruqlar o'rnida **?** turadi — nima yozilishini o'zingiz topasiz. Keyingi slaydda javob, keyin Packet Tracer'da birga yozamiz."
+- **sl. 3 — rejimlar:** PT'da SW1 → **CLI** → Enter → `Switch>`. "Telefon kabi: `>` — qulflangan, ko'rasiz, lekin o'zgartira olmaysiz. `enable` — qulfni ochdik, `#`. `configure terminal` — «Sozlamalar» ilovasi. `interface` yoki `line` — bitta port yoki eshikning sozlamasi." O'ng tomondagi `SW1(config-if)#` ni ko'rsating: "Taklifnoma uch narsani aytadi: qurilma nomi, rejim va belgi. Bugun har buyruqdan keyin shu belgiga qaraymiz."
 
-## 5–10 · CLI rejimlari (sl. 3–4) — PT 0-qadam
+## 4–13 · 1-daraja (sl. 4–9)
 
-- **sl. 3 — telefon:**
-  - "`>` — qulflangan telefon: soatni ko'rasiz, hech narsani o'zgartira olmaysiz.
-  - `enable` — qulfni ochish, belgi `#` bo'ladi.
-  - `configure terminal` — Sozlamalar ilovasi: `(config)#`.
-  - Uning ichida bo'limlar, masalan Wi-Fi: `interface …` yoki `line …`.
-  - `exit` — «Orqaga» tugmasi, `end` — «Bosh ekran»."
-- "Qayerda ekaningizni doim taklifnomadagi belgi aytadi. Bugungi xatolarning ko'pi — buyruq boshqa rejimda yozilgani."
-- **sl. 4:** jadvalni tez o'qing, keyin Packet Tracer (0-qadam):
-  1. SW1 → CLI → Enter;
-  2. `?`;
-  3. `enable`;
-  4. `co?`;
-  5. ataylab `shw`. "Kutyapmiz... Switch xato so'zni kompyuter nomi deb o'yladi va izlayapti. Shu kutishga qarshi birinchi buyruqda `no ip domain-lookup` yozamiz."
-- Qisqartmalar: "`conf t`, `sh ip int br` — admin'lar shunday yozadi. Lekin birinchi marta to'liq yozing, keyin qisqartirasiz."
+- **sl. 4 (chatga):** "Rasmda SW1 deb yozilgan, CLI'da esa `Switch>`. O'nta switch bo'lsa — qaysi oynada turganingizni bilmaysiz. Uchta **?** — taklifnomaga qarang: `>` qachon `#` bo'ldi, `#` qachon `(config)#` bo'ldi, `Switch` qachon `SW1` bo'ldi?"
+- **sl. 5:** "`enable` — `#` ga o'tdik, `configure terminal` — sozlash rejimi, `hostname SW1` — nom shu zahoti o'zgardi." **PT:** sekin yozing. `en` + **Tab** → `enable`. `conf t`. Keyin `no ip domain-lookup` ham yozing: "Bu — xato so'z yozsak, kutib qolmaslik uchun. 8-slaydda ko'rasiz."
+- **sl. 6 (chatga):** "Kim `enable` yozsa — darrov `#`. Telefonning PIN-kodi yo'qdek. `#` ga parol qo'yamiz: `class`."
+- **sl. 7:** "`enable secret class` — qulf. `end` — to'g'ri `#` ga. `#` da `exit` — konsoldan chiqish." **PT:** `enable secret class` → `end` → `exit` → Enter → `enable` → `Password:` → `class` (ekranda ko'rinmaydi — "bu normal") → `SW1#`.
+- **sl. 8 (chatga, 1 daqiqa):** "To'rtta holat — har birida nima xato?" Taklifnomaga qarashni eslating.
+- **sl. 9:** 1 — `>` da sozlash yo'q, avval `enable`. 2 — `hostname` `(config)#` da. 3 — `show` `#` da yoki `do show …`. 4 — xato so'zni kompyuter nomi deb izladi; `no ip domain-lookup`. Vaqt bo'lsa PT'da SW2 oynasida (u hali sozlanmagan) `enable` → `shw` deb yozib ko'rsating.
 
-## 10–20 · Nom va parollar (sl. 5–9) — PT 1–2-qadam
+## 13–23 · 2-daraja (sl. 10–16)
 
-- **sl. 5 (A):** "Uchta CLI oynasi ochiq, ikkitasida `Switch#`. Qaysi biri SW1?" **Chatga:** "Nom qaysi buyruq bilan beriladi va qaysi rejimda?" Javob: `hostname SW1`, `(config)#` da.
-- **sl. 6 (B) → PT 1-qadam.** "Enter bosildi — taklifnoma darhol `SW1(config)#`. Rasm ostidagi SW1 — Display Name, u faqat Packet Tracer uchun. Endi switch o'zini ham SW1 deydi."
-- **sl. 7 (A):** "Server xonasiga kirgan begona odam konsol kabelini ulaydi — ikki buyruqda sozlash rejimida." **Chatga:** "Qanday to'xtatamiz?" Kutiladigan javob: parol. Keyin: "Ikkita qulf kerak: biri kirishga, biri `#` ga."
-- **sl. 8 (B) → PT 2-qadam:**
-  - `line console 0` → `password cisco` → `login` → `exit` → `enable secret class` → `end` → `exit` → Enter.
-  - Ekranda: `User Access Verification`, `Password:`.
-  - "Parol yozilayotganda ekranda hech narsa chiqmaydi — yulduzcha ham. Bu normal."
-  - Kirib bo'lgach: `enable` → `class` → `configure terminal`.
-- **So'rovnoma 1 (sl. 9): javob B.** "`login` — «kirishda parol so'ra» degani. Usiz parol yozilgan bo'ladi, lekin so'ralmaydi. Eshikka qulf o'rnatdik-u, kalitni burab qo'ymadik."
+- **sl. 10 (chatga):** "`#` ga qulf bor, lekin kirish eshigi — konsol — ochiq. Kabel ulagan har kim kiradi. Kirishning o'zida parol so'ralsin: `cisco`."
+- **sl. 11:** "`line console 0` — konsol eshigi. `password cisco` — kalit. `login` — «eshikda kalitni so'ra». Endi ikki qulf: kirishga `cisco`, `#` ga `class`." **PT:** blok → `end` → `exit` → Enter → `Password:` `cisco` → `enable` → `class`.
+- **sl. 12 — so'rovnoma 1:** javob **B**. "`login` bo'lmasa parol yozilgan, lekin tekshirilmaydi."
+- **sl. 13:** "`show running-config` da `enable secret` shifrlangan, konsol paroli esa ochiq. BBB'da ekran ulashilgan — hammangiz o'qib turibsiz." Ramkani o'qing.
+- **sl. 14:** "`service password-encryption` — ochiq parollar `7 …` bo'lib qoladi. `banner motd #…#` — kirishdan oldingi yozuv." **PT:** ikkala buyruq, keyin `do show running-config` → `password 7 …`. 7-tur kuchsiz shifr — faqat yelkadan qarovchidan himoya.
+- **sl. 15:** "Elektr o'chib-yondi — nom ham, parollar ham yo'q. Word'da yozib, saqlamay yopgandek. Sozlama ikki joyda: **running** — hozir ishlayotgani, **startup** — yoqilganda o'qiladigani."
+- **sl. 16:** "`copy running-config startup-config` — Ctrl+S. Qisqasi `write memory`, yoki `wr`." **PT:** yozing, savolga Enter. `reload` ni ko'rsatish shart emas (bir daqiqa kutiladi) — slayddagi natija yetadi.
 
-## 20–27 · Yashirish va saqlash (sl. 10–14) — PT 3–4-qadam
+## 23–31 · 3–4-daraja: kompyuter qo'shildi (sl. 17–20)
 
-- **sl. 10 (A):** PT'da `do show running-config` ni ko'rsating.
-  - "enable secret — tushunarsiz belgilar. Konsol paroli esa ochiq: `cisco`."
-  - "Men hozir BBB'da ekranni ulashib turibman — hammangiz parolimni ko'rdingiz."
-  - 10 soniya pauza.
-- **sl. 11 (B) → PT 3-qadam:** `service password-encryption`, `banner motd`. Yana `do show running-config`.
-  - "Endi `password 7 0822455D0A16`. Bu kuchsiz shifr, internetda bir soniyada ochiladi — faqat yelkadan qarovchidan himoya."
-  - "Shuning uchun `#` ga `enable secret` qo'ydik, `enable password` emas."
-  - Banner'dagi `#` — matnning boshi va oxiri.
-- **sl. 12 (A):** "Tok o'chdi, switch qayta yondi — `Switch>`: nom ham, parollar ham yo'q." **Chatga:** "Sozlamani qayerdan qayerga nusxalash kerak?" Kutiladigan javob: running → startup.
-- **sl. 13 (B) → PT 4-qadam:** `copy running-config startup-config` → Enter → `[OK]`. "Word'dagi Ctrl+S. Qisqasi — `write memory` yoki `wr`."
-  - `reload` ni ko'rsatmang — switch qayta yuklanishi bir daqiqacha oladi. Slayddagi holatni so'z bilan aytib bering.
-- **So'rovnoma 2 (sl. 14): javob A.**
-  - "`do` — sozlash rejimidan chiqmasdan `#` dagi buyruqni bajaradi."
-  - "Ikkinchi yo'l ham bor: `end`, keyin `show running-config`."
-  - "`enable` esa `(config)#` da ishlamaydi."
+- **sl. 17 (chatga):** "PC1 switch orqali ishlaydi, lekin switch'ning **o'ziga** ping yo'q: unda IP yo'q. Raqami yo'q telefonga qo'ng'iroq qilib bo'lmaydi. Switch'ning o'z raqami — `interface vlan 1`."
+- **sl. 18:** "Router portidagidek: IP va mask, keyin `no shutdown`. Kompyuterlar uchun hech narsa o'zgarmadi — switch ularni IP'siz ham ulaydi; IP faqat switch'ni boshqarish uchun." **PT:** blok, keyin PC1 → Desktop → Command Prompt → `ping 192.168.1.2`. Birinchi javob `Request timed out` bo'lishi mumkin (ARP) — yana bir marta.
+- **sl. 19:** "Endi switch oldiga bormasdan, PC1 dan kiramiz. `telnet 192.168.1.2` — eshik ochildi-yu, darrov yopildi: masofadan kirish uchun parol yo'q."
+- **sl. 20:** "`line vty 0 15` — 16 ta masofaviy eshik. Ichida — konsoldagi ikki buyruq." **PT:** blok → PC1: `telnet 192.168.1.2` → banner → `cisco` → `enable` → `class` → `SW1#`. "Admin har qavatdagi shkafga bormaydi — o'z stolidan boshqaradi." `exit` — chiqish.
 
-## 27–36 · Router porti va switch'ga IP (sl. 15–18) — PT 5–6-qadam
+## 31–40 · 5-daraja: router (sl. 21–26)
 
-- **sl. 15 (A):** `show ip interface brief` → `administratively down`. "2-amaliyda Config oynasida Port Status: On ni bosgan edik. Pastda IOS buyruqlari yozilib borardi." **Chatga:** "Qaysi buyruq portni yoqadi?" Javob: `no shutdown` (avval `ip address`).
-- **sl. 16 (B) → PT 5-qadam:**
-  - R1 birinchi marta ochilganda `[yes/no]` savoliga — `no`.
-  - "`shutdown` — portni o'chirish. `no` har qanday buyruqni bekor qiladi. `no shutdown` — «o'chirishni bekor qil», ya'ni yoq."
-  - Oxirida `show ip interface brief` → `up up`, PC0 dan `ping 192.168.10.1`.
-- **sl. 17 (A):** PC0 → `ping 192.168.10.2` → `Request timed out`.
-  - "Switch ishlayapti: kompyuterlar bir-biriga ping qiladi. Lekin switch'ning o'ziga ulanib bo'lmaydi — unda IP yo'q."
-  - "24 ta portdan qaysi biriga IP beramiz?" 10 soniya.
-- **sl. 18 (B) → PT 6-qadam:** `interface vlan 1` → `ip address` → `no shutdown`.
-  - "Switch portlari — yo'laklar, ularga IP berilmaydi. Vlan1 — switch'ning o'z ofisi eshigi, IP shunga beriladi."
-  - PC0 dan yana ping — javob bor (birinchisi timeout bo'lishi mumkin).
+- **sl. 21:** "Faylda R1, SW2 va PC2 bor edi — 2-amaliydagi tarmoq. Router hali sozlanmagan: uchlari qizil. 2-amaliyda uni Config oynasida sozlagan edik, bugun — buyruqlar bilan."
+- **sl. 22 (chatga):** "Router porti o'chiq keladi. 6-misolni eslang: portga kiring, IP va mask, yoqing."
+- **sl. 23:** "Har port uchun uch qadam: `interface` → `ip address` → `no shutdown`. Router porti o'chiq keladi, switch porti — yoqiq; shuning uchun routerda `no shutdown` shart." **PT:** R1 → CLI → `[yes/no]` savoliga `no` → Enter → `enable` → `configure terminal` → blok. Uchlar avval to'q sariq, keyin yashil. `show ip interface brief` → ikkala port `up up`.
+- **sl. 24 (chatga):** "PC2 boshqa tarmoqda. Routerga ping bor, SW1 ga yo'q. PC1 dan esa SW1 ga bor. Nega?" Ishora: "2-amaliyda kompyuterga uchinchi qatorda nima yozgan edik?"
+- **sl. 25:** "So'rov SW1 ga yetib keldi, lekin javobni boshqa tarmoqqa qaysi eshikdan chiqarishni bilmadi. `ip default-gateway` — kompyuterdagi Default Gateway'ning switch'dagi nomi. TTL=254 — javob bitta routerdan o'tdi." **PT:** SW1 da yozing → PC2: `ping 192.168.1.2`.
+- **sl. 26 — so'rovnoma 2:** javob **D**. "Vlan1 o'chiq bo'lsa, o'z tarmog'idan ham ping bo'lmasdi."
 
-## 36–44 · Telnet va default gateway (sl. 19–23) — PT 7–8-qadam
+## 40–48 · 6-daraja: SSH (sl. 27–31)
 
-- **sl. 19 (A):** PC0 → `telnet 192.168.10.2` → `Password required, but none set`. "Eshik ochildi-yu, darrov yopildi: masofadan kirish uchun parol qo'yilmagan." 10 soniya.
-- **sl. 20 (B) → PT 7-qadam:** `line vty 0 15` → `password cisco` → `login`.
-  - PC0 dan Telnet: parol `cisco` → `SW1>` → `enable` → `class` → `SW1#`.
-  - "Switch oldiga bormasdan PC0 dan boshqaryapmiz. Katta binoda admin shunday ishlaydi."
-- **sl. 21 (A):** PC2 dan `ping 192.168.10.1` bor, `.2` ga yo'q. **Chatga:** "2-amaliyda kompyuterlarga nima yozgan edik — usiz boshqa tarmoqqa chiqib bo'lmasdi?" Javob: Default Gateway.
-- **sl. 22 (B) → PT 8-qadam:** `ip default-gateway 192.168.10.1`. PC2 → ping → `TTL=254`. "Javob bitta routerdan o'tdi: 255 dan 1 ayirildi."
-- **So'rovnoma 3 (sl. 23): javob D.**
-  - "A bo'lsa, o'z tarmog'idan ham ping bo'lmasdi."
-  - "B va C — kirish paroli, ping'ga aloqasi yo'q."
+- **sl. 27:** "Telnet — ochiq xat: parol ham yo'lda ochiq ketadi. SSH — yopiq konvert. Shuning uchun switch'da Telnet'ni o'rgandik, routerda faqat SSH. SSH uchun to'rt narsa kerak: nom (bor), domen, kalit, foydalanuvchi."
+- **sl. 28:** "PC1 dan `ssh -l admin 192.168.1.1` — `Connection refused`. `-l` — kichik L harfi, login." O'ngdagi oynaga qarang: "Kalit nomi R1.fstu.uz — qurilma nomi va **domen**. Domen qaysi?" (Javob shu yerda yozilgan.)
+- **sl. 29:** "`ip domain-name fstu.uz`, keyin kalit: `crypto key generate rsa … 1024`. Kalit tayyor bo'lishi bilan SSH o'zi yoqildi." **PT:** blok. Kalit 1–2 soniyada yaratiladi. Nom hali `Router` bo'lsa: `% Please define a hostname other than Router.`
+- **sl. 30 (chatga):** "SSH yoqildi, lekin router kimni kiritishni bilmaydi. Uchta **?**: ro'yxatga odam, ro'yxatdan tekshirish, faqat SSH."
+- **sl. 31:** "`username admin secret cisco123` — ro'yxat. `login local` — shu ro'yxatdan tekshir. `transport input ssh` — faqat SSH, Telnet yopiq." **PT:** blok → PC1: `ssh -l admin 192.168.1.1` → `cisco123` → `enable` → `class` → `R1#`. Vaqt bo'lsa: `telnet 192.168.1.1` — endi kirib bo'lmaydi.
 
-## 44–51 · SSH (sl. 24–27) — PT 9-qadam
+## 48–56 · 7-daraja: port security (sl. 32–38)
 
-- **sl. 24:**
-  - "Telnet — ochiq xat: parol ham ochiq ketadi. SSH — yopiq konvert."
-  - Kafe Wi-Fi misolini ayting.
-  - "Shuning uchun bugun Telnet'ni faqat switch'da ko'rdik, routerga — faqat SSH."
-- **sl. 25 (A):** PC0 → `ssh -l admin 192.168.10.1` → `% Connection refused by remote host`.
-  - "SSH uchun to'rt narsa kerak: nom (bor), domen, shifrlash kaliti, foydalanuvchi."
-  - "`-l` — kichik L harfi, login."
-  - 10 soniya.
-- **sl. 26 (B) → PT 9-qadam.**
-  - Kalit yaratilganda nomiga e'tibor qarating: `R1.fstu.uz`. "Shuning uchun nom kerak edi."
-  - PC0 dan SSH bilan kiring: `admin` / `cisco123` → `R1>` → `enable` → `class`.
-- **sl. 27:** jadvalni tez o'qing. Pastdagi uchta xato — "agar kimdadir chiqsa".
+- **sl. 32 (chatga):** Avval PT'da holatni ko'rsating: PC1 kabelini o'chiring, Mehmon'ni SW1 **Fa0/1** ga ulang (Copper Straight-Through, Mehmon'da FastEthernet0), uch yashil bo'lguncha kuting → Mehmon: `ping 192.168.1.1` — ishlaydi. "Kimdir PC1 kabelini sug'urib, o'z noutbukini uladi — switch hech narsa demadi." Keyin slayd: uchta **?**.
+- **sl. 33:** "Turniket: `mode access` — bu port kompyuter uchun; `port-security` — turniketni yoqamiz; `maximum 1` — bitta propusk; `sticky` — birinchi kelganni eslab qol; `violation shutdown` — begona kelsa, portni o'chir."
+  **PT, tartib muhim:**
+  1. Mehmon'ni uzing, PC1 ni Fa0/1 ga qayta ulang.
+  2. SW1 da blok.
+  3. PC1: `ping 192.168.1.1` — switch PC1 ning MAC'ini eslab qoladi. `show port-security interface fa0/1` → `Secure-up`.
+  4. PC1 ni uzing, Mehmon'ni Fa0/1 ga ulang, Mehmon: `ping 192.168.1.1` → `Request timed out`, SW1 oynasida `%PM-4-ERR_DISABLE …`, uch qizil.
+- **sl. 34:** "Noutbukni olib, PC1 ni qaytardik — baribir ishlamaydi. Port o'chgan va o'zi yoqilmaydi."
+- **sl. 35:** "`shutdown` → `no shutdown`. Bank kartasi bloklansa, uni faqat bank ochadi — bu yerda bank — admin." **PT:** Mehmon'ni uzing, PC1 ni ulang → blok → `Secure-up` → PC1 dan ping ishlaydi.
+- **sl. 36 — so'rovnoma 3:** javob **C**. "D — boshqa rejim (protect), bugun ishlatmadik."
+- **sl. 37–38 (chatga, 1 daqiqa):** 1 — avval domen; 2 — `Admin` ≠ `admin`; 3 — avval `switchport mode access`; 4 — saqlanmagan.
 
-## 51–58 · Port security (sl. 28–31) — PT 10-qadam
+## 56–60 · Yakun (sl. 39–41)
 
-- **sl. 28 (A) → PT 10-qadam, 1–2-bandlar:**
-  - PC0 kabelini sug'urib, Laptop0 ni Fa0/1 ga ulang. Laptop0 dan ping — javob bor.
-  - "Yotoqxonada devordagi rozetkaga o'z routerini ulagan talaba ham shunday."
-  - **Chatga:** "Qaysi portga kiramiz va qaysi buyruq bilan boshlaymiz?" Javob: `interface fa0/1` → `switchport mode access` → `switchport port-security`.
-  - Laptop0 ni uzib, PC0 ni joyiga qaytaring.
-- **sl. 29 (B) → PT 10-qadam, 3–7-bandlar:**
-  - buyruqlar;
-  - PC0 dan ping — switch MAC manzilni eslab qoladi;
-  - `show port-security interface fa0/1` → `Secure-up`;
-  - Laptop0 ni ulang va ping qiling → port o'chadi, uch qizil → `Secure-shutdown`.
-- **sl. 30:**
-  - `show running-config` dagi sticky MAC — "PC0 ning manzili sozlamaga yozib qo'yildi".
-  - protect / restrict / shutdown jadvali.
-  - Portni qayta yoqish: PC0 ni qayta ulash → `shutdown` → `no shutdown`.
-  - "Bankomat kartasi kabi: PIN uch marta xato — karta bloklanadi, faqat bank ochadi."
-- **So'rovnoma 4 (sl. 31): javob C.**
-  - "D — `protect` rejimi bo'lardi, bizda `shutdown`."
-  - "Port o'chsa, PC0 ham ishlamaydi — admin qayta yoqmaguncha."
+- **sl. 39:** "Uyda shu jadvalga qarab ishlang. `% Invalid input` chiqsa — avval taklifnomaga qarang."
+- **sl. 40:** "Uy vazifasi — bugungi tarmoq, o'z familiyangiz va jurnal raqamingiz bilan. Manzillar uyda boshqacha: 192.168.N.0/26 — 2-amaliydagi «quti 64». Jadval topshiriqda tayyor, hisoblamaysiz." Muddatni ayting.
+- **sl. 41:** beshta qatorni o'qing. "Keyingi dars — VLAN: bitta switch'da bir nechta alohida tarmoq." Yozib olishni to'xtating.
 
-## 58–60 · Xulosa (sl. 32–33)
-
-- **sl. 32:** "Bu jadval — uy vazifasi uchun. Xato chiqsa, avval shu yerga qarang." 20 soniya.
-- **sl. 33:** beshta xulosani o'qing.
-- Uy vazifasi: shu tarmoq — o'z jurnal raqami (N) va familiyasi bilan, muddat **payshanba, 17.12, 23:59**. "Familiya — qurilma nomida (`hostname`), skrinshotlarda ko'rinadi."
-- Keyingi dars: chorshanba, 16.12, 13:00 — 4-amaliy (VLAN).
-- Yozib olishni to'xtating.
-
-## Darsdan keyin (5 daqiqa)
-
-- BBB → yozuv paydo bo'lganini tekshiring (10–20 daqiqadan keyin).
-- LMS'da 13-hafta → "13-amaliy mashg'ulot topshirig'i" (cmid 23857) talabalarga ochiq ekanini tekshiring. Matni — `KT/13-dars/topshiriq.txt`, qo'llanma — `KT/13-dars/13-Amaliy.pdf`, batafsil variant va baholash — `topshiriq.md`.
-- Chatdagi savollardan javob berilmaganlarini yozib qo'ying — keyingi dars boshida 1 daqiqa.
+**Darsdan keyin:** `3-amaliy_v2_tayyor.pkt` ni saqlang. Talabalar savol yozsa, LMS'dagi topshiriq matniga yo'naltiring.
 
 ---
 
 ## Vaqt yetmasa
 
-Qisqartiriladi:
-- sl. 4 — faqat jadval, PT'da `?` va `shw` siz (1 daqiqa yutasiz);
-- sl. 10–11 — PT'siz, faqat slayd (2 daqiqa);
-- sl. 19–20 — Telnet faqat slayddan; sl. 21–22 dagi gateway'ni PT'da PC2 dan ping bilan ko'rsating (2 daqiqa);
-- sl. 27 — faqat pastdagi xatolar;
-- sl. 32 — "uyda o'qing".
+PT'siz, faqat slayddan o'tiladiganlar (har biri ~1 daqiqa tejaydi): 4-misol (sl. 13–14), 5-misol (15–16), 13-misol (34–35), xatoni toping (8–9 va 37–38), jadval (39).
+Qoldirilishi shart: sl. 3, 4–7, 10–11, 17–18, 22–25, 28–33, 40.
 
-Chatga yozdirishni kamaytiring: A slaydda 10 soniya pauza, keyin B.
-
-Qoldiriladi: sl. 3, 7–8, 12–13, 15–16, 25–26, 28–30, 33. Port security (sl. 28–30) — darsning eng ko'rgazmali joyi, uni qisqartirmang: kerak bo'lsa SSH'ni (sl. 24, 27) qisqartiring.
-
-30 daqiqalik variant: sl. 1–3 → 5–8 → 12–13 → 15–18 → 25–26 → 28–29 → 33.
+**30 daqiqalik variant:** sl. 2–7 → 10–11 → 17–18 → 22–25 → 28–33 → 40. PT'da faqat 1-, 3-, 6-, 8-, 9-, 11-, 12-misol.
 
 ## Tipik xatolar va tuzatish
 
-| Talaba aytadi | Sabab | Nima qilish kerak |
+| Talaba aytadi / ekranda | Sabab | Nima qilish kerak |
 |---|---|---|
-| "`% Invalid input detected`" | Buyruq boshqa rejimda yoki xato yozilgan | Taklifnomaga qarang: `hostname`, `enable secret` — `(config)#` da; `ip address` — `(config-if)#` da; `show` — `#` da (yoki `do show`) |
-| "Hostname yozdim — xato" | `Switch#` da yozilgan, `configure terminal` yo'q | `conf t`, keyin `hostname` |
-| "Parol so'ramayapti" | `login` yozilmagan yoki hali tizimdan chiqilmagan | `line console 0` → `login`; tekshirish: `end` → `exit` → Enter |
-| "Parolni unutdim, kira olmayapman" | Parol boshqa yozilgan (katta-kichik harf farq qiladi) | Eng tez yo'li: qurilmani o'chirib (Delete), yangisini qo'yish va kabellarni qayta ulash |
-| "`show running-config` ishlamayapti" | `(config)#` da yozilgan | `do show running-config` yoki `end` |
-| "Router porti qizil" | `no shutdown` yo'q yoki sozlangan port kabel ulangan port emas | `show ip interface brief`; kabel qaysi portda — Options → Preferences → Always Show Port Labels |
-| "Switch'ga ping yo'q" | `interface vlan 1` da IP yo'q yoki `no shutdown` yo'q | `show ip interface brief` → Vlan1 qatori |
-| "Telnet: `Password required, but none set`" | `line vty` da parol yo'q | `line vty 0 15` → `password` → `login` |
-| "Telnet'dan kirdim, `enable` da `% No password set.`" | `enable secret` yo'q | `enable secret class` |
-| "PC2 dan switch'ga ping yo'q, PC0 dan bor" | `ip default-gateway` yo'q | `ip default-gateway 192.168.10.1` |
-| "SSH: `% Connection refused`" | domen, kalit yoki `transport input ssh` yo'q, yoki boshqa manzilga | `show ip ssh` → `SSH Enabled - version 2.0` chiqishi kerak |
-| "SSH: `% Login invalid`" | foydalanuvchi nomi yoki parol xato | `ssh -l admin …`, parol `cisco123` |
-| "`Command rejected: … dynamic port`" | `switchport mode access` yo'q | avval `switchport mode access` |
-| "Noutbuk ulandi, port o'chmadi" | PC0 dan ping qilinmagan (MAC eslab qolinmagan) yoki noutbuk hali ping qilmagan | `show port-security interface fa0/1` → `Sticky MAC Addresses : 1` bo'lishi kerak; noutbukdan ping |
-| "Port qayta yoqilmayapti" | Noutbuk hali ulangan | Avval noutbukni uzing, PC0 ni ulang, keyin `shutdown` → `no shutdown` |
+| `% Invalid input detected at '^' marker.` | Buyruq boshqa rejimda yoki xato yozilgan | Taklifnomaga qarang: `hostname`, `enable secret`, `banner` — `(config)#`; `ip address`, `switchport` — `(config-if)#`; `password`, `login` — `(config-line)#`; `show` — `#` yoki `do show …` |
+| `Translating "..."...domain server` | Xato so'z, `no ip domain-lookup` yo'q | Kuting (5–10 soniya), keyin `no ip domain-lookup` |
+| Parol so'ralmayapti | `login` yozilmagan | `line console 0` → `login` |
+| Parol yozganda ekranda hech narsa chiqmayapti | Shunday bo'lishi kerak | Yozib, Enter |
+| Router porti qizil, `administratively down` | `no shutdown` yo'q | `interface g0/0` → `no shutdown` |
+| PC1 dan switch'ga ping yo'q | Vlan1 da IP yo'q yoki `no shutdown` yo'q | `interface vlan 1` → `ip address …` → `no shutdown` |
+| `Password required, but none set` (Telnet) | vty paroli yo'q | `line vty 0 15` → `password` → `login` |
+| `% No password set.` (Telnet'dan keyin `enable`) | `enable secret` yo'q | `enable secret class` |
+| PC2 dan SW1 ga ping yo'q, PC1 dan bor | Darvoza yo'q | `ip default-gateway 192.168.1.1` |
+| `% Please define a domain-name first.` | Domen yo'q | `ip domain-name fstu.uz` |
+| `% Please define a hostname other than Router.` | Nom berilmagan | `hostname R1` |
+| `% Connection refused by remote host` (SSH) | Kalit yo'q yoki manzil xato | 10-misolni qayta tekshiring |
+| `% Login invalid` | Nom yoki parol xato (katta-kichik harf) | `admin` / `cisco123` |
+| `Command rejected: FastEthernet0/1 is a dynamic port.` | `mode access` yo'q | Avval `switchport mode access` |
+| Mehmon ulandi, port o'chmadi | Mehmon'dan ping qilinmagan yoki PC1 dan oldin ping qilinmagan — switch Mehmon'ni "o'ziniki" deb eslab qoldi | `show port-security interface fa0/1` ga qarang. Ikkinchi holda: "Mana shuning uchun tartib muhim" deng va natijani `3-amaliy_v2_tayyor.pkt` da ko'rsating |
+| Port qayta yoqilgach yana o'chdi | Mehmon hali ulangan | Avval PC1 ni ulang, keyin `shutdown` / `no shutdown` |
+| O'chib-yongach `Switch>` | Saqlanmagan | `copy running-config startup-config` |
 
-**B reja.**
-- Biror qadam ishlamasa va 1 daqiqada topilmasa, `3-amaliy_tayyor.pkt` ni oching: hammasi sozlangan, kerakli joyni `show` bilan ko'rsatasiz.
-- Packet Tracer umuman ochilmasa, faqat slaydlar bilan o'ting: har B slaydda buyruq ham, natija ham bor.
+**B reja:** chalkashib ketsangiz, `3-amaliy_v2_tayyor.pkt` ni oching va tayyor natijani ko'rsating. PT umuman ishlamasa, B slaydlardagi natijalar haqiqiy chiqishlar — slayddan tushuntiring.
 
 ## Manzillar va parollar (yoningizda tursin)
 
-| Qurilma | Manzil | Gateway | Kirish |
-|---|---|---|---|
-| R1 G0/0 | 192.168.10.1 /26 | — | konsol `cisco` · enable `class` · SSH `admin` / `cisco123` |
-| R1 G0/1 | 192.168.10.65 /26 | — | |
-| SW1 Vlan1 | 192.168.10.2 /26 | 192.168.10.1 | konsol va Telnet `cisco` · enable `class` |
-| PC0 · PC1 | .10 · .11 | 192.168.10.1 | |
-| PC2 | .74 | 192.168.10.65 | |
-| Laptop0 (begona) | .20 | 192.168.10.1 | |
+| Qurilma | Manzil | Gateway |
+|---|---|---|
+| R1 G0/0 → SW1 G0/1 | 192.168.1.1 | — |
+| R1 G0/1 → SW2 G0/1 | 192.168.2.1 | — |
+| SW1 Vlan1 | 192.168.1.2 | 192.168.1.1 |
+| PC1 → SW1 Fa0/1 | 192.168.1.10 | 192.168.1.1 |
+| PC2 → SW2 Fa0/1 | 192.168.2.10 | 192.168.2.1 |
+| Mehmon (avval ulanmagan) | 192.168.1.20 | 192.168.1.1 |
 
-Maska — `255.255.255.192`. Domen — `fstu.uz`.
+Mask hammasida 255.255.255.0. Parollar: konsol va Telnet — `cisco`, `enable secret` — `class`, SSH — `admin` / `cisco123`, domen — `fstu.uz`.
 
-## Nazariya: `tayyorgarlik.md` qaysi slaydlarga
+## Nazariya: `../tayyorgarlik.md` qaysi slaydlarga to'g'ri keladi
 
-| Bo'lim | Slaydlar |
+| tayyorgarlik.md bo'limi | 2-versiya slaydlari |
 |---|---|
 | 1. Bugungi dars nima haqida | butun dars |
-| 2. CLI va rejimlar | 3–4 |
-| 3. Nom, konsol paroli va enable secret | 5–9 |
-| 4. Parollarni yashirish va banner | 10–11 |
-| 5. running-config va startup-config | 12–14 |
-| 6. Router interfeyslari | 15–16 |
-| 7. Switch'ga IP: Vlan1 va default gateway | 17–18, 21–23 |
+| 2. CLI va rejimlar | 3–5, 8–9 |
+| 3. Nom, konsol paroli va enable secret | 4–7, 10–12 |
+| 4. Parollarni yashirish va banner | 13–14 |
+| 5. running-config va startup-config | 15–16 |
+| 6. Router interfeyslari | 21–23 |
+| 7. Switch'ga IP: Vlan1 va default gateway | 17–18, 24–26 |
 | 8. Telnet | 19–20 |
-| 9. SSH | 24–27 |
-| 10. Port security | 28–31 |
-| 11. Uy vazifasini tekshirish | darsdan keyin |
+| 9. SSH | 27–31 |
+| 10. Port security | 32–36 |
+| 11. Uy vazifasini tekshirish | 40 |
+
+U yerdagi manzillar (192.168.10.x/26) bu versiyada 192.168.1.x va 192.168.2.x/24 ga almashgan, PC0 — PC1, Laptop0 — Mehmon. Buyruqlar bir xil.
+
+## Uy vazifasi
+
+LMS'da allaqachon ochiq: 13-hafta → "13-amaliy mashg'ulot topshirig'i" (cmid 23857, `13-Amaliy.pdf` biriktirilgan). Talablar va baholash o'zgarmaydi. Shu papkadagi `topshiriq.md` — uning shu versiyaga moslangani: slayd raqamlari 2-versiyadan, bo'limlar darajalar bo'yicha, muddat **seshanba, 22.12, 23:59**. LMS matnida hozir 1-versiya slayd raqamlari va muddat 17.12 turibdi — dars 18.12 da bo'lsa, LMS matnini ham almashtirish kerak.
 
 ## Manbalar
 
-- `KT/4-dars/5-amaliy mashgulot` — switch CLI va dastlabki sozlash (eski topshiriq).
-- `KT/8-dars/11-amaliy mashgulot` — router CLI, interfeyslar.
-- `KT/9-dars/12-amaliy mashgulot` va `13-amaliy mashgulot` — Telnet va SSH.
-- `KT/13-dars/19-amaliy mashgulot` — port security.
+- 1-versiya: `../konspekt.md`, `../packet-tracer.md`, `../slaydlar.pdf` (dastur bo'yicha A5, A9, A13, A15, A16).
+- Slaydlar va `buyruqlar.txt` bitta generatordan: `python KT/onlayn/make_slides_3amaliy_v2.py`. Taklifnomalar (`SW1(config-line)#` …) skript ichidagi kichik simulyator bilan hisoblanadi, manzillar `ipaddress` bilan tekshiriladi. Qurilma chiqishlari 1-versiyadagi, Packet Tracer bilan solishtirilgan matnlar.

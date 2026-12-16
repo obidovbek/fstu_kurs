@@ -2,176 +2,124 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<title>KT 3-amaliy — dars paytida</title>
+<title>KT 3-amaliy (2-versiya) — dars paytida</title>
 <style>
-  @page { size: A4; margin: 11mm 12mm; }
-  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.3pt; line-height: 1.32; color: #111; margin: 0; }
-  h1 { font-size: 15pt; margin: 0; color: #1F3864; }
-  .sub { color: #444; font-size: 9.8pt; border-bottom: 1.5px solid #2E75B6; padding: 2px 0 4px; margin-bottom: 7px; }
-  h2 { font-size: 11.6pt; color: #1F3864; margin: 9px 0 3px; }
+  @page { size: A4; margin: 10mm 11mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.2pt; line-height: 1.3; color: #111; margin: 0; }
+  h1 { font-size: 14.5pt; margin: 0; color: #1F3864; }
+  .sub { color: #444; font-size: 9.6pt; border-bottom: 1.5px solid #2E75B6; padding: 2px 0 4px; margin-bottom: 6px; }
+  h2 { font-size: 11.5pt; color: #1F3864; margin: 8px 0 3px; }
   table { border-collapse: collapse; width: 100%; margin: 3px 0 5px; }
   th, td { border: 1px solid #b9b9b9; padding: 2.5px 5px; vertical-align: top; text-align: left; }
   th { background: #EEF2F7; font-weight: 600; }
   td.t { white-space: nowrap; font-weight: 600; width: 12mm; }
   td.s { white-space: nowrap; width: 11mm; color: #444; }
-  code { font-family: Consolas, monospace; font-size: 9.6pt; }
+  td.c, th.c { text-align: center; }
+  code { font-family: Consolas, monospace; font-size: 9.4pt; }
   .box { border: 1px solid #b9b9b9; padding: 4px 8px; margin: 4px 0 6px; }
   .a { font-weight: 700; color: #1F3864; }
-  .r { color: #C00000; }
-  .g { color: #2E7D32; font-weight: 700; }
+  .q { background: #FFE699; padding: 0 2px; }
   ol, ul { margin: 2px 0 4px 17px; padding: 0; }
   li { margin: 1px 0; }
   .page { page-break-after: always; }
   .page:last-child { page-break-after: auto; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .small { font-size: 9.7pt; color: #222; }
-  table.ex td, table.ex th { font-size: 9.6pt; padding: 1.5px 4px; line-height: 1.22; }
-  table.ex code { font-size: 9.5pt; }
-  table.ex td:first-child { white-space: nowrap; color: #444; }
-  table.ex { table-layout: fixed; }
-  table.er td, table.er th { font-size: 9.6pt; padding: 1.5px 4px; line-height: 1.22; }
-  table.er code { font-size: 9.5pt; }
-  .p2 { font-size: 10pt; line-height: 1.28; }
-  .p2 td, .p2 th { padding: 2px 5px; }
-  .p2 h2 { margin: 7px 0 2px; }
+  table.key td, table.key th { font-size: 9.4pt; padding: 2px 4px; }
+  table.key td.m { white-space: nowrap; font-weight: 600; }
+  table.ans td, table.ans th { font-size: 9pt; padding: 1.5px 4px; }
+  table.ans code { font-size: 8.7pt; }
+  table.ans td:nth-child(2), table.ans td:nth-child(3) { white-space: nowrap; }
+  p.k { margin: 2px 0; }
 </style>
 </head>
 <body>
 
-<!-- ===================== 1-BET ===================== -->
 <div class="page">
-<h1>KT 3-amaliy · Switch va router CLI, parollar, Telnet va SSH, port security</h1>
-<div class="sub">Se 15.12, 15:20 (BBB 23370) · <code>slaydlar.pdf</code> — 33 ta · <code>packet-tracer.md</code> (0–10-qadam) · <code>buyruqlar.txt</code> · <code>3-amaliy_boshlash.pkt</code>, zaxira <code>3-amaliy_tayyor.pkt</code> · A — holat, B — buyruqlar, keyin PT</div>
+<h1>KT 3-amaliy (2-versiya) · Switch va router CLI — 7 daraja</h1>
+<div class="sub">Payshanba, 18.12.2026, 15:20 (sana o'zgarsa — konspektda) · kurs 22 · slaydlar.pdf — 41 ta (2-versiya) · Packet Tracer — har B slayddan keyin</div>
 
-<div class="box"><b>Kechqurun:</b> ☐ <code>boshlash.pkt</code> toza (<code>Switch&gt;</code>, uchlar qizil) &nbsp; ☐ <code>tayyor.pkt</code> saqlangan &nbsp; ☐ MAC: PC0 ____________ Laptop0 ____________<br>
-<b>14:00 gacha:</b> ☐ PT'da <code>boshlash.pkt</code> &nbsp; ☐ <code>buyruqlar.txt</code> Bloknotda &nbsp; <b>15:10:</b> ☐ MB xonasidan → BBB 23370 &nbsp; ☐ <code>slaydlar.pdf</code> (<b>KT 3</b>) &nbsp; ☐ yozib olish &nbsp; ☐ CLI Font Size &nbsp; ☐ Port Labels &nbsp; ☐ butun ekran &nbsp; ☐ Polling<br>
-<b>Qoidalar:</b> chatga — sl. 5, 7, 12, 15, 21, 28 (30–40 s), qolganida 10 s → B · PT'ga Alt+Tab · so'rovnomada ulashishni to'xtataman · 1 daqiqada topilmasa → <code>tayyor.pkt</code></div>
+<div class="box"><b>Darsdan oldin:</b> ☐ BBB, <code>slaydlar.pdf</code> (2-versiya), yozib olish ☐ PT: <code>3-amaliy_v2_boshlash.pkt</code>, CLI shrifti katta ☐ zaxira <code>3-amaliy_v2_tayyor.pkt</code> ☐ <code>buyruqlar.txt</code> Notepad'da ☐ Polling A/B/C/D</div>
 
 <h2>Dars oqimi</h2>
 <table>
-<tr><th>Vaqt</th><th>Slayd</th><th>Nima qilaman (PT qadami)</th><th>Nima deyman / javob</th></tr>
-<tr><td class="t">0–5</td><td class="s">1–2</td><td>Ekranni ulashaman, <code>boshlash.pkt</code>. Talabalar topologiyani quradi</td><td>"Bugun — faqat buyruqlar. Oxirida switch parol so'raydi." Uchlar qizil — to'g'ri. 2-amaliy fayli emas (router sozlangan)</td></tr>
-<tr><td class="t">5–10</td><td class="s">3–4</td><td><b>0:</b> SW1 → CLI → Enter → <code>?</code> → <code>enable</code> → <code>co?</code> → <code>shw</code></td><td>Telefon: <code>&gt;</code> qulf · <code>#</code> ochiq · <code>(config)#</code> Sozlamalar · <code>exit</code> orqaga, <code>end</code> bosh ekran. <code>shw</code> — "nom deb izlayapti"</td></tr>
-<tr><td class="t">10–20</td><td class="s">5–9</td><td><b>1:</b> <code>conf t</code> · <code>hostname SW1</code> · <code>no ip domain-lookup</code><br><b>2:</b> <code>line con 0</code> · <code>password cisco</code> · <code>login</code> · <code>exit</code> · <code>enable secret class</code> · <code>end</code> · <code>exit</code> → Enter → <code>cisco</code> → <code>en</code> → <code>class</code></td><td>Chatga (5): "nom qaysi buyruq, qaysi rejim?" Chatga (7): "qanday to'xtatamiz?" — ikki qulf. "Parol ekranda ko'rinmaydi — normal." <span class="a">So'rovnoma 1: B</span> — <code>login</code>siz so'ralmaydi</td></tr>
-<tr><td class="t">20–27</td><td class="s">10–14</td><td><b>3:</b> <code>do sh run</code> → <code>service password-encryption</code> · <code>banner motd #…#</code> → <code>do sh run</code><br><b>4:</b> <code>end</code> · <code>copy run start</code> → Enter → <code>[OK]</code></td><td>"BBB'da hammangiz parolimni ko'rdingiz." 7-tur — kuchsiz. Chatga (12): running → startup, Ctrl+S. <code>reload</code> qilmayman. <span class="a">So'rovnoma 2: A</span> (<code>do</code>)</td></tr>
-<tr><td class="t">27–36</td><td class="s">15–18</td><td><b>5:</b> R1 → CLI → <code>no</code> → <code>en</code> → <code>sh ip int br</code> → hostname, G0/0, G0/1 → <code>up up</code> → PC0 <code>ping .1</code><br><b>6:</b> PC0 <code>ping .2</code> ✗ → SW1 <code>int vlan 1</code> … → ping ✓</td><td>Chatga (15): "qaysi buyruq yoqadi?" — <code>no shutdown</code>. "<code>no</code> — bekor qilish: o'chirishni bekor qil." "Switch portlari — yo'lak, Vlan1 — switch'ning o'z eshigi"</td></tr>
-<tr><td class="t">36–44</td><td class="s">19–23</td><td><b>7:</b> PC0 <code>telnet .2</code> ✗ → <code>line vty 0 15</code> … → telnet ✓ → <code>exit</code><br><b>8:</b> PC2 <code>ping .1</code> ✓, <code>.2</code> ✗ → <code>ip default-gateway 192.168.10.1</code> → ping ✓</td><td><code>Password required, but none set</code> — masofa paroli yo'q. "Admin o'z stolidan boshqaradi." Chatga (21): Default Gateway. TTL=254 — bitta router. <span class="a">So'rovnoma 3: D</span></td></tr>
-<tr><td class="t">44–51</td><td class="s">24–27</td><td><b>9:</b> PC0 <code>ssh -l admin .1</code> ✗ → R1: enable secret, domen, kalit 1024, username, vty 0 4, version 2 → <code>ssh</code> ✓ (<code>cisco123</code>, <code>class</code>)</td><td>Ochiq xat va yopiq konvert; kafe Wi-Fi. Kalit nomi <code>R1.fstu.uz</code> — "shuning uchun nom kerak edi". <code>-l</code> — kichik L. sl. 27 — tez</td></tr>
-<tr><td class="t">51–58</td><td class="s">28–31</td><td><b>10:</b> Laptop0 → Fa0/1, ping ✓ → PC0 qaytadi → 5 buyruq → PC0 ping → <code>Secure-up</code> → Laptop0, ping ✗ → <code>sh port-security int fa0/1</code> → tiklash</td><td>Yotoqxona rozetkasi. Chatga (28): <code>int fa0/1</code> → <code>switchport mode access</code>. Sticky — "PC0 sozlamaga yozildi". Bankomat kartasi. <span class="a">So'rovnoma 4: C</span></td></tr>
-<tr><td class="t">58–60</td><td class="s">32–33</td><td>Xatolar (20 soniya) · xulosa · uyga</td><td>Uyga: N va familiya, <code>hostname</code> = familiya; <b>Pa 17.12, 23:59</b>. Keyingi: Cho 16.12, 13:00 — 4-amaliy (VLAN). Yozishni to'xtataman</td></tr>
+<tr><th>Vaqt</th><th>Slayd</th><th>Nima qilaman</th><th>Nima deyman / javob</th></tr>
+<tr><td class="t">0–4</td><td class="s">1–3</td><td>7 ta daraja. <b>PT:</b> SW1 → CLI → Enter → <code>Switch&gt;</code></td><td>"Telefon kabi: <code>&gt;</code> qulflangan, <code>#</code> ochilgan, <code>(config)#</code> — Sozlamalar. Taklifnoma qayerdaligimizni aytadi."</td></tr>
+<tr><td class="t">4–9</td><td class="s">4–7</td><td><b>Chatga:</b> 1-misol, 2-misol. <b>PT:</b> qo'lda, sekin, Tab va <code>?</code></td><td>"<code>&gt;</code> → <code>#</code> bo'lsa — <code>enable</code>; <code>Switch</code> → <code>SW1</code> — <code>hostname</code>." <code>no ip domain-lookup</code> ham. Parol ekranda ko'rinmaydi — normal</td></tr>
+<tr><td class="t">9–13</td><td class="s">8–9</td><td><b>Chatga:</b> xatoni toping, 4 holat</td><td>1 — avval <code>enable</code> · 2 — <code>hostname</code> <code>(config)#</code> da · 3 — <code>do show …</code> · 4 — <code>no ip domain-lookup</code></td></tr>
+<tr><td class="t">13–18</td><td class="s">10–12</td><td><b>Chatga:</b> 3-misol. <b>PT:</b> end → exit → Enter → cisco → enable → class</td><td>"<code>login</code> — eshikda kalitni so'ra." <span class="a">So'rovnoma 1: B</span></td></tr>
+<tr><td class="t">18–23</td><td class="s">13–16</td><td>4-misol, 5-misol. <b>PT:</b> <code>do show running-config</code>, <code>copy …</code> (reload shart emas)</td><td>"7-tur kuchsiz, faqat yelkadan qarovchidan." "running — ekrandagi hujjat, startup — saqlangan fayl: Ctrl+S"</td></tr>
+<tr><td class="t">23–27</td><td class="s">17–18</td><td><b>Chatga:</b> 6-misol. <b>PT:</b> SW1, keyin PC1 → <code>ping 192.168.1.2</code></td><td>"Raqami yo'q telefonga qo'ng'iroq qilib bo'lmaydi." Birinchi ping timeout bo'lishi mumkin — yana</td></tr>
+<tr><td class="t">27–31</td><td class="s">19–20</td><td>7-misol. <b>PT:</b> PC1 → <code>telnet 192.168.1.2</code> → cisco → enable → class</td><td>"Admin o'z stolidan boshqaradi." <code>exit</code> — chiqish</td></tr>
+<tr><td class="t">31–36</td><td class="s">21–23</td><td>Tarmoq. <b>Chatga:</b> 8-misol. <b>PT:</b> R1 → <code>[yes/no]</code>: no → enable → conf t → blok</td><td>"Router porti o'chiq keladi — <code>no shutdown</code> shart." Uchlar yashil (sekin — Fast Forward Time)</td></tr>
+<tr><td class="t">36–40</td><td class="s">24–26</td><td><b>Chatga:</b> 9-misol. <b>PT:</b> SW1, keyin PC2 → <code>ping 192.168.1.2</code></td><td>"Javob qaytish yo'lini bilmadi." TTL=254. <span class="a">So'rovnoma 2: D</span></td></tr>
+<tr><td class="t">40–44</td><td class="s">27–29</td><td>Telnet va SSH. 10-misol. <b>PT:</b> R1, kalit</td><td>"Ochiq xat va yopiq konvert." Domen javobi chiqishda: R1.<b>fstu.uz</b></td></tr>
+<tr><td class="t">44–48</td><td class="s">30–31</td><td><b>Chatga:</b> 11-misol. <b>PT:</b> PC1 → <code>ssh -l admin 192.168.1.1</code> → cisco123 → enable → class</td><td>"Ro'yxat, ro'yxatdan tekshir, faqat SSH." Vaqt bo'lsa: <code>telnet 192.168.1.1</code> — endi yo'q</td></tr>
+<tr><td class="t">48–53</td><td class="s">32–33</td><td>Avval PT'da holat (Mehmon → Fa0/1, ping bor). <b>Chatga:</b> 12-misol</td><td><b>Tartib:</b> Mehmon'ni uzing, PC1 ni ulang → blok → PC1 dan ping → PC1 ni uzib Mehmon → ping → port o'chadi</td></tr>
+<tr><td class="t">53–56</td><td class="s">34–38</td><td>13-misol. <b>PT:</b> Mehmon'ni uzing, PC1 ni ulang → shutdown / no shutdown</td><td>"Kartani faqat bank ochadi." <span class="a">So'rovnoma 3: C</span>. Xatolar: domen · Admin≠admin · mode access · saqlanmagan</td></tr>
+<tr><td class="t">56–60</td><td class="s">39–41</td><td>Jadval, uy vazifasi, xulosa</td><td>Uyda 192.168.N.0/26 — jadval tayyor. Muddat: se 22.12, 23:59. Keyingi: VLAN</td></tr>
 </table>
-<p class="small" style="margin:2px 0"><b>Vaqt kam bo'lsa:</b> sl. 4 — PT'siz · 10–11 — PT'siz · 19–20 — Telnet faqat slayddan (gateway'ni ping bilan PT'da) · 27 — faqat xatolar · 32 — "uyda o'qing". Port security'ni (28–30) qisqartirmayman — kerak bo'lsa SSH'dan (24, 27) olaman.<br>
-<b>30 daqiqalik variant:</b> 1–3 → 5–8 → 12–13 → 15–18 → 25–26 → 28–29 → 33.</p>
-</div>
-
-<!-- ===================== 2-BET ===================== -->
-<div class="page p2">
-<h2 style="margin-top:0">Buyruqlar va ekranda nima chiqadi</h2>
-<table class="ex">
-<colgroup><col style="width:9mm"><col style="width:10mm"><col style="width:96mm"><col></colgroup>
-<tr><th>Sl.</th><th>Kim</th><th>Buyruqlar</th><th>Ekranda</th></tr>
-<tr><td>6</td><td>SW1</td><td><code>enable</code> · <code>configure terminal</code> · <code>hostname SW1</code> · <code>no ip domain-lookup</code></td><td><code>SW1(config)#</code></td></tr>
-<tr><td>8</td><td>SW1</td><td><code>line console 0</code> · <code>password cisco</code> · <code>login</code> · <code>exit</code> · <code>enable secret class</code> · <code>end</code> · <code>exit</code></td><td><code>Press RETURN…</code> → <code>User Access Verification</code> · <code>Password:</code></td></tr>
-<tr><td>11</td><td>SW1</td><td><code>service password-encryption</code> · <code>banner motd #Faqat ruxsat etilganlar uchun!#</code></td><td><code>password 7 0822455D0A16</code> · <code>enable secret 5 $1$mERr$…</code></td></tr>
-<tr><td>13</td><td>SW1</td><td><code>copy running-config startup-config</code> → Enter (yoki <code>wr</code>)</td><td><code>Building configuration...</code> <code>[OK]</code></td></tr>
-<tr><td>16</td><td>R1</td><td>dialog → <code>no</code> · <code>enable</code> · <code>conf t</code> · <code>hostname R1</code> · <code>no ip domain-lookup</code> · <code>interface g0/0</code> · <code>ip address 192.168.10.1 255.255.255.192</code> · <code>no shutdown</code> · <code>interface g0/1</code> · <code>ip address 192.168.10.65 255.255.255.192</code> · <code>no shutdown</code> · <code>end</code> · <code>show ip interface brief</code></td><td><code>%LINK-5-CHANGED: … changed state to up</code> · G0/0 va G0/1 <code>up up</code> · PC0 → <code>ping 192.168.10.1</code> ✓</td></tr>
-<tr><td>18</td><td>SW1</td><td><code>interface vlan 1</code> · <code>ip address 192.168.10.2 255.255.255.192</code> · <code>no shutdown</code> · <code>exit</code></td><td><code>Interface Vlan1, changed state to up</code> · PC0 → .2 <code>TTL=255</code></td></tr>
-<tr><td>20</td><td>SW1</td><td><code>line vty 0 15</code> · <code>password cisco</code> · <code>login</code> · <code>exit</code></td><td>PC0 <code>telnet 192.168.10.2</code> → <code>Password:</code> → <code>SW1&gt;</code></td></tr>
-<tr><td>22</td><td>SW1</td><td><code>ip default-gateway 192.168.10.1</code></td><td>PC2 → .2 <code>TTL=254</code></td></tr>
-<tr><td>26</td><td>R1</td><td><code>enable secret class</code> · <code>ip domain-name fstu.uz</code> · <code>crypto key generate rsa general-keys modulus 1024</code> · <code>username admin secret cisco123</code> · <code>line vty 0 4</code> · <code>login local</code> · <code>transport input ssh</code> · <code>exit</code> · <code>ip ssh version 2</code> · <code>end</code> · <code>wr</code></td><td><code>The name for the keys will be: R1.fstu.uz</code> · <code>%SSH-5-ENABLED: SSH 1.99 has been enabled</code> · PC0 <code>ssh -l admin 192.168.10.1</code> → <code>Password:</code> → <code>R1&gt;</code></td></tr>
-<tr><td>29</td><td>SW1</td><td><code>interface fa0/1</code> · <code>switchport mode access</code> · <code>switchport port-security</code> · <code>… maximum 1</code> · <code>… mac-address sticky</code> · <code>… violation shutdown</code> · <code>end</code></td><td>PC0 ping → <code>Secure-up</code>, Sticky 1 · Laptop0 ping → <code>%PM-4-ERR_DISABLE…</code>, <code>Secure-shutdown</code>, Violation Count 1</td></tr>
-<tr><td>30</td><td>SW1</td><td>Laptop0 uzildi, PC0 ulandi → <code>conf t</code> · <code>interface fa0/1</code> · <code>shutdown</code> · <code>no shutdown</code> · <code>end</code> · <code>wr</code></td><td><code>Secure-up</code> · PC0 ping ✓</td></tr>
-<tr><td>—</td><td>show</td><td><code>show running-config</code> · <code>show ip interface brief</code> · <code>show ip ssh</code> · <code>show port-security interface fa0/1</code> · <code>show startup-config</code></td><td><code>(config)#</code> ichida — oldiga <code>do</code></td></tr>
-</table>
-<p class="small" style="margin:2px 0">Uchlar to'q sariq yoki ping'da birinchi <code>Request timed out</code> — normal: <b>Fast Forward Time</b> (Alt+D) yoki yana bir ping. Taklifnomaga qarab rejimni ayting: <code>&gt;</code> · <code>#</code> · <code>(config)#</code> · <code>(config-if)#</code> · <code>(config-line)#</code>.</p>
 
 <div class="two">
+<div>
+<h2>Packet Tracer: boshlang'ich fayl</h2>
+<ol>
+<li>2911 (R1), 2960 ×2 (SW1, SW2), PC ×2 (PC1, PC2), Laptop (Mehmon) — Display Name</li>
+<li>R1 G0/0 → SW1 G0/1 · R1 G0/1 → SW2 G0/1 · PC1 → SW1 <b>Fa0/1</b> · PC2 → SW2 Fa0/1 · Mehmon ulanmaydi</li>
+<li>PC1 .1.10 gw .1.1 · PC2 .2.10 gw .2.1 · Mehmon .1.20 gw .1.1 · mask 255.255.255.0</li>
+<li>R1, SW1, SW2 — toza. Router uchlari qizil — to'g'ri</li>
+</ol>
+</div>
 <div>
 <h2>Manzillar va parollar</h2>
-<table class="er">
-<tr><th>Qurilma</th><th>Manzil /26</th><th>Gateway</th></tr>
-<tr><td>R1 G0/0 · G0/1</td><td>192.168.10.1 · .65</td><td>—</td></tr>
-<tr><td>SW1 Vlan1</td><td>192.168.10.2</td><td>.1</td></tr>
-<tr><td>PC0 · PC1 (Fa0/1, Fa0/2)</td><td>.10 · .11</td><td>.1</td></tr>
-<tr><td>PC2 (SW2 Fa0/1)</td><td>.74</td><td>.65</td></tr>
-<tr><td>Laptop0 (begona)</td><td>.20</td><td>.1</td></tr>
-</table>
-<p class="small" style="margin:0">Maska <code>255.255.255.192</code> · konsol/Telnet <code>cisco</code> · enable <code>class</code> · SSH <code>admin</code> / <code>cisco123</code> · domen <code>fstu.uz</code></p>
-</div>
-<div>
-<h2>So'rovnomalar</h2>
-<table class="er">
-<tr><th>Sl.</th><th>Savol</th><th>Javob</th></tr>
-<tr><td>9</td><td><code>password</code> bor, <code>login</code> yo'q</td><td><span class="a">B</span> — so'ralmaydi, hamma kiradi</td></tr>
-<tr><td>14</td><td><code>(config)#</code> da show</td><td><span class="a">A</span> — <code>do show running-config</code></td></tr>
-<tr><td>23</td><td>boshqa tarmoqdan ping yo'q</td><td><span class="a">D</span> — <code>ip default-gateway</code></td></tr>
-<tr><td>31</td><td>begona noutbuk, shutdown</td><td><span class="a">C</span> — port o'chadi, PC0 ham</td></tr>
+<table class="key">
+<tr><td class="m">R1</td><td>G0/0 192.168.1.1 · G0/1 192.168.2.1</td></tr>
+<tr><td class="m">SW1</td><td>Vlan1 192.168.1.2 · gw 192.168.1.1</td></tr>
+<tr><td class="m">PC</td><td>PC1 192.168.1.10 · PC2 192.168.2.10 · Mehmon .1.20</td></tr>
+<tr><td class="m">Parollar</td><td>konsol, Telnet <code>cisco</code> · enable <code>class</code> · SSH <code>admin</code> / <code>cisco123</code> · <code>fstu.uz</code></td></tr>
 </table>
 </div>
 </div>
-
-<h2>Uy vazifasini tekshirish — har ishga 5 savol</h2>
-<ol class="small">
-<li>Skrinshotlarda taklifnomada familiya (<code>Karimov-SW1#</code>), manzillar <code>192.168.N.x</code> — N jurnal raqamiga mosmi?</li>
-<li>.pkt: R1 → CLI → <code>cisco</code> → <code>enable</code> → <code>class</code> → <code>show running-config</code>: <code>password 7</code>, banner (ism bilan), <code>username</code>, vty ostida <code>login local</code> va <code>transport input ssh</code>, <code>ip ssh version 2</code>?</li>
-<li><code>show ip interface brief</code>: R1 da G0/0, G0/1 <code>up up</code>; switch'larda Vlan1 manzili va <code>ip default-gateway</code>?</li>
-<li>SW1: <code>show port-security</code> — Fa0/1 va Fa0/2; skrinshotda <code>Secure-shutdown</code>, Violation Count 1?</li>
-<li>PC2 → <code>ssh -l familiya 192.168.N.2</code> kiradimi (30 soniya)? <code>show startup-config</code> bo'sh emasmi?</li>
-</ol>
-<p class="small" style="margin:2px 0"><b>Ko'chirmani bilish:</b> <code>enable secret 5 $1$mERr$…</code> hammada bir xil — PT tuzni o'zgartirmaydi, bu ko'chirma emas. Ko'chirma belgisi — <b>MAC manzillar</b>: PT har yangi qurilmaga o'z MAC'ini beradi. Ikki ishda <code>mac-address sticky 00xx.…</code> bir xil bo'lsa — bitta fayl.</p>
+<p style="margin:3px 0 0"><b>B reja:</b> chalkashsangiz — <code>3-amaliy_v2_tayyor.pkt</code>. PT ishlamasa — B slaydlardagi natijalar haqiqiy, slayddan tushuntiring.</p>
 </div>
 
-<!-- ===================== 3-BET ===================== -->
-<div class="page p2">
-<h2 style="margin-top:0">Xato chiqsa</h2>
-<table class="er">
-<tr><th style="width:84mm">Ekranda</th><th>Sabab → nima qilish</th></tr>
-<tr><td><code>% Invalid input detected at '^' marker.</code></td><td>Imlo yoki boshqa rejim → taklifnomaga qarang; <code>(config)#</code> da <code>do show …</code></td></tr>
-<tr><td><code>% Incomplete command.</code></td><td>Davomi yo'q → <code>ip address</code> + manzil + maska</td></tr>
-<tr><td><code>% Ambiguous command: "s"</code></td><td>Qisqartma bir nechta buyruqqa mos → yana bir-ikki harf</td></tr>
-<tr><td><code>Translating "shw"...domain server (255.255.255.255)</code></td><td>Xato so'zni nom deb izlayapti → kuting; oldindan <code>no ip domain-lookup</code></td></tr>
-<tr><td><code>…initial configuration dialog? [yes/no]:</code></td><td>Router birinchi marta → <code>no</code></td></tr>
-<tr><td><code>% Bad secrets</code> · <code>% Bad passwords</code></td><td>Parol uch marta xato → Enter, qaytadan (<code>class</code> / <code>cisco</code>, kichik harf)</td></tr>
-<tr><td><code>Password required, but none set</code></td><td>vty paroli yo'q → <code>line vty 0 15</code> · <code>password cisco</code> · <code>login</code></td></tr>
-<tr><td><code>% No password set.</code></td><td>Masofadan <code>enable</code>, enable secret yo'q → <code>enable secret class</code></td></tr>
-<tr><td><code>% Connection timed out; remote host not responding</code></td><td>Manzil xato yoki yetib bormayapti → avval <code>ping</code>; switch'ga boshqa tarmoqdan — <code>ip default-gateway</code></td></tr>
-<tr><td><code>% Connection refused by remote host</code></td><td>SSH yoqilmagan (domen, kalit) yoki <code>transport input</code> boshqa → <code>show ip ssh</code></td></tr>
-<tr><td><code>% Login invalid</code></td><td>Foydalanuvchi yoki parol xato → <code>admin</code> / <code>cisco123</code></td></tr>
-<tr><td><code>% Please define a hostname other than Router.</code></td><td>→ <code>hostname R1</code>, keyin kalit</td></tr>
-<tr><td><code>% Please define a domain-name first.</code></td><td>→ <code>ip domain-name fstu.uz</code></td></tr>
-<tr><td><code>How many bits in the modulus [512]:</code></td><td>Oddiy <code>crypto key generate rsa</code> yozilgan → <code>1024</code> (Enter bosilsa 512 — SSH 2 ishlamaydi)</td></tr>
-<tr><td><code>%Please create RSA keys (of atleast 768 bits size) to enable SSH v2.</code></td><td>Kalit 512 yoki yo'q → <code>crypto key generate rsa general-keys modulus 1024</code> → <code>replace them? [yes/no]:</code> <code>yes</code></td></tr>
-<tr><td><code>Command rejected: FastEthernet0/1 is a dynamic port.</code></td><td>→ avval <code>switchport mode access</code></td></tr>
-<tr><td>Router uchi qizil · <code>administratively down</code></td><td><code>no shutdown</code> yo'q yoki boshqa portga yozilgan → <code>sh ip int br</code>, port nomlari</td></tr>
-<tr><td>Noutbuk ulandi, port o'chmadi</td><td>PC0 dan oldin ping qilinmagan (Sticky 0) yoki noutbuk hali ping qilmagan</td></tr>
-<tr><td>Port yoqilgach yana o'chdi</td><td>Noutbuk hali ulangan → uzing, PC0 ni ulang, keyin <code>shutdown</code> · <code>no shutdown</code></td></tr>
+<div class="page">
+<h1>Javoblar: «?» o'rniga nima yoziladi</h1>
+<div class="sub">Sariq — A slayddagi «?» lar. Hamma blok <code>buyruqlar.txt</code> da ham bor (Paste).</div>
+
+<table class="key ans">
+<tr><th>Misol</th><th>Sl.</th><th>Qayerda</th><th>Javob</th><th style="width:31mm">Tekshirish</th></tr>
+<tr><td class="m">1 · nom</td><td>4–5</td><td><code>Switch&gt;</code></td><td><span class="q"><code>enable</code></span> → <span class="q"><code>configure terminal</code></span> → <span class="q"><code>hostname SW1</code></span> (+ <code>no ip domain-lookup</code>)</td><td><code>SW1(config)#</code></td></tr>
+<tr><td class="m">2 · # paroli</td><td>6–7</td><td><code>SW1(config)#</code></td><td><span class="q"><code>enable secret class</code></span> → <span class="q"><code>end</code></span> → <code>exit</code></td><td>Enter → enable → <code>Password:</code> class</td></tr>
+<tr><td class="m">3 · konsol</td><td>10–11</td><td><code>SW1(config)#</code></td><td><span class="q"><code>line console 0</code></span> → <span class="q"><code>password cisco</code></span> → <span class="q"><code>login</code></span></td><td>end → exit → Enter → cisco</td></tr>
+<tr><td class="m">4 · yashirish</td><td>13–14</td><td><code>SW1(config)#</code></td><td><span class="q"><code>service password-encryption</code></span> · <span class="q"><code>banner motd #Faqat ruxsat etilganlar uchun!#</code></span></td><td><code>do show run</code> → <code>password 7 …</code></td></tr>
+<tr><td class="m">5 · saqlash</td><td>15–16</td><td><code>SW1#</code></td><td><span class="q"><code>copy running-config startup-config</code></span> (Enter) · qisqasi <code>wr</code></td><td><code>[OK]</code></td></tr>
+<tr><td class="m">6 · SW IP</td><td>17–18</td><td><code>SW1(config)#</code></td><td><span class="q"><code>interface vlan 1</code></span> → <span class="q"><code>ip address 192.168.1.2 255.255.255.0</code></span> → <span class="q"><code>no shutdown</code></span></td><td>PC1: <code>ping 192.168.1.2</code></td></tr>
+<tr><td class="m">7 · Telnet</td><td>19–20</td><td><code>SW1(config)#</code></td><td><span class="q"><code>line vty 0 15</code></span> → <span class="q"><code>password cisco</code></span> → <span class="q"><code>login</code></span></td><td>PC1: <code>telnet 192.168.1.2</code></td></tr>
+<tr><td class="m">8 · router</td><td>22–23</td><td><code>Router(config)#</code></td><td><code>hostname R1</code> · <span class="q"><code>interface g0/0</code></span> → <span class="q"><code>ip address 192.168.1.1 255.255.255.0</code></span> → <span class="q"><code>no shutdown</code></span> · <code>interface g0/1</code> → <span class="q"><code>ip address 192.168.2.1 255.255.255.0</code></span> → <code>no shutdown</code></td><td><code>show ip int brief</code>: up up</td></tr>
+<tr><td class="m">9 · darvoza</td><td>24–25</td><td><code>SW1(config)#</code></td><td><span class="q"><code>ip default-gateway 192.168.1.1</code></span></td><td>PC2: ping .1.2, TTL=254</td></tr>
+<tr><td class="m">10 · kalit</td><td>28–29</td><td><code>R1(config)#</code></td><td><code>enable secret class</code> · <span class="q"><code>ip domain-name fstu.uz</code></span> · <span class="q"><code>crypto key generate rsa general-keys modulus 1024</code></span></td><td><code>%SSH-5-ENABLED</code></td></tr>
+<tr><td class="m">11 · SSH</td><td>30–31</td><td><code>R1(config)#</code></td><td><span class="q"><code>username admin secret cisco123</code></span> · <code>line vty 0 4</code> → <span class="q"><code>login local</code></span> → <span class="q"><code>transport input ssh</code></span> → <code>exit</code> · <code>ip ssh version 2</code></td><td>PC1: <code>ssh -l admin 192.168.1.1</code></td></tr>
+<tr><td class="m">12 · port sec.</td><td>32–33</td><td><code>SW1(config)#</code></td><td><code>interface fa0/1</code> → <span class="q"><code>switchport mode access</code></span> → <span class="q"><code>switchport port-security</code></span> → <code>… maximum 1</code> → <code>… mac-address sticky</code> → <span class="q"><code>… violation shutdown</code></span></td><td>PC1 ping, keyin Mehmon → port o'chadi</td></tr>
+<tr><td class="m">13 · tiklash</td><td>34–35</td><td><code>SW1(config)#</code></td><td><code>interface fa0/1</code> → <span class="q"><code>shutdown</code></span> → <span class="q"><code>no shutdown</code></span></td><td><code>Secure-up</code></td></tr>
 </table>
 
-<div class="box"><b>B reja:</b> 1 daqiqada topilmasa — <code>3-amaliy_tayyor.pkt</code> ni ochaman va kerakli joyni <code>show</code> bilan ko'rsataman. PT ochilmasa yoki ulashish ishlamasa — faqat BBB'dagi slaydlar: har B slaydda buyruq ham, natija ham bor.</div>
+<h2>Xatoni toping va so'rovnomalar</h2>
+<p class="k"><b>Sl. 8–9:</b> 1 — <code>&gt;</code> da sozlash yo'q, avval <code>enable</code> · 2 — <code>hostname</code> faqat <code>(config)#</code> da · 3 — <code>show</code> <code>#</code> da yoki <code>do show running-config</code> · 4 — xato so'z kompyuter nomi deb izlandi: <code>no ip domain-lookup</code></p>
+<p class="k"><b>Sl. 37–38:</b> 1 — avval <code>ip domain-name</code> · 2 — <code>Admin</code> ≠ <code>admin</code> · 3 — avval <code>switchport mode access</code> · 4 — saqlanmagan: <code>copy running-config startup-config</code></p>
+<p class="k"><b>So'rovnomalar:</b> sl. 12 — <span class="a">B</span> · sl. 26 — <span class="a">D</span> · sl. 36 — <span class="a">C</span></p>
+<p class="k"><b>Rejimlar:</b> <code>&gt;</code> —<code>enable</code>→ <code>#</code> —<code>conf t</code>→ <code>(config)#</code> —<code>interface …</code> / <code>line …</code>→ <code>(config-if)#</code> / <code>(config-line)#</code> · <code>exit</code> — bir qadam orqaga · <code>end</code> — to'g'ri <code>#</code> ga · <code>?</code> — yordam · Tab — to'ldiradi</p>
 
-<div class="two">
-<div>
-<h2 style="margin-top:4px">Tez javoblar</h2>
-<ul class="small">
-<li><b>Haqiqiy Cisco'da ham shunday?</b> Ha, buyruqlar bir xil. Kompyuter konsol kabeli bilan ulanadi, dastur — PuTTY</li>
-<li><b><code>enable password</code> va <code>enable secret</code>?</b> Birinchisi ochiq (yoki 7-tur), ikkinchisi xesh (5-tur). Ikkalasi bo'lsa — secret ishlaydi</li>
-<li><b>7-tur xavfsizmi?</b> Yo'q, bir soniyada ochiladi — faqat yelkadan qarovchidan</li>
-<li><b>Nega <code>vty 0 15</code> va <code>0 4</code>?</b> 16 ta va 5 ta bir vaqtdagi ulanish. Switch'da 0–15, routerda odatda 0–4</li>
-<li><b>Telnet umuman ishlatilmaydimi?</b> Faqat laboratoriyada. Internetda — hech qachon</li>
-<li><b>SSH 1.99?</b> 1 va 2 versiya birga; <code>ip ssh version 2</code> dan keyin faqat 2.0</li>
-<li><b>Kalit 1024 yetarlimi?</b> Bugun 2048 tavsiya qilinadi; PT'da 1024 tezroq yaratiladi</li>
-<li><b>MAC'ni soxtalashtirib aldasa?</b> Mumkin — shuning uchun katta tarmoqda 802.1X (login bilan kirish) ham bor</li>
-<li><b>Port o'zi qayta yoqilmaydimi?</b> Haqiqiy switch'da <code>errdisable recovery</code> bor; PT 2960 da yo'q — qo'lda</li>
-</ul>
-</div>
-<div>
-<h2 style="margin-top:4px">Faktlar</h2>
-<p class="small" style="margin:0 0 3px">Telnet — 23-port, SSH — 22 · <code>$1$</code> — MD5 xesh (5-tur) · <code>sticky</code> MAC'ni running-config'ga yozadi: saqlansa, o'chib-yonganda ham esda · <code>maximum</code> 1 dan 132 gacha · violation: protect — jim, restrict — log bilan, shutdown — port o'chadi (standart) · router porti o'chiq keladi, switch porti — yoqiq · <code>no</code> har qanday buyruqni bekor qiladi · <code>wr</code> = <code>write memory</code> = <code>copy run start</code></p>
-<p class="small" style="margin:4px 0 0"><b>Bilmagan savolga:</b> "Keling, hozir Packet Tracer'da sinab ko'ramiz" (<code>?</code> bilan buyruqni qidiramiz) yoki "Keyingi darsda javob beraman". Taxmin qilib javob bermayman.</p>
-<h2 style="margin-top:6px">Parolni unutgan talaba</h2>
-<p class="small" style="margin:0">PT'da eng tezi: qurilmani o'chirib (Delete), yangisini qo'yish, kabellarni qayta ulash va qaytadan sozlash. Haqiqiy qurilmada — parolni tiklash tartibi (password recovery), u kursdan tashqari.</p>
-</div>
-</div>
+<h2>Kutilmagan holatlar</h2>
+<table class="key">
+<tr><th style="width:38%">Ekranda</th><th>Nima qilasiz</th></tr>
+<tr><td><code>% Invalid input detected at '^' marker.</code></td><td>Taklifnomaga qarang — rejim boshqa. <code>(config)#</code> da <code>show</code> → <code>do show …</code></td></tr>
+<tr><td><code>Translating "..."...domain server</code></td><td>Kuting (5–10 s). Keyin <code>no ip domain-lookup</code></td></tr>
+<tr><td>Paste'dan keyin <code>Password:</code> ga boshqa qator ketib qoldi</td><td>Enter, <code>enable</code> ni qaytadan va parolni o'zingiz yozing</td></tr>
+<tr><td>Uch to'q sariq, ping yo'q</td><td>Port tayyorlanyapti: Fast Forward Time yoki 30 s</td></tr>
+<tr><td><code>% Please define a hostname other than Router.</code></td><td><code>hostname R1</code>, keyin kalit</td></tr>
+<tr><td>SSH: <code>% Connection refused</code> · <code>% Login invalid</code></td><td>Kalit/domen yo'q yoki manzil xato (10-misol) · <code>admin</code> / <code>cisco123</code>, katta-kichik harf</td></tr>
+<tr><td>Mehmon ulandi, port o'chmadi · yoqilgach yana o'chdi</td><td>Mehmon'dan ping yo'q yoki PC1 oldin ping qilmagan → tayyor faylda ko'rsating · Mehmon hali ulangan: avval PC1, keyin shutdown → no shutdown</td></tr>
+</table>
 </div>
 
 </body>

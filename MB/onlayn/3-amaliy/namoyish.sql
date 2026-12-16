@@ -1,461 +1,656 @@
--- MB 3-amaliy · namoyish skripti (PostgreSQL 19, pgAdmin 4 → Query Tool)
--- "Onlayn do'kon": bitta jadval — buyurtma, 30 qator. Do'kon Uzum'ga o'xshaydi,
--- lekin ismlar va buyurtmalar o'ylab topilgan, narxlar taxminiy.
+-- MB 3-amaliy, 2-versiya · namoyish skripti (PostgreSQL 19, pgAdmin 4 → Query Tool)
+-- "Universitet" bazasi — 2-amaliydagi 5 ta jadval (fakultet, guruh, talaba, fan, baho), to'ldirilgan:
+-- 3 fakultet, 3 guruh, 12 talaba, 3 fan, 24 ta baho. Ismlar o'ylab topilgan.
 --
 -- Qanday ishlatiladi:
 --   * har so'rovni ALOHIDA bajaring: so'rovni sichqoncha bilan belgilang → F5;
 --   * bir nechta SELECT'ni birdan bajarsangiz, pgAdmin faqat oxirgisining natijasini ko'rsatadi;
 --   * "XATO" deb yozilgan so'rovlar ataylab xato beradi — bu darsning bir qismi.
--- Natija har so'rov ostida izohda. Hammasi PGlite (PostgreSQL 19.0) da tekshirilgan, 2026-12-13.
+-- Natija har so'rov ostida izohda, (sl. N) — slayd raqami (2-versiya/slaydlar.pdf).
+-- Fayl make_slides_3amaliy_v2.py dan yasalgan; hamma so'rov PGlite (PostgreSQL 19.0) da tekshirilgan.
 
 -- =====================================================================
--- 0. Baza — alohida, uy vazifasidagi jadvallaringizga tegmaydi (sl. 5)
--- pgAdmin: Databases → o'ng tugma → Create → Database → karimov_dokon → Save.
--- karimov_dokon ni tanlab → Tools → Query Tool.
+-- 0. Baza — alohida. 2-amaliydagi karimov_univer ga tegmaymiz
+-- (u yerda o'tgan darsda o'chirilgan-o'zgartirilgan ma'lumot qolgan).
+-- pgAdmin: Databases → o'ng tugma → Create → Database → karimov_univer2 → Save.
+-- karimov_univer2 ni tanlab → Tools → Query Tool.
 -- =====================================================================
 
 -- =====================================================================
--- 1-blok. Jadval va 30 ta buyurtma — chatga tashlanadi (sl. 5)
+-- 1-blok. Jadvallar va ma'lumot — chatga tashlanadi (sl. 2)
 -- =====================================================================
-CREATE TABLE buyurtma (
-    buyurtma_id INT PRIMARY KEY,
-    mijoz       VARCHAR(30) NOT NULL,
-    shahar      VARCHAR(20) NOT NULL,
-    mahsulot    VARCHAR(40) NOT NULL,
-    kategoriya  VARCHAR(20) NOT NULL,
-    narx        INT NOT NULL,       -- bitta donasi, so'm
-    soni        SMALLINT NOT NULL DEFAULT 1,
-    tolov       VARCHAR(10) NOT NULL,
-    holat       VARCHAR(12) NOT NULL,
-    sana        DATE NOT NULL,
-    promokod    VARCHAR(10)         -- ko'pincha bo'sh (NULL)
+CREATE TABLE fakultet (
+    fakultet_id  SERIAL PRIMARY KEY,
+    nomi         VARCHAR(100) NOT NULL UNIQUE,
+    dekan        VARCHAR(60)
 );
+CREATE TABLE guruh (
+    guruh_id     SERIAL PRIMARY KEY,
+    nomi         VARCHAR(20) NOT NULL UNIQUE,
+    kurs         SMALLINT NOT NULL CHECK (kurs BETWEEN 1 AND 4),
+    fakultet_id  INT NOT NULL,
+    FOREIGN KEY (fakultet_id) REFERENCES fakultet (fakultet_id)
+);
+CREATE TABLE talaba (
+    talaba_id      SERIAL PRIMARY KEY,
+    familiya       VARCHAR(40) NOT NULL,
+    ism            VARCHAR(40) NOT NULL,
+    tugilgan_sana  DATE,
+    telefon        VARCHAR(13) UNIQUE,
+    guruh_id       INT NOT NULL,
+    FOREIGN KEY (guruh_id) REFERENCES guruh (guruh_id)
+);
+CREATE TABLE fan (
+    fan_id  SERIAL PRIMARY KEY,
+    nomi    VARCHAR(80) NOT NULL UNIQUE,
+    kredit  SMALLINT NOT NULL DEFAULT 6 CHECK (kredit BETWEEN 1 AND 10)
+);
+CREATE TABLE baho (
+    talaba_id  INT,
+    fan_id     INT,
+    ball       SMALLINT NOT NULL CHECK (ball BETWEEN 0 AND 100),
+    sana       DATE NOT NULL DEFAULT CURRENT_DATE,
+    PRIMARY KEY (talaba_id, fan_id),
+    FOREIGN KEY (talaba_id) REFERENCES talaba (talaba_id) ON DELETE CASCADE,
+    FOREIGN KEY (fan_id) REFERENCES fan (fan_id)
+);
+INSERT INTO fakultet (nomi, dekan) VALUES
+('Kompyuter injiniringi', 'Nazarov B.'), ('Iqtisodiyot', NULL), ('Energetika', 'Saidova M.');
+INSERT INTO guruh (nomi, kurs, fakultet_id) VALUES
+('KI-25', 1, 1), ('SI-25', 1, 1), ('IQ-24', 2, 2);
+INSERT INTO talaba (familiya, ism, tugilgan_sana, telefon, guruh_id) VALUES
+('Karimov', 'Aziz', '2006-03-15', '+998901112233', 1),
+('Rahimova', 'Dilnoza', '2005-11-02', '+998935554466', 1),
+('Toshmatov', 'Jasur', '2006-07-21', '+998977001122', 2),
+('Yusupova', 'Madina', '2004-01-30', NULL, 3),
+('G''ulomov', 'Sardor', '2006-09-09', '+998998887766', 2),
+('Qodirov', 'Bobur', '2005-06-12', '+998915550011', 1),
+('Ergasheva', 'Nodira', '2006-12-14', '+998901234567', 1),
+('Hamidov', 'Otabek', '2005-05-05', NULL, 3),
+('Nurmatova', 'Malika', '2006-02-28', '+998940001122', 2),
+('Abdullayev', 'Javohir', '2007-01-10', '+998996543210', 1),
+('Sobirova', 'Shahzoda', '2004-08-19', '+998977778899', 3),
+('Tolipov', 'Sardor', '2007-04-03', '+998903334455', 2);
+INSERT INTO fan (nomi, kredit) VALUES
+('Ma''lumotlar bazasi', 6), ('Kompyuter tarmoqlari', 5), ('Oliy matematika', 6);
+INSERT INTO baho VALUES
+(1, 1, 86, '2026-12-10'), (2, 1, 92, '2026-12-10'), (3, 1, 58, '2026-12-10'), (4, 1, 77, '2026-12-12'),
+(5, 1, 64, '2026-12-10'), (6, 1, 85, '2026-12-10'), (7, 1, 95, '2026-12-10'), (8, 1, 45, '2026-12-10'),
+(9, 1, 73, '2026-12-10'), (11, 1, 90, '2026-12-10'), (1, 2, 74, '2026-12-11'), (2, 2, 89, '2026-12-11'),
+(5, 2, 81, '2026-12-11'), (7, 2, 96, '2026-12-11'), (10, 2, 55, '2026-12-11'), (12, 2, 78, '2026-12-11'),
+(1, 3, 94, '2026-12-12'), (3, 3, 65, '2026-12-12'), (4, 3, 70, '2026-12-12'), (7, 3, 91, '2026-12-12'),
+(8, 3, 60, '2026-12-12'), (9, 3, 62, '2026-12-12'), (11, 3, 93, '2026-12-12'), (12, 3, 52, '2026-12-12');
+-- Messages: INSERT 0 24 (oxirgi buyruq)
 
-INSERT INTO buyurtma VALUES
-(1, 'Aziz K.', 'Toshkent', 'Redmi Note 13', 'Telefon', 2650000, 1, 'Click', 'yetkazildi', '2026-11-02', 'YANGI10'),
-(2, 'Jasur T.', 'Samarqand', 'Sariq devni minib', 'Kitob', 55000, 1, 'Naqd', 'yetkazildi', '2026-11-03', NULL),
-(3, 'Madina Y.', 'Farg''ona', 'Qishki kurtka', 'Kiyim', 690000, 1, 'Payme', 'yetkazildi', '2026-11-05', 'YANGI10'),
-(4, 'Dilnoza R.', 'Toshkent', 'Philips dazmol', 'Maishiy texnika', 500000, 1, 'Click', 'yetkazildi', '2026-11-07', NULL),
-(5, 'Bobur Q.', 'Namangan', 'Guruch Lazer 5 kg', 'Oziq-ovqat', 95000, 2, 'Naqd', 'yetkazildi', '2026-11-08', NULL),
-(6, 'Sardor B.', 'Toshkent', 'iPhone 15', 'Telefon', 11900000, 1, 'Payme', 'yetkazildi', '2026-11-11', 'SALE11'),
-(7, 'Nodira S.', 'Andijon', 'Nike krossovka', 'Kiyim', 1150000, 1, 'Click', 'yetkazildi', '2026-11-11', 'SALE11'),
-(8, 'Kamola H.', 'Buxoro', 'Artel muzlatkich', 'Maishiy texnika', 5900000, 1, 'Payme', 'yetkazildi', '2026-11-11', 'SALE11'),
-(9, 'Aziz K.', 'Toshkent', 'JBL quloqchin', 'Elektronika', 690000, 1, 'Click', 'bekor', '2026-11-11', 'SALE11'),
-(10, 'Shahzoda A.', 'Samarqand', 'Samsung Galaxy A15', 'Telefon', 2190000, 1, 'Payme', 'yetkazildi', '2026-11-11', 'SALE11'),
-(11, 'Otabek M.', 'Farg''ona', 'Atomic Habits', 'Kitob', 89000, 1, 'Naqd', 'yetkazildi', '2026-11-14', 'YANGI10'),
-(12, 'Malika N.', 'Andijon', 'Asal 1 kg', 'Oziq-ovqat', 140000, 1, 'Click', 'yetkazildi', '2026-11-17', 'YANGI10'),
-(13, 'Jasur T.', 'Samarqand', 'Lenovo noutbuk', 'Elektronika', 7400000, 1, 'Payme', 'yetkazildi', '2026-11-19', NULL),
-(14, 'Dilnoza R.', 'Toshkent', 'Paypoq (5 juft)', 'Kiyim', 45000, 2, 'Naqd', 'yetkazildi', '2026-11-21', NULL),
-(15, 'Javohir E.', 'Namangan', 'Redmi 13C', 'Telefon', 1450000, 1, 'Click', 'yetkazildi', '2026-11-24', NULL),
-(16, 'Madina Y.', 'Farg''ona', 'Samsung kir yuvish mashinasi', 'Maishiy texnika', 6200000, 1, 'Payme', 'yetkazildi', '2026-11-27', NULL),
-(17, 'Kamola H.', 'Buxoro', 'Alkimyogar', 'Kitob', 65000, 1, 'Naqd', 'yetkazildi', '2026-11-28', NULL),
-(18, 'Aziz K.', 'Toshkent', 'SQL asoslari', 'Kitob', 120000, 1, 'Click', 'yetkazildi', '2026-11-30', NULL),
-(19, 'Bobur Q.', 'Namangan', 'Artel isitgich', 'Maishiy texnika', 650000, 1, 'Payme', 'yetkazildi', '2026-12-01', NULL),
-(20, 'Sardor B.', 'Toshkent', 'Samsung Galaxy S24', 'Telefon', 9800000, 1, 'Click', 'bekor', '2026-12-02', NULL),
-(21, 'Nodira S.', 'Andijon', 'Sharf', 'Kiyim', 85000, 1, 'Naqd', 'yetkazildi', '2026-12-03', NULL),
-(22, 'Jasur T.', 'Samarqand', 'Logitech sichqoncha', 'Elektronika', 120000, 1, 'Click', 'yetkazildi', '2026-12-04', NULL),
-(23, 'Kamola H.', 'Buxoro', 'Choy 100 paket', 'Oziq-ovqat', 32000, 3, 'Naqd', 'yetkazildi', '2026-12-05', NULL),
-(24, 'Dilnoza R.', 'Toshkent', 'Ingliz tili grammatikasi', 'Kitob', 98000, 1, 'Payme', 'kutilmoqda', '2026-12-06', NULL),
-(25, 'Otabek M.', 'Farg''ona', 'Xiaomi powerbank', 'Elektronika', 260000, 1, 'Click', 'kutilmoqda', '2026-12-07', NULL),
-(26, 'Malika N.', 'Andijon', 'Samsung Galaxy A15', 'Telefon', 2190000, 1, 'Payme', 'kutilmoqda', '2026-12-08', NULL),
-(27, 'Javohir E.', 'Namangan', 'Bodom 500 g', 'Oziq-ovqat', 89000, 2, 'Naqd', 'bekor', '2026-12-09', NULL),
-(28, 'Aziz K.', 'Toshkent', 'Elektr choynak', 'Maishiy texnika', 189000, 1, 'Payme', 'kutilmoqda', '2026-12-10', NULL),
-(29, 'Shahzoda A.', 'Samarqand', 'Shapka', 'Kiyim', 79000, 1, 'Click', 'yetkazildi', '2026-12-11', NULL),
-(30, 'Madina Y.', 'Farg''ona', 'Qishki etik', 'Kiyim', 890000, 1, 'Payme', 'kutilmoqda', '2026-12-12', NULL);
--- Messages: INSERT 0 30
-
-
--- =====================================================================
--- 2-blok. SELECT va FROM: qaysi ustunlar? (sl. 6)
--- =====================================================================
-SELECT * FROM buyurtma;
--- 30 qator, 11 ustun
-
-SELECT mahsulot, narx, soni, narx * soni AS summa
-FROM buyurtma;
--- 30 qator; 5-qator: Guruch Lazer 5 kg | 95000 | 2 | 190000
---          23-qator: Choy 100 paket    | 32000 | 3 |  96000
-
--- Qaysi shaharlardan buyurtma kelgan? (takrorlarsiz)
-SELECT DISTINCT shahar
-FROM buyurtma;
--- 6 qator: Toshkent, Samarqand, Farg'ona, Andijon, Namangan, Buxoro (tartib boshqacha bo'lishi mumkin)
-
-
--- =====================================================================
--- 3-blok. WHERE: qaysi qatorlar? (sl. 7)
--- =====================================================================
-SELECT buyurtma_id, mijoz, mahsulot, narx
-FROM buyurtma
-WHERE shahar = 'Samarqand';
--- 5 qator: 2 Sariq devni minib · 10 Samsung Galaxy A15 · 13 Lenovo noutbuk · 22 Logitech sichqoncha · 29 Shapka
-
-SELECT buyurtma_id, mahsulot, narx, holat
-FROM buyurtma
-WHERE narx >= 5000000;
--- 5 qator: iPhone 15 11900000 · Artel muzlatkich 5900000 · Lenovo noutbuk 7400000
---          Samsung kir yuvish mashinasi 6200000 · Samsung Galaxy S24 9800000 (bekor)
-
--- 11.11 — chegirmalar kuni
-SELECT buyurtma_id, mijoz, mahsulot, promokod
-FROM buyurtma
-WHERE sana = '2026-11-11';
--- 5 qator (6–10), hammasida SALE11
+-- Tekshirish: har jadvalda nechta qator (sl. 2)
+SELECT (SELECT COUNT(*) FROM fakultet) AS fakultet, (SELECT COUNT(*) FROM guruh) AS guruh,
+       (SELECT COUNT(*) FROM talaba) AS talaba, (SELECT COUNT(*) FROM fan) AS fan,
+       (SELECT COUNT(*) FROM baho) AS baho;
+--   3 | 3 | 12 | 3 | 24
 
 
 -- =====================================================================
--- 4-blok. AND, OR, NOT (sl. 8)
+-- 2-blok. SELECT, AS, DISTINCT (sl. 7–9)
 -- =====================================================================
--- Toshkentdan, Click bilan to'langan
-SELECT buyurtma_id, mijoz, mahsulot, narx
-FROM buyurtma
-WHERE shahar = 'Toshkent' AND tolov = 'Click';
--- 5 qator: 1 Redmi Note 13 · 4 Philips dazmol · 9 JBL quloqchin · 18 SQL asoslari · 20 Samsung Galaxy S24
+-- Dekanatga ro'yxat: familiya, ism, telefon (sl. 7)
+SELECT familiya, ism, telefon
+FROM talaba;
+-- 12 qator:
+--   Karimov    | Aziz     | +998901112233
+--   Rahimova   | Dilnoza  | +998935554466
+--   Toshmatov  | Jasur    | +998977001122
+--   Yusupova   | Madina   | [null]
+--   …
 
--- Kitob yoki telefon
-SELECT buyurtma_id, mahsulot, kategoriya
-FROM buyurtma
-WHERE kategoriya = 'Kitob' OR kategoriya = 'Telefon';
--- 11 qator (6 telefon + 5 kitob)
+-- Hamma ustun (sl. 7)
+SELECT * FROM talaba;
+-- 12 qator:
+--   1  | Karimov    | Aziz     | 2006-03-15 | +998901112233 | 1
+--   2  | Rahimova   | Dilnoza  | 2005-11-02 | +998935554466 | 1
+--   3  | Toshmatov  | Jasur    | 2006-07-21 | +998977001122 | 2
+--   4  | Yusupova   | Madina   | 2004-01-30 | [null]        | 3
+--   …
 
--- Bekor qilinmaganlar: ikkala yozuv bir xil
-SELECT COUNT(*) FROM buyurtma WHERE NOT holat = 'bekor';
--- 27
-SELECT COUNT(*) FROM buyurtma WHERE holat <> 'bekor';
--- 27
+-- Har fan necha soat (1 kredit = 30 soat) (sl. 8)
+SELECT nomi, kredit,
+       kredit * 30 AS soat
+FROM fan;
+-- 3 qator:
+--   Ma'lumotlar bazasi   | 6 | 180
+--   Kompyuter tarmoqlari | 5 | 150
+--   Oliy matematika      | 6 | 180
 
--- Kuryer kechikdi: hali kutilmoqda va 8-dekabr yoki undan oldin berilgan
-SELECT buyurtma_id, mijoz, mahsulot, sana
-FROM buyurtma
-WHERE holat = 'kutilmoqda' AND sana <= '2026-12-08';
--- 3 qator: 24 Dilnoza R. · 25 Otabek M. · 26 Malika N.
+-- AS'siz — ustun nomi ?column? (sl. 8)
+SELECT nomi, kredit * 30 FROM fan;
+-- 3 qator:
+--   Ma'lumotlar bazasi   | 180
+--   Kompyuter tarmoqlari | 150
+--   Oliy matematika      | 180
+
+-- Imtihonlar qaysi kunlarda bo'lgan (sl. 9)
+SELECT DISTINCT sana
+FROM baho
+ORDER BY sana;
+-- 3 qator:
+--   2026-12-10
+--   2026-12-11
+--   2026-12-12
 
 
 -- =====================================================================
--- 5-blok. Qavs tuzog'i: Toshkent yoki Samarqanddan, 1 mln so'mdan qimmat (sl. 10–11)
--- So'rovnoma 1 dan KEYIN bajaring.
+-- 3-blok. WHERE: qaysi qatorlar? (sl. 11–14)
 -- =====================================================================
--- A) qavssiz: AND birinchi bajariladi → Toshkentning HAMMA buyurtmasi chiqadi
-SELECT buyurtma_id, shahar, mahsulot, narx
-FROM buyurtma
-WHERE shahar = 'Toshkent' OR shahar = 'Samarqand' AND narx > 1000000;
--- 11 qator: Toshkentning 9 tasi (45000 so'mlik paypoq ham!) + Samarqandning 2 tasi
+-- KI-25 guruhi ro'yxati (sl. 11)
+SELECT familiya, ism
+FROM talaba
+WHERE guruh_id = 1;
+-- 5 qator:
+--   Karimov    | Aziz
+--   Rahimova   | Dilnoza
+--   Qodirov    | Bobur
+--   Ergasheva  | Nodira
+--   Abdullayev | Javohir
 
--- C) to'g'risi — qavs bilan
-SELECT buyurtma_id, shahar, mahsulot, narx
-FROM buyurtma
-WHERE (shahar = 'Toshkent' OR shahar = 'Samarqand') AND narx > 1000000;
--- 5 qator: 1 Redmi Note 13 · 6 iPhone 15 · 10 Samsung Galaxy A15 · 13 Lenovo noutbuk · 20 Samsung Galaxy S24
+-- Qarzdorlar: 60 dan past ball (sl. 13)
+SELECT talaba_id, fan_id, ball
+FROM baho
+WHERE ball < 60;
+-- 4 qator:
+--   3  | 1 | 58
+--   8  | 1 | 45
+--   10 | 2 | 55
+--   12 | 3 | 52
 
--- B) bitta buyurtma bir vaqtda ikki shaharda bo'lolmaydi
-SELECT buyurtma_id, shahar, mahsulot, narx
-FROM buyurtma
-WHERE shahar = 'Toshkent' AND shahar = 'Samarqand' AND narx > 1000000;
+-- <= 60 bo'lsa — Hamidov (60) ham qo'shilib qoladi (sl. 13)
+SELECT talaba_id, fan_id, ball FROM baho WHERE ball <= 60;
+-- 5 qator:
+--   3  | 1 | 58
+--   8  | 1 | 45
+--   10 | 2 | 55
+--   8  | 3 | 60
+--   12 | 3 | 52
+
+-- Matn: familiyasi G'ulomov (apostrof — ikki marta) (sl. 14)
+SELECT familiya, ism, guruh_id
+FROM talaba
+WHERE familiya = 'G''ulomov';
+--   G'ulomov | Sardor | 2
+
+-- XATO · apostrof matnni yopib qo'ydi (sl. 14)
+SELECT * FROM talaba WHERE familiya = 'G'ulomov';
+-- ERROR: syntax error at or near "ulomov"
+
+-- XATO · qo'sh qo'shtirnoq — ustun nomi deb o'qiladi (sl. 14)
+SELECT * FROM talaba WHERE familiya = "Karimov";
+-- ERROR: column "Karimov" does not exist
+
+-- Sana: 2007-yilda va undan keyin tug'ilganlar (sl. 14)
+SELECT familiya, ism, tugilgan_sana
+FROM talaba
+WHERE tugilgan_sana >= '2007-01-01';
+-- 2 qator:
+--   Abdullayev | Javohir | 2007-01-10
+--   Tolipov    | Sardor  | 2007-04-03
+
+
+-- =====================================================================
+-- 4-blok. AND, OR, NOT (sl. 16–18)
+-- =====================================================================
+-- MB fanidan 5 baho (90 va undan yuqori) (sl. 16)
+SELECT talaba_id, ball
+FROM baho
+WHERE fan_id = 1 AND ball >= 90;
+-- 3 qator:
+--   2  | 92
+--   7  | 95
+--   11 | 90
+
+-- > 90 bo'lsa — Sobirova (aniq 90) tushib qoladi (sl. 16)
+SELECT talaba_id, ball FROM baho WHERE fan_id = 1 AND ball > 90;
+-- 2 qator:
+--   2 | 92
+--   7 | 95
+
+-- KI-25 va IQ-24 talabalari: o'zbekchada "va", SQL'da OR (sl. 18)
+SELECT familiya, ism, guruh_id
+FROM talaba
+WHERE guruh_id = 1 OR guruh_id = 3;
+-- 8 qator:
+--   Karimov    | Aziz     | 1
+--   Rahimova   | Dilnoza  | 1
+--   Yusupova   | Madina   | 3
+--   Qodirov    | Bobur    | 1
+--   …
+
+-- AND bilan — 0 qator: bitta talaba ikki guruhda o'qimaydi (sl. 18)
+SELECT familiya, ism, guruh_id
+FROM talaba
+WHERE guruh_id = 1 AND guruh_id = 3;
 -- 0 qator
 
--- Qisqasi: IN bilan
-SELECT buyurtma_id, shahar, mahsulot, narx
-FROM buyurtma
-WHERE shahar IN ('Toshkent', 'Samarqand') AND narx > 1000000;
--- 5 qator, C bilan bir xil
+-- IN — qisqasi (sl. 18)
+SELECT familiya, ism, guruh_id
+FROM talaba
+WHERE guruh_id IN (1, 3);
+-- 8 qator:
+--   Karimov    | Aziz     | 1
+--   Rahimova   | Dilnoza  | 1
+--   Yusupova   | Madina   | 3
+--   Qodirov    | Bobur    | 1
+--   …
+
+-- <> — "SI-25 dan boshqa hammasi" (sl. 18)
+SELECT familiya, ism, guruh_id
+FROM talaba
+WHERE guruh_id <> 2;
+-- 8 qator:
+--   Karimov    | Aziz     | 1
+--   Rahimova   | Dilnoza  | 1
+--   Yusupova   | Madina   | 3
+--   Qodirov    | Bobur    | 1
+--   …
+
+-- NOT — xuddi shu (sl. 18)
+SELECT familiya, ism, guruh_id FROM talaba WHERE NOT guruh_id = 2;
+-- 8 qator:
+--   Karimov    | Aziz     | 1
+--   Rahimova   | Dilnoza  | 1
+--   Yusupova   | Madina   | 3
+--   Qodirov    | Bobur    | 1
+--   …
 
 
 -- =====================================================================
--- 6-blok. IN, BETWEEN, LIKE (sl. 12–13)
+-- 5-blok. Qavs: AND OR'dan oldin bajariladi. So'rovnoma 1 dan KEYIN (sl. 20–21)
 -- =====================================================================
--- Vodiydan kelgan buyurtmalar
-SELECT buyurtma_id, mijoz, shahar, mahsulot
-FROM buyurtma
-WHERE shahar IN ('Andijon', 'Namangan', 'Farg''ona');
--- 13 qator
+-- A) qavssiz: AND birinchi bajariladi → MB'ning HAMMA bahosi chiqadi (sl. 20)
+SELECT talaba_id, fan_id, ball
+FROM baho
+WHERE fan_id = 1 OR fan_id = 2 AND ball < 60;
+-- 11 qator:
+--   1  | 1 | 86
+--   2  | 1 | 92
+--   3  | 1 | 58
+--   4  | 1 | 77
+--   …
 
--- 100 mingdan 500 minggacha — chegaralar ham kiradi
-SELECT buyurtma_id, mahsulot, narx
-FROM buyurtma
-WHERE narx BETWEEN 100000 AND 500000;
--- 6 qator: 4 Philips dazmol 500000 (chegara!) · 12 Asal 1 kg 140000 · 18 SQL asoslari 120000
---          22 Logitech sichqoncha 120000 · 25 Xiaomi powerbank 260000 · 28 Elektr choynak 189000
-
--- Noyabrdagi buyurtmalar soni
-SELECT COUNT(*)
-FROM buyurtma
-WHERE sana BETWEEN '2026-11-01' AND '2026-11-30';
--- 18
-
--- Samsung bilan boshlanadigan mahsulotlar
-SELECT buyurtma_id, mahsulot, kategoriya, narx
-FROM buyurtma
-WHERE mahsulot LIKE 'Samsung%';
--- 4 qator: Galaxy A15 (2 marta), Galaxy S24 va... kir yuvish mashinasi
-
--- Faqat Samsung telefonlari
-SELECT buyurtma_id, mahsulot, narx
-FROM buyurtma
-WHERE mahsulot LIKE 'Samsung%' AND kategoriya = 'Telefon';
--- 3 qator
-
--- Ichida Galaxy so'zi bor
-SELECT buyurtma_id, mahsulot
-FROM buyurtma
-WHERE mahsulot LIKE '%Galaxy%';
--- 3 qator
-
--- Kichik harf bilan: PostgreSQL'da LIKE katta-kichik harfni farqlaydi
-SELECT buyurtma_id, mahsulot
-FROM buyurtma
-WHERE mahsulot LIKE 'samsung%';
+-- B) 0 qator: bitta baho ham MB, ham KT bo'lolmaydi (sl. 20)
+SELECT talaba_id, fan_id, ball
+FROM baho
+WHERE fan_id = 1 AND fan_id = 2 AND ball < 60;
 -- 0 qator
 
--- ILIKE farqlamaydi (faqat PostgreSQL'da bor; MySQL'da oddiy LIKE ham farqlamaydi)
-SELECT buyurtma_id, mahsulot
-FROM buyurtma
-WHERE mahsulot ILIKE 'samsung%';
--- 4 qator
+-- C) to'g'risi — qavs bilan (sl. 20)
+SELECT talaba_id, fan_id, ball
+FROM baho
+WHERE (fan_id = 1 OR fan_id = 2) AND ball < 60;
+-- 3 qator:
+--   3  | 1 | 58
+--   8  | 1 | 45
+--   10 | 2 | 55
 
--- XATO · apostrof matnni yopib qo'ydi. To'g'risi: 'Farg''ona'
-SELECT * FROM buyurtma WHERE shahar = 'Farg'ona';
--- ERROR: syntax error at or near "ona"
+-- Yoki IN bilan — qavs kerak emas (sl. 20)
+SELECT talaba_id, fan_id, ball
+FROM baho
+WHERE fan_id IN (1, 2) AND ball < 60;
+-- 3 qator:
+--   3  | 1 | 58
+--   8  | 1 | 45
+--   10 | 2 | 55
+
+-- Yana bir misol, qavssiz: KI-25 ning hammasi chiqadi (sl. 21)
+SELECT familiya, guruh_id, tugilgan_sana
+FROM talaba
+WHERE guruh_id = 1 OR guruh_id = 2
+  AND tugilgan_sana >= '2007-01-01';
+-- 6 qator:
+--   Karimov    | 1 | 2006-03-15
+--   Rahimova   | 1 | 2005-11-02
+--   Qodirov    | 1 | 2005-06-12
+--   Ergasheva  | 1 | 2006-12-14
+--   Abdullayev | 1 | 2007-01-10
+--   Tolipov    | 2 | 2007-04-03
+
+-- Qavs bilan: 1-kursdan (KI-25, SI-25) 2007-yilda tug'ilganlar (sl. 21)
+SELECT familiya, guruh_id, tugilgan_sana
+FROM talaba
+WHERE (guruh_id = 1 OR guruh_id = 2)
+  AND tugilgan_sana >= '2007-01-01';
+-- 2 qator:
+--   Abdullayev | 1 | 2007-01-10
+--   Tolipov    | 2 | 2007-04-03
 
 
 -- =====================================================================
--- 7-blok. NULL — "noma'lum" (sl. 14–16)
+-- 6-blok. BETWEEN va LIKE (sl. 23–26)
 -- =====================================================================
--- So'rovnoma 2 dan KEYIN bajaring: = NULL hech qachon ishlamaydi
-SELECT * FROM buyurtma WHERE promokod = NULL;
--- 0 qator (xato ham bermaydi!)
+-- 4 baho: 70 dan 89 gacha (chegaralar ham kiradi) (sl. 23)
+SELECT talaba_id, fan_id, ball
+FROM baho
+WHERE ball BETWEEN 70 AND 89;
+-- 9 qator:
+--   1  | 1 | 86
+--   4  | 1 | 77
+--   6  | 1 | 85
+--   9  | 1 | 73
+--   …
 
-SELECT COUNT(*) FROM buyurtma WHERE promokod IS NULL;
--- 21
+-- 2006-yilda tug'ilganlar (sl. 23)
+SELECT familiya, ism, tugilgan_sana
+FROM talaba
+WHERE tugilgan_sana BETWEEN '2006-01-01' AND '2006-12-31';
+-- 5 qator:
+--   Karimov   | Aziz   | 2006-03-15
+--   Toshmatov | Jasur  | 2006-07-21
+--   G'ulomov  | Sardor | 2006-09-09
+--   Ergasheva | Nodira | 2006-12-14
+--   Nurmatova | Malika | 2006-02-28
 
-SELECT COUNT(*) FROM buyurtma WHERE promokod IS NOT NULL;
--- 9
+-- Familiyasi To bilan boshlanadi (sl. 25)
+SELECT familiya, ism FROM talaba WHERE familiya LIKE 'To%';
+-- 2 qator:
+--   Toshmatov | Jasur
+--   Tolipov   | Sardor
 
--- Ikki "bilmayman" tengmi? Baza buni ham bilmaydi
-SELECT NULL = NULL;
--- [null]   (taqqoslash ham NULL beradi; SELECT NULL IS NULL; esa — true)
+-- Ismi Sardor (sl. 25)
+SELECT familiya, ism FROM talaba WHERE ism = 'Sardor';
+-- 2 qator:
+--   G'ulomov | Sardor
+--   Tolipov  | Sardor
 
--- NULL tuzog'i: YANGI10 ishlatilmagan buyurtmalar. Kutamiz: 30 - 4 = 26
-SELECT buyurtma_id, mijoz, promokod
-FROM buyurtma
-WHERE promokod <> 'YANGI10';
--- 5 qator — faqat SALE11'lar. 21 ta promokodsiz buyurtma chiqmadi!
+-- Qidiruv: "Familiyasi To... edi, ismi Sardor" (sl. 25)
+SELECT talaba_id, familiya,
+       ism, guruh_id
+FROM talaba
+WHERE familiya LIKE 'To%'
+  AND ism = 'Sardor';
+--   12 | Tolipov | Sardor | 2
 
--- To'g'risi
-SELECT COUNT(*)
-FROM buyurtma
-WHERE promokod <> 'YANGI10' OR promokod IS NULL;
--- 26
+-- -ova bilan tugaydi (Ergasheva chiqmaydi — u -eva) (sl. 26)
+SELECT familiya FROM talaba WHERE familiya LIKE '%ova';
+-- 4 qator:
+--   Rahimova
+--   Yusupova
+--   Nurmatova
+--   Sobirova
+
+-- Ichida "mat" bor (sl. 26)
+SELECT familiya FROM talaba WHERE familiya LIKE '%mat%';
+-- 2 qator:
+--   Toshmatov
+--   Nurmatova
+
+-- Ikkinchi harfi o (_ — aynan bitta belgi) (sl. 26)
+SELECT familiya FROM talaba WHERE familiya LIKE '_o%';
+-- 4 qator:
+--   Toshmatov
+--   Qodirov
+--   Sobirova
+--   Tolipov
+
+-- Telefoni +99890 bilan boshlanadi (sl. 26)
+SELECT familiya, telefon FROM talaba WHERE telefon LIKE '+99890%';
+-- 3 qator:
+--   Karimov   | +998901112233
+--   Ergasheva | +998901234567
+--   Tolipov   | +998903334455
+
+-- Kichik harf bilan — 0 qator: PostgreSQL'da LIKE harfni farqlaydi (sl. 26)
+SELECT familiya FROM talaba WHERE familiya LIKE 'to%';
+-- 0 qator
+
+-- ILIKE farqlamaydi (sl. 26)
+SELECT familiya FROM talaba WHERE familiya ILIKE 'to%';
+-- 2 qator:
+--   Toshmatov
+--   Tolipov
 
 
 -- =====================================================================
--- 8-blok. ORDER BY va LIMIT (sl. 18)
+-- 7-blok. NULL — "noma'lum" (sl. 29–30)
 -- =====================================================================
--- Eng qimmat 3 ta yetkazilgan buyurtma
-SELECT buyurtma_id, mahsulot, narx
-FROM buyurtma
-WHERE holat = 'yetkazildi'
-ORDER BY narx DESC
+-- Telefoni yozilmagan talabalar (sl. 29)
+SELECT familiya, ism, guruh_id
+FROM talaba
+WHERE telefon IS NULL;
+-- 2 qator:
+--   Yusupova | Madina | 3
+--   Hamidov  | Otabek | 3
+
+-- So'rovnomadan KEYIN: = NULL hech qachon ishlamaydi (xato ham bermaydi) (sl. 29)
+SELECT * FROM talaba WHERE telefon = NULL;
+-- 0 qator
+
+-- Telefoni borlar (sl. 29)
+SELECT COUNT(*) FROM talaba WHERE telefon IS NOT NULL;
+--   10
+
+-- NULL tuzog'i: dekani Nazarov B. bo'lmagan fakultetlar. Kutamiz 2 ta — chiqadi 1 ta (sl. 30)
+SELECT nomi, dekan
+FROM fakultet
+WHERE dekan <> 'Nazarov B.';
+--   Energetika | Saidova M.
+
+-- To'g'risi (sl. 30)
+SELECT nomi, dekan
+FROM fakultet
+WHERE dekan <> 'Nazarov B.'
+   OR dekan IS NULL;
+-- 2 qator:
+--   Iqtisodiyot | [null]
+--   Energetika  | Saidova M.
+
+
+-- =====================================================================
+-- 8-blok. ORDER BY va LIMIT (sl. 32–35)
+-- =====================================================================
+-- KI-25 jurnali: alifbo tartibida (sl. 32)
+SELECT familiya, ism
+FROM talaba
+WHERE guruh_id = 1
+ORDER BY familiya;
+-- 5 qator:
+--   Abdullayev | Javohir
+--   Ergasheva  | Nodira
+--   Karimov    | Aziz
+--   Qodirov    | Bobur
+--   Rahimova   | Dilnoza
+
+-- Avval guruh, guruh ichida alifbo (sl. 32)
+SELECT guruh_id, familiya, ism FROM talaba ORDER BY guruh_id, familiya;
+-- 12 qator:
+--   1 | Abdullayev | Javohir
+--   1 | Ergasheva  | Nodira
+--   1 | Karimov    | Aziz
+--   1 | Qodirov    | Bobur
+--   …
+
+-- MB olimpiadasiga eng kuchli 3 talaba (sl. 34)
+SELECT talaba_id, ball
+FROM baho
+WHERE fan_id = 1
+ORDER BY ball DESC
 LIMIT 3;
--- 6 iPhone 15 11900000 · 13 Lenovo noutbuk 7400000 · 16 Samsung kir yuvish mashinasi 6200000
+-- 3 qator:
+--   7  | 95
+--   2  | 92
+--   11 | 90
 
--- Avval shahar (A–Z), shahar ichida — qimmatidan arzoniga
-SELECT shahar, mahsulot, narx
-FROM buyurtma
-ORDER BY shahar, narx DESC;
--- Andijon: Samsung Galaxy A15 2190000, Nike krossovka 1150000, Asal 1 kg 140000, Sharf 85000;
--- Buxoro: Artel muzlatkich 5900000, ...  (30 qator)
+-- Eng yosh talaba: sana qancha katta bo'lsa, talaba shuncha yosh → DESC (sl. 35)
+SELECT familiya, ism, tugilgan_sana
+FROM talaba
+ORDER BY tugilgan_sana DESC
+LIMIT 1;
+--   Tolipov | Sardor | 2007-04-03
 
-
--- =====================================================================
--- 9-blok. Agregat funksiyalar: 30 qator → 1 qator (sl. 20)
--- =====================================================================
-SELECT COUNT(*)          AS jami,
-       SUM(narx * soni)  AS savdo,
-       ROUND(AVG(narx))  AS ortacha_narx,
-       MIN(narx)         AS eng_arzon,
-       MAX(narx)         AS eng_qimmat
-FROM buyurtma;
--- 30 | 56104000 | 1860367 | 32000 | 11900000
--- ROUND'siz AVG: 1860366.666666666667
-
--- COUNT(*) hamma qatorni sanaydi, COUNT(ustun) — faqat NULL bo'lmaganini
-SELECT COUNT(*)               AS buyurtmalar,
-       COUNT(promokod)        AS promokodli,
-       COUNT(DISTINCT mijoz)  AS mijozlar,
-       COUNT(DISTINCT shahar) AS shaharlar
-FROM buyurtma;
--- 30 | 9 | 12 | 6
-
--- O'rtacha narx 1,86 mln. Nechta buyurtma 1 mln dan arzon?
-SELECT COUNT(*) FROM buyurtma WHERE narx < 1000000;
--- 20
+-- Eng katta talaba (sl. 35)
+SELECT familiya, ism, tugilgan_sana FROM talaba ORDER BY tugilgan_sana LIMIT 1;
+--   Yusupova | Madina | 2004-01-30
 
 
 -- =====================================================================
--- 10-blok. GROUP BY: uyumlarga ajratib sanash (sl. 21–23)
+-- 9-blok. Agregat funksiyalar: ko'p qator → 1 qator (sl. 37–38)
 -- =====================================================================
--- Click mi, Payme mi?
-SELECT tolov,
-       COUNT(*)          AS buyurtmalar,
-       SUM(narx * soni)  AS summa
-FROM buyurtma
-GROUP BY tolov
-ORDER BY summa DESC;
--- Payme | 11 | 38297000
--- Click | 11 | 16959000
--- Naqd  |  8 |   848000
+-- MB bo'yicha hisobot: 10 qator → 1 qator (sl. 37)
+SELECT COUNT(*)            AS baholar,
+       ROUND(AVG(ball), 1) AS ortacha,
+       MIN(ball)           AS eng_past,
+       MAX(ball)           AS eng_yuqori
+FROM baho
+WHERE fan_id = 1;
+--   10 | 76.5 | 45 | 95
 
--- Qaysi shahar ko'p buyurtma beradi? (teng bo'lsa — alifbo bo'yicha)
-SELECT shahar, COUNT(*) AS buyurtmalar
-FROM buyurtma
-GROUP BY shahar
-ORDER BY buyurtmalar DESC, shahar;
--- Toshkent 9 · Farg'ona 5 · Samarqand 5 · Andijon 4 · Namangan 4 · Buxoro 3
+-- ROUND'siz AVG (sl. 37)
+SELECT AVG(ball) FROM baho WHERE fan_id = 1;
+--   76.5000000000000000
 
--- Qaysi kategoriya ko'p pul keltirdi (faqat yetkazilganlar)?
-SELECT kategoriya, SUM(narx * soni) AS savdo
-FROM buyurtma
-WHERE holat = 'yetkazildi'
-GROUP BY kategoriya
-ORDER BY savdo DESC;
--- Telefon 18190000 · Maishiy texnika 13250000 · Elektronika 7520000
--- Kiyim 2094000 · Oziq-ovqat 426000 · Kitob 329000
+-- COUNT nimani sanaydi: hamma qator, NULL bo'lmagani, har xillari (sl. 38)
+SELECT COUNT(*) AS talabalar,
+  COUNT(telefon) AS telefoni_bor,
+  COUNT(DISTINCT guruh_id)
+    AS guruhlar
+FROM talaba;
+--   12 | 10 | 3
 
--- XATO · mahsulot GROUP BY'da ham, agregat ichida ham emas
-SELECT shahar, mahsulot, COUNT(*)
-FROM buyurtma
-GROUP BY shahar;
--- ERROR: column "buyurtma.mahsulot" must appear in the GROUP BY clause or be used in an aggregate function
+-- Uchala fanning jami krediti (sl. 38)
+SELECT SUM(kredit) AS jami_kredit FROM fan;
+--   17
 
 
 -- =====================================================================
--- 11-blok. HAVING: guruhlardan tanlash (sl. 24)
+-- 10-blok. GROUP BY: uyumlarga ajratib hisoblash (sl. 40–45)
 -- =====================================================================
--- Doimiy mijozlar (3 va undan ko'p buyurtma) — keshbek beramiz
-SELECT mijoz, COUNT(*) AS buyurtmalar
-FROM buyurtma
-GROUP BY mijoz
-HAVING COUNT(*) >= 3
-ORDER BY buyurtmalar DESC, mijoz;
--- Aziz K. 4 · Dilnoza R. 3 · Jasur T. 3 · Kamola H. 3 · Madina Y. 3
+-- Har guruhda nechta talaba (sl. 40)
+SELECT guruh_id, COUNT(*) AS talabalar
+FROM talaba
+GROUP BY guruh_id
+ORDER BY guruh_id;
+-- 3 qator:
+--   1 | 5
+--   2 | 4
+--   3 | 3
 
--- XATO · agregat WHERE'da ishlamaydi: WHERE guruhlashdan OLDIN bajariladi
-SELECT mijoz, COUNT(*)
-FROM buyurtma
-WHERE COUNT(*) >= 3
-GROUP BY mijoz;
+-- Qaysi fan eng qiyin: har fan bo'yicha o'rtacha ball (sl. 42)
+SELECT fan_id,
+       COUNT(*)            AS baholar,
+       ROUND(AVG(ball), 1) AS ortacha,
+       MIN(ball)           AS eng_past,
+       MAX(ball)           AS eng_yuqori
+FROM baho
+GROUP BY fan_id
+ORDER BY ortacha;
+-- 3 qator:
+--   3 | 8  | 73.4 | 52 | 94
+--   1 | 10 | 76.5 | 45 | 95
+--   2 | 6  | 78.8 | 55 | 96
+
+-- Talabalar reytingi: har kimning o'rtacha bali (sl. 44)
+SELECT talaba_id,
+       COUNT(*)            AS baholar,
+       ROUND(AVG(ball), 1) AS ortacha
+FROM baho
+GROUP BY talaba_id
+ORDER BY ortacha DESC;
+-- 12 qator:
+--   7  | 3 | 94.0
+--   11 | 2 | 91.5
+--   2  | 2 | 90.5
+--   6  | 1 | 85.0
+--   …
+
+-- XATO · familiya GROUP BY'da ham, agregat ichida ham emas (sl. 45)
+SELECT guruh_id, familiya, COUNT(*)
+FROM talaba
+GROUP BY guruh_id;
+-- ERROR: column "talaba.familiya" must appear in the GROUP BY clause or be used in an aggregate function
+
+
+-- =====================================================================
+-- 11-blok. HAVING: guruhlardan tanlash (sl. 48–50)
+-- =====================================================================
+-- A'lochilar: o'rtacha bali 90 va undan yuqori (sl. 48)
+SELECT talaba_id,
+       ROUND(AVG(ball), 1) AS ortacha
+FROM baho
+GROUP BY talaba_id
+HAVING AVG(ball) >= 90
+ORDER BY ortacha DESC;
+-- 3 qator:
+--   7  | 94.0
+--   11 | 91.5
+--   2  | 90.5
+
+-- Taqqoslash: WHERE — kamida bitta 90+ bahosi borlar (Karimov ham — Oliy matematikadan 94) (sl. 49)
+SELECT DISTINCT talaba_id
+FROM baho
+WHERE ball >= 90
+ORDER BY talaba_id;
+-- 4 qator:
+--   1
+--   2
+--   7
+--   11
+
+-- XATO · agregat WHERE'da ishlamaydi: WHERE guruhlashdan OLDIN bajariladi (sl. 49)
+SELECT talaba_id, AVG(ball)
+FROM baho
+WHERE AVG(ball) >= 90
+GROUP BY talaba_id;
 -- ERROR: aggregate functions are not allowed in WHERE
 
+-- Uchala imtihonni topshirganlar (sl. 50)
+SELECT talaba_id, COUNT(*) AS baholar
+FROM baho
+GROUP BY talaba_id
+HAVING COUNT(*) = 3
+ORDER BY talaba_id;
+-- 2 qator:
+--   1 | 3
+--   7 | 3
 
--- =====================================================================
--- 12-blok. Hammasi bitta so'rovda (sl. 26)
--- Savol: yetkazilgan buyurtmalar bo'yicha savdosi 5 mln so'mdan oshgan shaharlar, kattasidan.
--- Bajarilish tartibi: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT
--- =====================================================================
-SELECT shahar,
-       COUNT(*)          AS buyurtmalar,
-       SUM(narx * soni)  AS savdo
-FROM buyurtma
-WHERE holat = 'yetkazildi'
-GROUP BY shahar
-HAVING SUM(narx * soni) > 5000000
-ORDER BY savdo DESC;
--- Toshkent 5 15260000 · Samarqand 5 9844000 · Farg'ona 3 6979000 · Buxoro 3 6061000
-
--- XATO · WHERE bajarilayotganda "summa" degan nom hali yo'q (u SELECT'da beriladi)
-SELECT mahsulot, narx * soni AS summa
-FROM buyurtma
-WHERE summa > 1000000;
--- ERROR: column "summa" does not exist
-
--- To'g'risi: WHERE'da ifodaning o'zi. ORDER BY'da esa nom ishlaydi
-SELECT mahsulot, narx * soni AS summa
-FROM buyurtma
-WHERE narx * soni > 1000000
-ORDER BY summa DESC;
--- 10 qator, iPhone 15 dan Nike krossovka gacha
+-- 4 va undan ko'p talabasi bor guruhlar (sl. 50)
+SELECT guruh_id, COUNT(*) AS talabalar
+FROM talaba
+GROUP BY guruh_id
+HAVING COUNT(*) >= 4
+ORDER BY guruh_id;
+-- 2 qator:
+--   1 | 5
+--   2 | 4
 
 
 -- =====================================================================
--- L-blok. LeetCode masalalarining misol jadvallari (sl. 9, 17, 19, 27–28)
--- Darsdan OLDIN bir marta bajaring (shu karimov_dokon bazasida). Talabalar chatga yozgan
--- yechimni shu jadvallarda bajarib ko'rsatasiz. Shartlar: leetcode.com/problems/<nomi>/
+-- 12-blok. Hammasi bitta so'rovda. Bajarilish tartibi: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY (sl. 52)
 -- =====================================================================
--- 1757. Recyclable and Low Fat Products  (recyclable-and-low-fat-products)
-CREATE TABLE products (product_id INT PRIMARY KEY, low_fats CHAR(1), recyclable CHAR(1));
-INSERT INTO products VALUES (0, 'Y', 'N'), (1, 'Y', 'Y'), (2, 'N', 'Y'), (3, 'Y', 'Y'), (4, 'N', 'N');
+-- IT Park amaliyotiga: MB va KT bo'yicha o'rtachasi 85+ talabalar, kuchlisidan (sl. 52)
+SELECT talaba_id,
+       ROUND(AVG(ball), 1) AS ortacha
+FROM baho
+WHERE fan_id IN (1, 2)
+GROUP BY talaba_id
+HAVING AVG(ball) >= 85
+ORDER BY ortacha DESC;
+-- 4 qator:
+--   7  | 95.5
+--   2  | 90.5
+--   11 | 90.0
+--   6  | 85.0
 
--- 584. Find Customer Referee  (find-customer-referee)
-CREATE TABLE customer (id INT PRIMARY KEY, name VARCHAR(25), referee_id INT);
-INSERT INTO customer VALUES (1, 'Will', NULL), (2, 'Jane', NULL), (3, 'Alex', 2),
-                            (4, 'Bill', NULL), (5, 'Zack', 1), (6, 'Mark', 2);
+-- Oraliq qadam: WHERE'dan keyin nechta qator qoladi (sl. 52)
+SELECT COUNT(*) AS qatorlar, COUNT(DISTINCT talaba_id) AS talabalar
+FROM baho
+WHERE fan_id IN (1, 2);
+--   16 | 12
 
--- 620. Not Boring Movies  (not-boring-movies)
-CREATE TABLE cinema (id INT PRIMARY KEY, movie VARCHAR(255), description VARCHAR(255), rating NUMERIC(3,1));
-INSERT INTO cinema VALUES (1, 'War', 'great 3D', 8.9), (2, 'Science', 'fiction', 8.5),
-                          (3, 'irish', 'boring', 6.2), (4, 'Ice song', 'Fantacy', 8.6),
-                          (5, 'House card', 'Interesting', 9.1);
-
--- 1729. Find Followers Count  (find-followers-count)
-CREATE TABLE followers (user_id INT, follower_id INT, PRIMARY KEY (user_id, follower_id));
-INSERT INTO followers VALUES (0, 1), (1, 0), (2, 0), (2, 1);
-
--- 596. Classes With at Least 5 Students  (classes-more-than-5-students)
-CREATE TABLE courses (student VARCHAR(255), class VARCHAR(255), PRIMARY KEY (student, class));
-INSERT INTO courses VALUES ('A', 'Math'), ('B', 'English'), ('C', 'Math'), ('D', 'Biology'),
-                           ('E', 'Math'), ('F', 'Computer'), ('G', 'Math'), ('H', 'Math'), ('I', 'Math');
-
--- 2356. Number of Unique Subjects Taught by Each Teacher  (number-of-unique-subjects-taught-by-each-teacher)
-CREATE TABLE teacher (teacher_id INT, subject_id INT, dept_id INT, PRIMARY KEY (subject_id, dept_id));
-INSERT INTO teacher VALUES (1, 2, 3), (1, 2, 4), (1, 3, 3), (2, 1, 1), (2, 2, 1), (2, 3, 1), (2, 4, 1);
-
--- ----- Yechimlar (talabalar chatga yozganidan keyin) -----
--- 1757
-SELECT product_id
-FROM products
-WHERE low_fats = 'Y' AND recyclable = 'Y';
--- 1, 3
-
--- 584 · tuzoq: faqat Zack chiqadi
-SELECT name FROM customer WHERE referee_id <> 2;
--- Zack
-
--- 584 · to'g'risi
-SELECT name
-FROM customer
-WHERE referee_id <> 2 OR referee_id IS NULL;
--- Will, Jane, Bill, Zack
-
--- 620 · % — bo'linmaning qoldig'i: toq sonni 2 ga bo'lsak, qoldiq 1
-SELECT *
-FROM cinema
-WHERE id % 2 = 1 AND description <> 'boring'
-ORDER BY rating DESC;
--- 5 House card Interesting 9.1 · 1 War great 3D 8.9
-
--- 1729
-SELECT user_id, COUNT(follower_id) AS followers_count
-FROM followers
-GROUP BY user_id
-ORDER BY user_id;
--- (0, 1) · (1, 1) · (2, 2)
-
--- 596
-SELECT class
-FROM courses
-GROUP BY class
-HAVING COUNT(student) >= 5;
--- Math
-
--- 2356
-SELECT teacher_id, COUNT(DISTINCT subject_id) AS cnt
-FROM teacher
-GROUP BY teacher_id;
--- (1, 2) · (2, 4)
+-- XATO · HAVING'da SELECT'dagi nom (ortacha) hali yo'q (sl. 52)
+SELECT talaba_id, ROUND(AVG(ball), 1) AS ortacha
+FROM baho
+GROUP BY talaba_id
+HAVING ortacha >= 85;
+-- ERROR: column "ortacha" does not exist
 
 
 -- =====================================================================
 -- B reja: biror narsa chalkashib ketsa — o'chirib, 1-blokdan qaytadan
--- DROP TABLE IF EXISTS buyurtma;
--- LeetCode jadvallari: DROP TABLE IF EXISTS products, customer, cinema, followers, courses, teacher;
+-- DROP TABLE IF EXISTS baho, talaba, fan, guruh, fakultet;
 -- =====================================================================

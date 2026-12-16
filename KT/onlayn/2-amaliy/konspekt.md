@@ -1,33 +1,59 @@
-# KT 2-amaliy — IP manzillash, subnetting va router bilan ikki tarmoq
+# KT 2-amaliy, 2-versiya — IP manzil, mask va gateway: oddiydan murakkabga
 
-**Qachon:** shanba, 12.12.2026, 13:00–14:00 (Toshkent vaqti) · BBB: https://lms.fstu.uz/mod/bigbluebuttonbn/view.php?id=23369 (kurs 22)
+**Qachon:** chorshanba, 16.12.2026 (kurs 22). Jadvalda shu kuni 13:00 da 4-amaliy turibdi (BBB https://lms.fstu.uz/mod/bigbluebuttonbn/view.php?id=23371). Shu vaqtda o'tsangiz, 4-amaliy keyingi darsga suriladi.
 **Guruhlar:** D8-25 AX, D6-25 DI, D4-25 KI, D2-25 SI, D1-25 ATT, D1A-25 ATT, 2OTD2A-25 SI, 2OTD8A-25 AX, D4A-25 KI
-**Materiallar:** `slaydlar.pdf` (BBB'ga yuklanadi, 24 ta), `slaydlar.pptx` (tahrirlash uchun), `topshiriq.md`, `yoriqnoma.pdf` (dars paytida), `tayyorgarlik.md` (bugun kechqurun o'qish uchun).
-**Dasturdan:** A4 — manzillash prinsiplari, klassli manzillash, subnetting, VLSM.
+**Materiallar (shu papkada):**
+- `slaydlar.pdf` — 39 ta, BBB'ga yuklanadi;
+- `slaydlar.pptx` — tahrirlash uchun;
+- `yoriqnoma.pdf` — dars paytida yoningizda tursin; 2-betida topshiriq kaliti bor;
+- `topshiriq.md` — uy vazifasi;
+- `mask_animatsiya.html` — brauzerda ochiladi, ekranni ulashib ko'rsatasiz.
+
+Nazariya kerak bo'lsa: `../tayyorgarlik.md` (1-versiya uchun yozilgan; qaysi bo'limi qaysi slaydga mos kelishi pastda ko'rsatilgan).
+
+## 1-versiyadan farqi
+
+1-versiya ikkilik sanoqdan boshlangan (32 bit, 11000000, 2ⁿ − 2) edi va talabalar tushunmadi. Bu versiyada esa:
+- **Ikkilik sanoq umuman yo'q.** IP manzil — ko'cha va uy. Mask — trafaret: qaysi sonlar bir xil bo'lishi kerakligini ko'rsatadi. Oxirgi son uchun bitta qoida yetadi: **256 − son = quti hajmi**. Prefiks esa 128 + 64 + 32 + 16 kabi yig'indi orqali tushuntiriladi (/28 = 8 + 8 + 8 + 4).
+- **6 ta daraja.** 1 router va /24 dan boshlanib, VLSM bilan tugaydi. Har bir daraja oldingisining ustiga quriladi, sakrash yo'q.
+- **Har bir misol ikki slayddan iborat** (MB 3-amaliy 2-versiyasidagidek). A slaydda sxema va jadval bor, topilishi kerak bo'lgan joylar sariq rangda va **?** belgisi bilan. B slaydda xuddi shu narsa javoblari bilan, topilgan kataklar ham sariq.
+- **Darsni talabalarning o'z kompyuteridan boshlaysiz:** ular `ipconfig` buyrug'ini bajaradi. Mask va gateway — ular uyida har kuni ishlatadigan narsa.
+- **"Xatoni toping" slaydlari** (sl. 13–14, 36) — Packet Tracer'da eng ko'p uchraydigan to'rtta xato va VLSM xatosi.
+- Packet Tracer'da faqat **1-misol** quriladi. Uni siz kecha o'zingiz qurgansiz.
 
 Dars oxirida talaba uchta narsani qila olsin:
-1. Prefiksdan maskani va hostlar sonini topadi: /26 → 255.255.255.192 → 62 ta host.
-2. Tarmoqni teng va har xil (VLSM) qismlarga bo'ladi: har qismning tarmoq manzili, hostlar oralig'i va broadcast manzilini yozadi.
-3. Packet Tracer'da ikki tarmoqni router bilan ulaydi, kompyuterlarga gateway beradi va `ping`, `tracert` bilan tekshiradi.
+1. `ipconfig` dagi uch qatorni (IP, Subnet Mask, Default Gateway) o'qiy oladi. Ikki qurilma bitta tarmoqda yoki yo'qligini aniqlaydi.
+2. Router va 2–3 ta tarmoqdan iborat sxemaga IP, mask va gateway beradi, Packet Tracer'da `ping` bilan tekshiradi.
+3. Mask'dan quti hajmini topadi (256 − son), qutilarni yozadi, kompyuterlar soniga qarab mask tanlaydi.
 
-Darsning yuragi — sl. 9 dagi jadval (prefiks → maska → blok → hostlar). Hamma hisob shu jadvaldan qilinadi, kalkulyator kerak emas. Vaqt yetmasa klasslarni (sl. 6) qisqartiring, router namoyishini emas.
+Eng muhim joylar: 1-misol (sl. 8–9), gateway va xatolar (sl. 10–14), quti qoidasi (sl. 20–22), 5-misol (sl. 27–28), 6-misol (sl. 30–31).
 
-Diqqat: jadvalda shu soat 13:00 da kurs 35 (D7, D5, D3, rus) 2-ma'ruzasi ham turibdi — ikki dars ustma-ust. Qaysi birini ko'chirishni oldindan hal qiling.
+---
+
+## A va B slaydlar bilan qanday ishlanadi
+
+1. **A slayd.** Sarlavhani o'qing. Sxemaga ishora qiling: "Sariq va **?** — biz topadigan joylar." Pastdagi punktir ramkada "Qanday topamiz?" degan yo'l-yo'riq bor, uni ovoz chiqarib o'qing.
+2. **Kuting.** Chatga yozdiriladigan joylar rejada "chatga" deb belgilangan, har biriga 30–40 soniya bering. Qolganlarida 10 soniya jim turing, keyin B slaydga o'ting.
+3. **B slayd.** Sariq kataklarni bittalab o'qing va har birini *nega* shunday ekanini bitta gap bilan ayting (pastki ramkada yozilgan). Chatdagi birinchi to'g'ri javob egasini ismi bilan ayting.
+
+**Packet Tracer'ga bir marta o'tasiz:** sl. 11–12 (1-misol, taxminan 7 daqiqa). **Brauzerga bir marta o'tasiz:** sl. 22–23 (`mask_animatsiya.html`, 2 daqiqa). Qolgan hamma narsa slaydda.
 
 ---
 
 ## Bugun kechqurun (darsdan oldin)
 
-1. **Packet Tracer** o'rnatilmagan bo'lsa — avval o'rnating (`KT/onlayn/1-amaliy/konspekt.md`, 1-band).
-2. **Namoyishni bir marta o'zingiz bajaring** — quyidagi 1–4-qadamlar, taxminan 25 daqiqa. Tayyor faylni `namoyish_2-amaliy.pkt` deb saqlang. Darsda noldan qurasiz, biror narsa ishlamasa shu faylni ochasiz.
-3. **Sl. 9 dagi jadvalni qog'ozga ko'chirib**, oldingizga qo'ying. Chatdagi javoblarni shu bilan tekshirasiz.
-4. `tayyorgarlik.md` ni o'qing: ikkilik sanoq, maska, bo'lish va router — sodda tilda, talabalar beradigan savollar bilan.
+1. `slaydlar.pdf` ni bir marta varaqlab chiqing (20 daqiqa). Har bir A slaydda o'zingiz javob berib ko'ring, keyin B slaydda tekshiring. Bugun men bilan gaplashib o'tganimiz bilan bir xil: ko'cha va uy, trafaret, podyezd, quti, 128 + 64 + 32 + 16.
+2. **Packet Tracer:** 1-misolni yana bir marta quring (siz buni allaqachon qilgansiz) va `namoyish_2v.pkt` deb saqlang. Darsda uni noldan qurasiz; biror narsa ishlamay qolsa, shu faylni ochasiz.
+3. Saqlangan faylda PC1 ning **Default Gateway** maydonini o'chirib, `ping 192.168.2.10` bering. **Request timed out** chiqadi. Keyin gateway'ni qaytaring. Darsda shuni ataylab ko'rsatasiz (sl. 13, 1-holat).
+4. `mask_animatsiya.html` ni brauzerda oching va pastdagi "mask 248" hamda "mask 254" misollarini **Keyingi qadam** tugmasi bilan bosib chiqing.
+5. `yoriqnoma.pdf` ni chop eting yoki ikkinchi ekranda ochiq qoldiring.
 
 ## Darsdan 15 daqiqa oldin
 
-- BBB'ga kiring, `slaydlar.pdf` ni yuklang, yozib olishni yoqing.
-- Packet Tracer ochiq, ish maydoni bo'sh (File → New). Zaxira fayl qo'l ostida.
-- `yoriqnoma.pdf` ochiq yoki chop etilgan: 2-betda variantlar kaliti bor.
+- BBB'ga kiring, `slaydlar.pdf` ni yuklang (**2-versiyadagisini**). Yozib olishni yoqing.
+- Packet Tracer ochiq, ish maydoni bo'sh (File → New). Zaxira `namoyish_2v.pkt` qo'l ostida bo'lsin.
+- Brauzerda `mask_animatsiya.html` alohida tabda ochiq tursin.
+- So'rovnomalar uchun **Polling → A/B/C/D** shabloni kerak bo'ladi (4 marta).
 
 ---
 
@@ -35,126 +61,154 @@ Diqqat: jadvalda shu soat 13:00 da kurs 35 (D7, D5, D3, rus) 2-ma'ruzasi ham tur
 
 | Vaqt | Slayd | Nima qilinadi |
 |---|---|---|
-| 0–5 | 1–3 | Salom, reja. So'rovnoma: 1-amaliydagi tarmoqqa boshqa tarmoq kompyuteri |
-| 5–14 | 4–7 | IPv4 = 32 bit, ikkilik sanoq, maska va prefiks, klasslar. So'rovnoma 1 |
-| 14–27 | 8–12 | Tarmoq, hostlar, broadcast. Jadval. 4 ga bo'lish, VLSM. So'rovnoma 2 |
-| 27–45 | 13–20 | Packet Tracer: router bilan 2 tarmoq, gateway, ping, tracert. So'rovnoma 3 |
-| 45–53 | 21 | Mustaqil ish: har kim o'z variantini hisoblaydi, chatga yozadi |
-| 53–60 | 22–24 | Topshiriq, test savoli, xulosa |
+| 0–5 | 1–3 | Kirish. `ipconfig` (chatga), 6 ta daraja |
+| 5–11 | 4–7 | IP = ko'cha + uy, mask = trafaret, router/switch/gateway, so'rovnoma 1 |
+| 11–24 | 8–14 | 1-misol (chatga), paket yo'li, **Packet Tracer**, ping, xatoni toping |
+| 24–29 | 15–19 | 2-misol, 3-misol (chatga), "193 bo'ladimi?" |
+| 29–41 | 20–29 | 3-daraja: mask 248 (chatga), quti qoidasi, animatsiya, prefiks, so'rovnoma 2, 5-misol (chatga), /28 ga nechta kompyuter sig'adi |
+| 41–47 | 30–31 | 6-misol: o'zlari to'ldiradi (chatga, 5 daqiqa) |
+| 47–55 | 32–36 | Mask tanlash, so'rovnoma 3, 7-misol VLSM (chatga), VLSM xatosi |
+| 55–60 | 37–39 | Uy vazifasi, test savoli, xulosa |
 
-So'rovnoma javoblari: sl. 3 — **B**, sl. 7 — **C**, sl. 12 — **C**, sl. 20 — **B**, sl. 23 — **B**.
+So'rovnoma javoblari: sl. 7 — **B**, sl. 26 — **C**, sl. 33 — **B**, sl. 38 — **B**.
 
 ---
 
 ## 0–5 · Kirish (sl. 1–3)
 
-- "Kecha bitta switch'ga ulangan kompyuterlar bir-biri bilan gaplashdi. Bugun ikkita savolga javob beramiz: katta tarmoqni qanday qilib kichik bo'laklarga bo'lamiz va bir tarmoqdagi kompyuter boshqa tarmoqdagisiga qanday yetib boradi."
-- "Birinchi yarmida qog'oz-qalam bilan hisoblaymiz, ikkinchi yarmida Packet Tracer'da router qo'yamiz."
+- **sl. 1:** "Assalomu alaykum. 2-amaliyni qaytadan, boshqacha o'tamiz: ikkilik sanoqsiz, misollar bilan, eng oddiyidan boshlab. Dars yozib olinmoqda."
+- **sl. 2 (chatga):** "Kompyuteringizda Win + R bosing, `cmd` yozing, keyin `ipconfig`. **Subnet Mask** va **Default Gateway** qatorlarini chatga yozing." 1,5–2 daqiqa kuting.
+  - Ko'pchilikda `255.255.255.0` va `192.168.x.1` chiqadi: "Hammangizda deyarli bir xil — nega? Darsning oxirida javob berasiz."
+  - Telefondan kirganlar Wi-Fi sozlamalaridan qaraydi. Mobil internetda o'tirganlarda Wi-Fi bo'lmaydi; ular boshqalarnikiga qarab turishsin.
+  - "Bugun shu uch qatorning ma'nosini bilib olamiz."
+- **sl. 3:** "Olti zina. Har zinada avval savol: jadvalda **?** turgan joylarni o'zingiz topasiz. Keyingi slaydda — javob. Packet Tracer'da birinchi zinani quramiz."
 
-So'rovnoma (sl. 3): javob **B**. "To'g'ri — 192.168.2.5 boshqa tarmoqda, switch uni bog'lay olmaydi. Uni bog'laydigan qurilma — router. Darsning oxirida shuni quramiz."
+## 5–11 · Uchta tushuncha (sl. 4–7)
 
-## 5–14 · IPv4 va maska (sl. 4–7)
+- **sl. 4 — IP = ko'cha + uy:** "IP manzil — to'rtta son, har biri 0 dan 255 gacha. Uy manzili kabi o'qiladi: `192.168.1` — ko'cha, ya'ni tarmoq; `10` — uy, ya'ni qurilma. Pochtachi avval ko'chani topadi, keyin uyni. Kompyuter ham shunday ishlaydi."
+  Jadvalni o'qing: ".10 va .11 — bitta ko'cha, qo'shnilar. .10 va .250 — ham qo'shni. `192.168.2.10` — boshqa ko'cha, unga router orqali boriladi."
+- **sl. 5 — mask = trafaret:** "Mask IP manzilning ustiga qo'yiladigan trafaret. U hech qanday raqam tanlamaydi, faqat qoida beradi: **255** — bu son ikkala qurilmada bir xil bo'lsin; **0** — bu songa qaralmaydi."
+  Pastki qatorni ko'rsating: "Bitta tarmoqda 256 ta manzil bor. Birinchisi (.0) — tarmoqning nomi, oxirgisi (.255) — hammaga xabar (broadcast). Bu ikkalasi qurilmaga berilmaydi. Qurilmalarga .1 dan .254 gacha qoladi."
+- **sl. 6 — router, switch, gateway:** "Switch bitta tarmoq ichida ishlaydi, unga IP kerak emas. Router tarmoqlarni bir-biriga ulaydi, uning har bir porti alohida tarmoq. **Gateway** — routerning kompyuter bilan bitta tarmoqdagi porti, ya'ni mahalladan chiqish darvozasi."
+- **sl. 7 — so'rovnoma 1:** javob **B**. "Birinchi uch son bir xil: 192.168.1. C javobda birinchi son 193 — boshqa ko'cha."
 
-- **sl. 4 — 32 bit:** "IP manzil — to'rtta son. Kompyuter uchun esa bu 32 ta nol va bir. Har bir son — 8 bit, shuning uchun 0 dan 255 gacha."
-  Ikkilikni sekin ko'rsating: 8 ta katak 128, 64, 32, 16, 8, 4, 2, 1. "Bir turgan kataklarni qo'shamiz: 10101000 = 128 + 32 + 8 = 168."
-  Chatga savol: "11100000 nechaga teng?" (javob: 128 + 64 + 32 = 224 — maskalarda uchraydi). Keyin: "200 ni ikkilikda yozing" (javob: 11001000 = 128 + 64 + 8).
-- **sl. 5 — maska va prefiks:** "Maska manzilning qaysi qismi tarmoq, qaysi qismi kompyuter ekanini ko'rsatadi. Maskadagi birlar — tarmoq qismi. 255.255.255.0 da 24 ta bir bor, shuning uchun qisqacha /24 deb yoziladi. /26 — 26 ta bir: 255.255.255.192."
-  Pastdagi qator: maskaning oxirgi soni faqat shulardan biri bo'ladi: 0, 128, 192, 224, 240, 248, 252, 255.
-- **sl. 6 — klasslar:** tez o'ting. "Ilgari tarmoq hajmi birinchi songa qarab qat'iy edi: A, B, C klasslar. Hozir prefiks ishlatiladi, lekin testda klasslar so'raladi." Xususiy manzillarni alohida ayting: 10.x, 172.16–31.x, 192.168.x — "uy va ofis ichida, Internetda yo'q".
-- So'rovnoma 1 (sl. 7): javob **C** (/26).
+## 11–24 · 1-daraja: 1-misol va Packet Tracer (sl. 8–14)
 
-## 14–27 · Tarmoqni bo'lish (sl. 8–12)
+- **sl. 8 (chatga):** "Router bor, uning ikkita porti ikki tarmoqqa qaragan. PC1 va PC2 ga IP va gateway topamiz." Ramkani o'qing. Kuting.
+- **sl. 9:** sariq kataklarni o'qing. "Routerning jadvaldagi IP'si kompyuterning gateway'iga yoziladi: PC1 → 192.168.1.1, PC2 → 192.168.2.1. Bitta tarmoqning kompyuterlari bitta gateway'ga ega."
+- **sl. 10 — paket yo'li:** to'rt qadamni raqamlarga ishora qilib aytib bering. "Kompyuter avval solishtiradi: qabul qiluvchi mening tarmog'imdami? Yo'q — demak paketni gateway'ga beradi. Ha bo'lganda routerga umuman bormasdi."
+- **sl. 11 — Packet Tracer.** Ekranni ulashing va noldan quring:
+  1. Routers → **2911**, Switches → **2960** × 2, End Devices → **PC** × 2.
+  2. Copper Straight-Through: Router G0/0 → SW1 G0/1, Router G0/1 → SW2 G0/1, PC1 → SW1 Fa0/1, PC2 → SW2 Fa0/1. "Router tomonidagi uchlar qizil — portlar o'chiq keladi. Ularni biz yoqamiz."
+  3. Router → CLI → savol chiqsa `no` → slayddagi buyruqlar. "`no shutdown` — 'o'chirma', ya'ni portni yoq."
+  4. PC1 → Desktop → IP Configuration: `192.168.1.10`, mask, **Gateway'ni hozircha bo'sh qoldiring** (ataylab). PC2: `192.168.2.10`, `255.255.255.0`, `192.168.2.1`.
+  Har qadamdan keyin: "Kim bajardi — chatga +." 20–30 soniya kuting, ko'p kutmang.
+- **sl. 12 — ping:** PC1 → Command Prompt:
+  1. `ping 192.168.1.1` — Reply (o'z gateway'i).
+  2. `ping 192.168.2.10` — **Request timed out**. Chatga: "Nega? Kabel bor, IP bor." Javob: "Gateway yo'q — kompyuter boshqa tarmoqqa qaysi eshikdan chiqishni bilmaydi."
+  3. PC1 ga Gateway `192.168.1.1` yozing → yana `ping 192.168.2.10` → birinchi qator timeout bo'lishi mumkin, keyin **Reply … TTL=127**. "TTL=127 — paket bitta routerdan o'tdi."
+- **sl. 13 (chatga):** "To'rtta talaba yordam so'radi — ping o'tmayapti. Har birida nima xato?" Bir daqiqa. 1-holatni hozirgina ko'rdik.
+- **sl. 14:** javoblarni o'qing. 4-holat: "255.255.0.0 da faqat birinchi ikki son tarmoq bo'ladi, ya'ni 192.168. Demak 192.168.1.1 va 192.168.2.1 bitta tarmoq bo'lib qoldi. Router esa ikkala portiga bitta tarmoqni bermaydi."
 
-- **sl. 8 — uch xil manzil:** "Har tarmoqda birinchi manzil — tarmoqning nomi, oxirgisi — broadcast, ya'ni 'hammaga'. Ikkalasini kompyuterga berib bo'lmaydi. Orasidagilar — kompyuterlar uchun." Formula: hostlar = 2ⁿ − 2, n = 32 − prefiks. /24: 2⁸ − 2 = 254.
-- **sl. 9 — jadval:** "Shu jadvalni daftaringizga yozib oling — bugungi va topshiriqdagi hamma hisob shundan." Blok = 256 − maskaning oxirgi soni.
-- **sl. 10 — 4 ga bo'lish:** 192.168.10.0/24 ni 4 ga bo'lamiz. "4 ta qism — har biri 256 / 4 = 64 ta manzil. Jadvalda 64 — /26." Keyin qatorlarni birga to'ldiring: 0, 64, 128, 192 — har biri oldingisidan 64 ga katta. Broadcast — keyingi qismning boshidan bitta kam.
-  Pastdagi savol: "192.168.10.100 qaysi qismda?" — "100 soni 64 va 128 orasida, demak 2-qism: tarmoq .64, broadcast .127." Bu yakuniy testda ko'p uchraydigan savol.
-- **sl. 11 — VLSM:** "Hayotda bo'limlar har xil: birida 50 kishi, birida 10. Hammasiga 64 tadan bersak, isrof bo'ladi. VLSM — har bo'limga o'ziga yetadigan blok." Uch qoida: kattasidan boshlang · jadvaldan blok tanlang (kompyuterlar + 1 router sig'sin) · ketma-ket bering.
-  Misolni birga yeching: 50 → 64 (/26) → .0–.63; 25 → 32 (/27) → .64–.95; 10 → 16 (/28) → .96–.111. "Qolgani — kelajak uchun zaxira."
-- So'rovnoma 2 (sl. 12): javob **C** (/27: 30 ta host, 25 + 1 sig'adi; /28 da 14 ta — yetmaydi).
+## 24–29 · 2-daraja (sl. 15–19)
 
-## 27–45 · Packet Tracer: router bilan ikki tarmoq (sl. 13–20)
+- **sl. 15–16:** "Har switch'da ikkitadan kompyuter." Javob: "Bitta tarmoqdagilarda faqat oxirgi son farq qiladi, gateway esa bir xil. PC1 → PC2: routerga bormaydi, faqat SW1 orqali. PC1 → PC4: router orqali."
+- **sl. 17 (chatga) – 18:** "Routerning uchinchi porti — G0/2." Javobdan keyin: "PC4 ni SW3 ga ulasak? — 192.168.3.11, gateway 192.168.3.1." Agar so'rashsa: 2911 routerda uchta Gigabit port bor (G0/0, G0/1, G0/2).
+- **sl. 19 — 193.168:** "Packet Tracer'da istalgan son ishlaydi: mask faqat solishtiradi. Haqiqiy tarmoqda esa faqat uchta oraliqdan foydalaniladi: 10.x, 172.16–31.x, 192.168.x. Ular xususiy manzillar: uyda, ofisda, universitetda. ipconfig'dagi 192.168.1.105 ham xususiy manzil."
 
-- **sl. 13 — router:** "Kompyuter paket jo'natishdan oldin tekshiradi: qabul qiluvchi o'z tarmog'imdami? Ha bo'lsa — switch orqali to'g'ridan-to'g'ri. Yo'q bo'lsa — paketni routerga beradi. Routerning manzili kompyuterda **Default Gateway** deb yoziladi. Mahalladan chiqish darvozasi."
-- **sl. 14 — topologiya:** 192.168.10.0/24 ning birinchi ikki qismi: chapda .0/26, o'ngda .64/26. Router har tarmoqda birinchi host manzilini oladi: .1 va .65.
+## 29–41 · 3-daraja: boshqa mask (sl. 20–29)
 
-Ekranni ulashing. Har qadamdan keyin: "Kim bajardi — chatga '+'." 20–30 soniya kuting.
+Darsning eng qiyin joyi. Shoshmang, xuddi bugun biz gaplashgandek ketma-ket olib boring.
 
-**1-qadam. Qurilmalar va kabellar** (sl. 15)
-1. Network Devices → Routers → **2911** → ish maydoniga (o'rtaga). Nomi Router0.
-2. Switches → **2960** → ikkita: Switch0 chapda, Switch1 o'ngda.
-3. End Devices → **PC** → 4 ta: PC0, PC1 chapda, PC2, PC3 o'ngda.
-4. Connections → **Copper Straight-Through**:
-   - Router0 **GigabitEthernet0/0** → Switch0 **GigabitEthernet0/1**;
-   - Router0 **GigabitEthernet0/1** → Switch1 **GigabitEthernet0/1**;
-   - PC0 → Switch0 Fa0/1, PC1 → Switch0 Fa0/2, PC2 → Switch1 Fa0/1, PC3 → Switch1 Fa0/2.
-5. Router tomonidagi uchlar **qizil** qoladi.
+- **sl. 20 (chatga):** "IP manzillar o'sha-o'sha, faqat mask 255.255.255.**248**. PC1 o'z gateway'iga yeta oladimi? Ha yoki yo'q?" Javobni aytmang.
+- **sl. 21 — qoida:** "Oxirgi son 0 dan 255 gacha. Buni 256 xonadonli uy deb tasavvur qiling. Mask aytadi: har podyezdda nechta xonadon bor. Hisoblash oson: **256 − mask'ning oxirgi soni**. 248 bo'lsa — 8. Xonadonlar 0 dan boshlab sakkiztadan podyezdlarga bo'linadi: 0–7, 8–15, 16–23… Bir podyezddagilar qo'shni, ya'ni bitta tarmoqda. Boshqa podyezdga faqat router orqali o'tiladi."
+- **sl. 22 — javob:** "Router .1 — 1-qutida, PC1 .10 — 2-qutida. Ular qo'shni emas, PC1 o'z gateway'iga yeta olmaydi. Tuzatish — PC1 ga 1-qutidan manzil berish (.2 … .6)."
+  Chatga: ".5? .8? .7?" (javoblar slayd izohida: .5 — ha; .8 — yo'q; .7 — broadcast).
+- **Brauzer (2 daqiqa):** `mask_animatsiya.html` ni ulashing, pastdan "mask 248, ping o'tmagan" misolini tanlang → **Keyingi qadam** bilan bosib boring: IP → mask tushadi → ustunlar bittalab solishtiriladi → oxirgi son qutilarga bo'linadi → xulosa. Keyin "mask 248, .5" misolini ko'rsating — u yerda ping o'tadi.
+- **sl. 23:** "Mask raqam tanlamaydi: 193 bilan ham ishlaydi. IP — 'men qayerdaman', mask — 'qo'shnimni qanday aniqlayman'." 254 da qutilar ikkitadan bo'ladi: [0 1] [2 3] …
+- **sl. 24:** "Mask'ning oxirgi soni faqat shu to'qqiz sondan biri bo'ladi. Har qadamda quti 2 marta kattalashadi. Qurilmalarga quti − 2 qoladi, router ham shulardan bittasini oladi."
+- **sl. 25 — prefiks:** "/28 — mask'ning qisqa yozilishi. Har bir 255 — 8. 240 ni 128, 64, 32, 16 … qatoridan yig'amiz: 128 + 64 + 32 + 16 — to'rtta son. Demak 8 + 8 + 8 + 4 = /28." (Agar kimdir "aslida bu bitlar-ku" desa: "Ha, 240 ikkilikda 11110000 — to'rtta bir. Sanash usuli ham xuddi shu javobni beradi.")
+- **sl. 26 — so'rovnoma 2:** javob **C** (/29): 128 + 64 + 32 + 16 + 8 — beshta son.
+- **sl. 27 (chatga):** "Mask 240. Quti necha? 1-quti qayerdan qayergacha, 2-quti-chi?" Javob: 16; 0…15 va 16…31.
+- **sl. 28:** "Hammasida 192.168.1 — lekin tarmoq ikkita! Ularni to'rtinchi son ajratadi. G0/1 — 2-qutining birinchi bo'sh manzili: .17 (.16 — tarmoq nomi)."
+- **sl. 29 (chatga):** "16 − 2 − 1 = 13 ta kompyuter." "14-kompyuterga .15 bersak?" — broadcast, berilmaydi. ".32?" — 3-quti, boshqa tarmoq.
 
-Aytiladi: "Qizil — xato emas. Switch portlari o'zi yonadi, router portlari esa o'chiq holda keladi. Routerni biz o'zimiz yoqamiz."
+## 41–47 · 4-daraja: o'zlari to'ldiradi (sl. 30–31)
 
-**2-qadam. Router interfeyslari** (sl. 16)
-1. Router0 → **Config** → chapda INTERFACE → **GigabitEthernet0/0**.
-2. **Port Status: On** ga belgi qo'ying.
-3. IPv4 Address: `192.168.10.1`. Subnet Mask katagini bosing — `255.255.255.0` chiqadi, uni o'chirib `255.255.255.192` yozing.
-4. Pastdagi **Equivalent IOS Commands** oynasini ko'rsating: "Biz bosgan narsalarni router o'z tilida yozib boryapti. 3-amaliyda shu buyruqlarni o'zimiz yozamiz."
-5. **GigabitEthernet0/1**: On, `192.168.10.65`, `255.255.255.192`.
-6. Uchlar yashil bo'ladi (switch tomoni avval to'q sariq — Fast Forward Time).
+- **sl. 30 (chatga, 5 daqiqa):** "Endi butun jadval sizda. Mask 224. Router — qutining birinchi bo'sh manzili, PC — qutining oxirgi bo'sh manzili." Chatda birinchi bo'lib 256 − 224 = 32 ni yozganni ismi bilan ayting.
+  Chatga yozganlarni yo'riqnomadagi kalit bilan solishtiring. Xato bo'lsa, ovoz chiqarib birga tuzating: "Quti necha? Birinchi quti qayerda tugaydi? Keyingisi qayerdan boshlanadi?"
+- **sl. 31:** "Qutilar: 0–31, 32–63, 64–95. Har birining birinchisi — tarmoq nomi, oxirgisi — broadcast. Router .1, .33, .65; PC .30, .62, .94. To'rtinchi quti zaxirada qoladi."
 
-**3-qadam. Kompyuterlar** (sl. 17)
-1. PC0 → Desktop → IP Configuration → Static: `192.168.10.2`, maska `255.255.255.192` (qo'lda!). **Default Gateway'ni hozircha bo'sh qoldiring** — bu ataylab.
-2. PC2: `192.168.10.66`, `255.255.255.192`, Gateway `192.168.10.65`.
-3. PC1 (`.3`, gateway `.1`) va PC3 (`.67`, gateway `.65`) — vaqt bo'lsa to'ldiring, bo'lmasa "o'zingiz to'ldirasiz" deng.
+## 47–55 · 5–6-daraja (sl. 32–36)
 
-Aytiladi: "Packet Tracer maskani eski klass qoidasi bilan qo'yadi: 192 bilan boshlansa — /24. Biz esa bo'ldik, bizda /26. Shuning uchun har safar o'zingiz yozasiz."
+- **sl. 32:** "Endi teskari savol: kompyuterlar soni berilgan, mask'ni topamiz. Kerak = kompyuterlar + 3: router, tarmoq nomi va broadcast. Shuning uchun eng kichik mos qutini olamiz." Tuzoqqa ishora qiling: "6 ta kompyuter: 6 + 3 = 9, 8 lik quti yetmaydi."
+- **sl. 33 — so'rovnoma 3:** javob **B** (/27). "A ni belgilaganlar: 14 ta joy bor, lekin router-chi? 14 + 3 = 17 > 16."
+- **sl. 34 (chatga):** "Fakultet binosi: kompyuter sinfi 50, kafedra 25, dekanat 10. Uch qoida pastda." Avval faqat "Quti" ustunini so'rang (64, 32, 16), keyin tarmoq manzillarini.
+- **sl. 35:** "Sinf .0 – .63, kafedra .64 – .95, dekanat .96 – .111. Routerning portlari: .1, .65, .97. Yarmi bo'sh qoldi — kelajak uchun zaxira."
+- **sl. 36 — xatoni toping:** "Bir talaba kichigidan boshladi. Dekanat .0/28, kafedra .16/27. Router xato berdi. Nega?" Javob: "/27 qutilari faqat 0, 32, 64… dan boshlanadi. .17 [0…31] qutisiga tushadi, u yerda esa dekanat bor. Kattasidan boshlasangiz, bu xato hech qachon chiqmaydi."
 
-**4-qadam. Tekshirish** (sl. 18)
-1. PC0 → Command Prompt → `ping 192.168.10.3` (o'z tarmog'idagi PC1) — javob bor.
-2. `ping 192.168.10.66` (PC2) — **Request timed out**. Chatga so'rang: "Nega? Kabel ham, IP ham bor." Javob: gateway yo'q, kompyuter boshqa tarmoqqa qaysi eshikdan chiqishni bilmaydi.
-3. PC0 → IP Configuration → Default Gateway: `192.168.10.1`.
-4. Yana `ping 192.168.10.66` — birinchi qator timeout bo'lishi mumkin (ARP), keyin `Reply ... TTL=127`. "Kecha TTL=128 edi, bugun 127 — paket bitta routerdan o'tdi va router 1 ni ayirdi."
-5. `tracert 192.168.10.66` — 1-qator `192.168.10.1` (router), 2-qator `192.168.10.66`. "Paketning yo'li: avval darvoza, keyin manzil."
+## 55–60 · Topshiriq va xulosa (sl. 37–39)
 
-**Router nimani biladi** (sl. 19)
-1. Router0 → **CLI**. "Would you like to enter the initial configuration dialog? [yes/no]" chiqsa — `no`, Enter.
-2. `enable` → `show ip interface brief`: G0/0 va G0/1 da IP bor, `up up`. G0/2 — `administratively down` (ishlatmadik).
-3. `show ip route`: ikki **C** qatori — `192.168.10.0/26` va `192.168.10.64/26`, "directly connected". "Router o'ziga ulangan tarmoqlarni o'zi biladi, biz hech narsa o'rgatmadik. Uzoqdagi tarmoqlarni o'rgatish — 5-amaliyda."
-
-So'rovnoma 3 (sl. 20): javob **B** (gateway).
-
-Vaqt ortsa — Simulation: PC0 dan PC2 ga Add Simple PDU. Router yonidagi konvertni ochib ko'rsating: Layer 3 da IP manzillar o'sha-o'sha, Layer 2 da MAC manzillar yangilangan. "Xat (IP) o'zgarmaydi, lekin har mahallada uni yangi pochtachi (MAC) olib boradi."
-
-## 45–53 · Mustaqil ish (sl. 21)
-
-- Realtime rejimiga qayting, ekran ulashishni to'xtating.
-- "N — jurnaldagi raqamingiz, tarmog'ingiz 192.168.N.0/24. Kompyuterlar soni — N ning oxirgi raqami bo'yicha jadvaldan. 5 daqiqada uch LAN'ning prefiksi va tarmoq manzilini chatga yozing."
-- Namuna: "N = 17: A — 192.168.17.0/25, B — 192.168.17.128/27, C — 192.168.17.160/28".
-- Javoblarni `yoriqnoma.pdf` 2-betidagi kalit bilan tekshiring. Xato bo'lsa, ovoz chiqarib birga tuzating: "Nechta kompyuter? Jadvalda qaysi blokka sig'adi? Oldingi blok qayerda tugadi?"
-- Vaqt qolsa 1 talabaga taqdimotchi huquqini bering — Packet Tracer'da router qo'yishni boshlasin.
-
-## 53–60 · Topshiriq va xulosa (sl. 22–24)
-
-- sl. 22: hisob jadvali + .pkt + 3 skrinshot. Muddat: dushanba, 14.12, 23:59. "Maska va gateway'ni tekshiring — ko'p xato shu ikkisida."
-- Test savoli (sl. 23): javob **B** (62).
-- sl. 24: uchta xulosa, keyingi dars: seshanba, 15.12, 15:20 — 3-amaliy (switch va router CLI, parollar, SSH).
+- **sl. 37:** "Uy vazifasi uch qismdan iborat — har biri bugungi darajalardan biri: 1-qism — Packet Tracer'da xuddi 1-misol, manzillar 10.N; 2-qism — variant bo'yicha mask; 3-qism — faqat jadval. Muddat — dushanba, 21-dekabr." (Kerak bo'lsa muddatni o'zgartiring: `topshiriq.md` va sl. 37.)
+- **sl. 38 — test savoli:** javob **B** (30 = 32 − 2).
+- **sl. 39:** to'rt qoidani o'qing. "ipconfig'ni yana bir marta oching: 255.255.255.0 — 256 lik bitta quti, gateway — uyingizdagi Wi-Fi router. Endi uchala qatorni o'qiy olasiz."
 - Yozib olishni to'xtating.
 
 ---
+
+## Vaqt yetmasa
+
+Qisqartiriladigan slaydlar (har biri ~1 daqiqa): sl. 13–14 (faqat 1-holat), 19, 24, 29, 36. Animatsiyani ham o'tkazib yuborsa bo'ladi.
+Qoldirilishi shart: sl. 2, 4–6, 8–12, 20–22, 25, 27–28, 30–32, 34–35, 37.
+
+**30 daqiqalik variant:** sl. 2 → 4–6 → 8–9 → 11–12 → 20–22 → 25 → 27–28 → 30–31 → 32 → 37.
 
 ## Tipik xatolar va tuzatish
 
 | Talaba aytadi | Sabab | Nima qilish kerak |
 |---|---|---|
-| "Router porti qizil" | Port o'chiq | Config → interfeys → Port Status: On (yoki CLI'da `no shutdown`) |
-| "O'z tarmog'iga ping bor, boshqasiga yo'q" | Gateway bo'sh yoki boshqa tarmoqniki | Gateway = routerning **shu** tarmoqdagi manzili (.1 yoki .65) |
-| "Hech qayerga ping yo'q" | Maska 255.255.255.0 qolgan yoki IP boshqa qismdan | IP Configuration'ni jadval bilan solishtirish |
-| "IP manzilni qabul qilmayapti" (xato oynasi) | Kompyuterga tarmoq manzili yoki broadcast berilgan (.0, .63, .64, .127) | Hostlar oralig'idan manzil berish |
-| "Router: % ... overlaps with GigabitEthernet0/0" | Ikki interfeysga bir qismdan manzil berilgan | Har interfeys — boshqa qism |
-| "Birinchi ping Request timed out" | ARP: avval MAC manzil so'raladi | Normal, yana bir marta ping |
+| "Router porti qizil" | Port o'chiq | `interface g0/0` → `no shutdown` (yoki Config → Port Status: On) |
+| "O'z tarmog'iga ping bor, boshqasiga yo'q" | Gateway bo'sh yoki boshqa tarmoqniki | Gateway = routerning **shu** tarmoqdagi manzili |
+| "Hech qayerga ping yo'q" | Mask noto'g'ri (ko'pincha 255.255.255.0 qolgan) yoki IP boshqa qutidan | IP Configuration'ni jadval bilan solishtirish |
+| "Router: % … overlaps with GigabitEthernet0/0" | Ikki portga bitta tarmoqdan (bitta qutidan) manzil berilgan | Har bir portga boshqa quti |
+| "Kompyuterga manzil bermayapti" | Qutining birinchi yoki oxirgi manzili berilgan (.0, .15, .16 …) | Qutining ichidagi manzil |
+| "Birinchi ping Request timed out" | Avval MAC manzil so'raladi (ARP) | Normal holat, ping'ni yana bir marta bering |
 | "CLI'da [yes/no] so'rayapti" | Routerning birinchi ishga tushishi | `no`, Enter |
-| "show buyrug'i ishlamayapti" | Xato yozilgan yoki `Router>` emas | `enable`, keyin `show ip interface brief` |
-| "VLSM'da manzillar ustma-ust tushdi" | Kichik blokdan boshlangan | Kattasidan boshlash, har blok oldingisi tugagan joydan |
-| "/27 ni .40 dan boshladim" | Blok faqat o'z hajmiga karrali sondan boshlanadi | /27 — 0, 32, 64, 96 ...; /26 — 0, 64, 128, 192 |
+| "`ip address` yozsam % Invalid input" | `configure terminal` va `interface` ga kirilmagan | Prompt `Router(config-if)#` bo'lishi kerak |
+| "Mask'ni yozdim, yana 255.255.255.0 bo'lib qoldi" | Packet Tracer IP yozilganda mask'ni o'zi to'ldiradi | Avval IP, keyin mask'ni qo'lda o'zgartirish |
+| "VLSM'da ustma-ust tushdi" | Kichigidan boshlangan | Kattasidan, ketma-ket |
+
+**B reja:** Packet Tracer'da chalkashib ketsangiz, `namoyish_2v.pkt` ni oching va o'sha yerdan davom eting. PT umuman ishlamasa, sl. 11–12 ni slayddan tushuntiring — u yerdagi buyruq va ping natijasi haqiqiy.
+
+## Raqamlar (yoningizda tursin)
+
+- 256 − son = quti: 0 → 256, 128 → 128, 192 → 64, 224 → 32, 240 → 16, 248 → 8, 252 → 4, 254 → 2.
+- Prefiks: /24 = 255.255.255.0 · /25 = 128 · /26 = 192 · /27 = 224 · /28 = 240 · /29 = 248 · /30 = 252.
+- Qurilmalarga = quti − 2. Kompyuterlarga (router bilan) = quti − 3. /28 → 13 ta kompyuter, /27 → 29 ta, /26 → 61 ta.
+- 1-misol: R 192.168.1.1 / 192.168.2.1; PC1 .1.10 → gw .1.1; PC2 .2.10 → gw .2.1.
+- 5-misol (/28): qutilar 0–15, 16–31; R .1 va .17; PC1 .10 (gw .1), PC2 .20 (gw .17).
+- 6-misol (/27): qutilar 0–31, 32–63, 64–95; R .1, .33, .65; PC .30, .62, .94.
+- 7-misol: 50 → 64 (.0/26, R .1, bc .63); 25 → 32 (.64/27, R .65, bc .95); 10 → 16 (.96/28, R .97, bc .111).
+- So'rovnomalar: B, C, B, B.
+
+## Nazariya: `../tayyorgarlik.md` qaysi slaydlarga to'g'ri keladi
+
+| tayyorgarlik.md bo'limi | 2-versiya slaydlari |
+|---|---|
+| 1. Bugungi dars nima haqida | butun dars |
+| 2. Ikkilik sanoq | darsda yo'q; agar so'rashsa — sl. 25 dagi izoh |
+| 3. Maska va prefiks | 5, 24–26 |
+| 4. Jadval va hisoblash usuli | 21–25 |
+| 5. Teng qismlarga bo'lish | 27–31 |
+| 6. VLSM | 32–36 |
+| 7. Klasslar va xususiy manzillar | 19 (klasslar darsda yo'q) |
+| 8. Router va default gateway | 6, 8–12 |
+| 9. Namoyish — har qadam nega shunday | 11–12 (u yerda /26, bu yerda /24 — qadamlar bir xil) |
+| 11. Talabalar beradigan savollar | butun dars |
+| 12. Biror narsa ishlamay qolsa | 13–14, yuqoridagi jadval |
 
 ## Manbalar
-- `KT/3-dars/4-amaliy mashgulot.pdf` — manzillash prinsiplari, klasslar, 192.168.1.0/24 ni 4 ga bo'lish (eski topshiriq).
-- `KT/6-dars/Tarmoq protokollari. Tarmoq sathi...pdf` — tarmoq sathi va IPv4 nazariyasi (mustaqil o'qish uchun).
+
+- 1-versiya: `../konspekt.md`, `../slaydlar.pdf` (dastur bo'yicha A4: manzillash, subnetting, VLSM).
+- Slaydlar bitta generatordan olinadi: `python KT/onlayn/make_slides_2amaliy_v2.py`. Hamma manzillar Python `ipaddress` moduli bilan tekshiriladi: xato bo'lsa, skript to'xtaydi. Topshiriq kaliti: `--kalit`.
+- `mask_animatsiya.html` — bitta mustaqil fayl, internetsiz ham ochiladi (shrift bo'lmasa Calibri ishlatiladi).

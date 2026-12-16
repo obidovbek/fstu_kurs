@@ -1,18 +1,23 @@
 # 13-amaliy mashg'ulot topshirig'i
 
-LMS: 13-hafta → "13-amaliy mashg'ulot topshirig'i" (15.12 dagi onlayn 3-amaliy darsi bo'yicha).
+LMS: 13-hafta → "13-amaliy mashg'ulot topshirig'i" (onlayn 3-amaliy darsi bo'yicha).
 
 **Mavzu:** Switch va routerni buyruqlar bilan sozlash: parollar, SSH, port security
-**Muddat:** payshanba, 17-dekabr 2026, 23:59
+**Muddat:** seshanba, 22-dekabr 2026, 23:59
 **Baho:** 100 ball
 
-Darsdagi tarmoqni o'zingiz qurasiz va sozlaysiz — faqat CLI'da, Config oynasisiz. Kerakli buyruqlar darsdagi slaydlarda: 6, 8, 11, 13, 16, 18, 20, 22, 26, 29.
+Darsdagi tarmoqni o'zingiz qurasiz va sozlaysiz — faqat CLI'da, Config oynasisiz. Ish darsdagi darajalar tartibida boradi. Kerakli buyruqlar darsdagi slaydlarda: 5, 7, 11, 14, 16, 18, 20, 23, 25, 29, 31, 33, 35. Qaysi buyruq qaysi rejimda yozilishi — 39-slaydda.
+
+Darsdagidan uchta farq bor:
+- manzillar boshqa — o'z jurnal raqamingiz bilan, mask 255.255.255.192 (2-amaliydagi «quti 64»);
+- ikkinchi switch (SW2) ham sozlanadi;
+- masofadan faqat SSH — uchala qurilmada.
 
 ## Variant
 
 **N** — jurnaldagi tartib raqamingiz. **Familiya** — lotin harflarida, apostrofsiz va bo'sh joysiz: To'xtayev → `Toxtayev`, G'aniyeva → `Ganiyeva`.
 
-Tarmoqlar: **LAN-1 — 192.168.N.0/26**, **LAN-2 — 192.168.N.64/26**. Maska hammasida `255.255.255.192`.
+Tarmoqlar: **LAN-1 — 192.168.N.0/26**, **LAN-2 — 192.168.N.64/26**. Mask hammasida `255.255.255.192`. Manzillar jadvalda tayyor — hisoblash shart emas.
 
 | Qurilma | Port, ulanish | IP manzil | Gateway |
 |---|---|---|---|
@@ -42,9 +47,9 @@ Parollar hammada bir xil — o'qituvchi faylingizni ochib tekshira olishi uchun:
 1. Qurilmalar: router **2911**, ikkita switch **2960**, to'rtta **PC**, bitta **Laptop**.
 2. Kabellar — **Copper Straight-Through**, jadvaldagidek. Laptop0 ni hozircha ulamang.
 3. Display Name (rasm ostidagi nom): `Familiya-R1`, `Familiya-SW1`, `Familiya-SW2`.
-4. Kompyuterlar: Desktop → IP Configuration → Static — IP, maska (qo'lda), gateway jadvaldan.
+4. Kompyuterlar: Desktop → IP Configuration → Static — IP, mask (qo'lda), gateway jadvaldan.
 
-## 2-qism. Uchala qurilmada (R1, SW1, SW2)
+## 2-qism. Uchala qurilmada: nom, parollar, banner (1–2-daraja, sl. 5–16)
 
 1. `hostname` — `Familiya-R1`, `Familiya-SW1`, `Familiya-SW2`.
 2. `no ip domain-lookup`.
@@ -53,14 +58,14 @@ Parollar hammada bir xil — o'qituvchi faylingizni ochib tekshira olishi uchun:
 5. `service password-encryption`.
 6. Banner — ichida ismingiz va familiyangiz: `banner motd #Karimov Aziz: faqat ruxsat etilganlar uchun!#`
 
-## 3-qism. Manzillar
+## 3-qism. Manzillar (3- va 5-daraja, sl. 18, 23, 25)
 
 1. **R1:** G0/0 va G0/1 ga IP, `no shutdown`. Tekshirish: `show ip interface brief` — ikkala port `up up`.
 2. **SW1:** `interface vlan 1` → IP → `no shutdown`; `ip default-gateway 192.168.N.1`.
 3. **SW2:** xuddi shunday, o'z manzili va gateway'i bilan (`.66`, `.65`).
 4. Tekshirish: PC0 dan SW2 ga (`ping 192.168.N.66`) va PC2 dan SW1 ga (`ping 192.168.N.2`) ping bor. Birinchi javob `Request timed out` bo'lishi mumkin — yana bir marta ping qiling.
 
-## 4-qism. SSH — uchala qurilmada
+## 4-qism. SSH — uchala qurilmada (6-daraja, sl. 29, 31)
 
 Telnet emas, faqat SSH:
 1. `ip domain-name familiya.uz`
@@ -73,7 +78,7 @@ Telnet emas, faqat SSH:
 
 Tekshirish: `show ip ssh` → `SSH Enabled - version 2.0`. PC2 → Command Prompt → `ssh -l familiya 192.168.N.2` → `Password:` → `Familiya-SW1>`.
 
-## 5-qism. Port security — SW1, FastEthernet0/1 va 0/2
+## 5-qism. Port security — SW1, FastEthernet0/1 va 0/2 (7-daraja, sl. 33, 35)
 
 1. Ikkala portda:
    - `switchport mode access`
@@ -88,7 +93,7 @@ Tekshirish: `show ip ssh` → `SSH Enabled - version 2.0`. PC2 → Command Promp
    - Port o'chadi: `show port-security interface fa0/1` → `Secure-shutdown`. **Shu yerda 4-skrinshot.**
 4. Portni qayta yoqing: Laptop0 ni uzing, PC0 ni Fa0/1 ga qayta ulang, keyin `interface fa0/1` → `shutdown` → `no shutdown`. PC0 dan ping yana ishlashi kerak.
 
-## 6-qism. Saqlash
+## 6-qism. Saqlash (sl. 16)
 
 1. Uchala qurilmada: `copy running-config startup-config` (Enter).
 2. File → Save As → `Familiya_13-amaliy.pkt`.
@@ -126,7 +131,7 @@ LMS bitta fayl qabul qiladi — hammasini bitta ZIP arxivga joylang: `Familiya_1
 
 ## Ko'p uchraydigan xatolar
 
-- **`% Invalid input detected at '^' marker.`** — buyruq boshqa rejimda. `hostname`, `enable secret`, `banner` — `(config)#` da; `ip address`, `switchport` — `(config-if)#` da; `password`, `login` — `(config-line)#` da; `show` — `#` da yoki `do show …`.
+- **`% Invalid input detected at '^' marker.`** — buyruq boshqa rejimda. Taklifnomaga qarang: `hostname`, `enable secret`, `banner` — `(config)#` da; `ip address`, `switchport` — `(config-if)#` da; `password`, `login` — `(config-line)#` da; `show` — `#` da yoki `do show …`.
 - **Parol so'ralmayapti** — `line console 0` ostida `login` yo'q.
 - **Router porti qizil** — `no shutdown` yozilmagan.
 - **PC2 dan SW1 ga ping yo'q, PC0 dan bor** — SW1 da `ip default-gateway` yo'q.

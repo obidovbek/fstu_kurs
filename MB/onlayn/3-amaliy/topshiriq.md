@@ -6,7 +6,7 @@
 
 ## Variant
 
-Predmet sohangiz — 1–2-amaliydagi mavzu: jurnaldagi tartib raqamingiz bo'yicha. Raqamingiz 30 dan katta bo'lsa, 30 ni ayiring (31 → 1, 35 → 5). So'rovlar 2-amaliyda yaratgan jadvallaringizga yoziladi.
+Predmet sohangiz — 1–2-amaliydagi mavzu: jurnaldagi tartib raqamingiz bo'yicha. Raqamingiz 30 dan katta bo'lsa, 30 ni ayiring (31 → 1, 35 → 5). So'rovlar 2-amaliy topshirig'ida o'z mavzuingiz bo'yicha yaratgan jadvallaringizga yoziladi.
 
 | № | Mavzu | № | Mavzu | № | Mavzu |
 |---|---|---|---|---|---|
@@ -23,8 +23,8 @@ Predmet sohangiz — 1–2-amaliydagi mavzu: jurnaldagi tartib raqamingiz bo'yic
 
 ## Nima qilish kerak
 
-1. `familiya_db` bazangizni oching (pgAdmin → baza → Query Tool). Darsdagi `familiya_dokon` bazasi va `buyurtma` jadvali bu topshiriqqa **kirmaydi** — so'rovlar o'z jadvallaringizda.
-2. Avval o'zingizga 10 ta savol tuzing — o'z sohangiz bo'yicha, oddiy o'zbek tilida, xuddi rahbaringiz so'raganday: "Qaysi mijozlar 3 martadan ko'p kelgan?", "O'tgan oy nechta kredit berildi?" Keyin har savolga bitta SELECT yozing.
+1. `familiya_db` bazangizni oching (pgAdmin → baza → Query Tool). Darsdagi Universitet bazasi (`familiya_univer2`, 2-amaliy namoyishidagi `familiya_univer` ham) bu topshiriqqa **kirmaydi** — so'rovlar o'z mavzuingiz jadvallarida.
+2. Avval o'zingizga 10 ta savol tuzing — o'z sohangiz bo'yicha, oddiy o'zbek tilida, xuddi rahbaringiz so'raganday: "Qaysi mijozlar 3 martadan ko'p kelgan?", "O'tgan oy nechta kredit berildi?" Keyin har savolga bitta SELECT yozing. Darsdagidek: avval jadvalga qarang, natija qanday bo'lishini tasavvur qiling, keyin yozing.
 3. 10 ta so'rovning har biri quyidagi ro'yxatdagi bittadan bandni ishlatsin (boshqa bandlar ham qo'shilaversin):
 
 | № | So'rovda albatta bo'lsin | Savolga misol ("Kutubxona" mavzusi uchun) |
@@ -43,17 +43,16 @@ Predmet sohangiz — 1–2-amaliydagi mavzu: jurnaldagi tartib raqamingiz bo'yic
 4. Har so'rovning **ustiga** savolni, **ostiga** natijani qisqa yozing:
 
 ```sql
--- 10. Savol: qaysi shaharlarning yetkazilgan buyurtmalari 5 mln so'mdan oshgan?
-SELECT shahar, SUM(narx * soni) AS savdo
-FROM buyurtma
-WHERE holat = 'yetkazildi'
-GROUP BY shahar
-HAVING SUM(narx * soni) > 5000000
-ORDER BY savdo DESC;
--- Natija: 4 qator, eng kattasi Toshkent — 15 260 000
+-- 10. Savol: qaysi talabalarning o'rtacha bali 90 va undan yuqori? Kuchlisidan boshlab.
+SELECT talaba_id, ROUND(AVG(ball), 1) AS ortacha
+FROM baho
+GROUP BY talaba_id
+HAVING AVG(ball) >= 90
+ORDER BY ortacha DESC;
+-- Natija: 3 qator, eng yuqorisi 7-talaba — 94.0
 ```
 
-(Bu — darsdagi jadval, faqat yozish shaklini ko'rsatish uchun.)
+(Bu — darsdagi Universitet bazasi, faqat yozish shaklini ko'rsatish uchun.)
 
 5. Har so'rov **kamida bitta qator** qaytarsin. Bo'sh chiqsa — shartni o'zgartiring yoki jadvalga ma'lumot qo'shing (`INSERT`). Jadvalda NULL bo'lmasa, bitta qatorni o'zgartiring: `UPDATE ... SET telefon = NULL WHERE ...;` (ustun `NOT NULL` bo'lmasa). Sana ustuni bo'lmasa, `BETWEEN` ni son bilan yozing.
 
@@ -79,9 +78,9 @@ ORDER BY savdo DESC;
 ## Muhim
 
 - Skrinshotlar o'z kompyuteringizdan bo'lsin, baza nomida familiyangiz ko'rinsin.
-- Ikki talabaning so'rovlari bir xil bo'lsa (savollar va natijalar), ikkalasi ham 0 oladi.
+- Ikki talabaning so'rovlari bir xil bo'lsa (savollar va natijalar), ikkalasi ham 0 oladi. Darsdagi Universitet so'rovlarini ko'chirib topshirish ham hisobga olinmaydi.
 - AI yozgan matn-hisobot qabul qilinmaydi. Topshiriladigan narsa — ishlaydigan `.sql` fayl va skrinshotlar. "Kutilgan natija" yoki "namunaviy natija" deb yozilgan, lekin bajarilmagan so'rov hisobga olinmaydi.
-- 2-amaliy jadvallaringiz bo'lmasa — avval ularni yarating (2-amaliy topshirig'i): bu ish o'sha jadvallarsiz bajarilmaydi.
+- O'z mavzuingiz jadvallari (2-amaliy topshirig'i) bo'lmasa — avval ularni yarating: bu ish o'sha jadvallarsiz bajarilmaydi.
 - MySQL'da bajarsangiz ham bo'ladi: `ILIKE` yo'q (MySQL'da oddiy `LIKE` ham katta-kichik harfni farqlamaydi); matn uzunligi — `CHAR_LENGTH` (`LENGTH` o'zbekcha harflarda baytlarni sanaydi). MySQL ba'zan GROUP BY qoidasini buzgan so'rovni ham bajaradi — baribir qoidaga amal qiling. Skrinshot — MySQL Workbench'dan.
 - MBBT o'rnatilmagan bo'lsa: onecompiler.com/postgresql — tepada 2-amaliydagi `CREATE TABLE` va `INSERT` lar, pastda so'rovlaringiz, Run. Natija ekranini skrinshot qiling.
 
@@ -89,6 +88,7 @@ ORDER BY savdo DESC;
 
 - **Xato yo'q, lekin natija bo'sh** — `= NULL` yozilgan (`IS NULL` kerak) yoki matn jadvaldagidek emas: `'toshkent'` va `'Toshkent'` — har xil qiymat.
 - **`syntax error at or near "000"`** — son bo'shliq bilan yozilgan: `1 000 000`. To'g'risi: `1000000`.
+- **`operator does not exist: date >= integer`** — sana qo'shtirnoqsiz yozilgan. To'g'risi: `'2026-11-01'` (yil-oy-kun).
 - **`must appear in the GROUP BY clause or be used in an aggregate function`** — SELECT'dagi ustun GROUP BY'da ham, COUNT/SUM ichida ham emas.
 - **`aggregate functions are not allowed in WHERE`** — `COUNT(*) > 3` kabi shart HAVING'ga yoziladi.
 - **`column "summa" does not exist`** — SELECT'da `AS` bilan bergan nomingiz WHERE va HAVING'da ishlamaydi: ifodaning o'zini yozing. ORDER BY'da esa ishlaydi.
@@ -97,12 +97,11 @@ ORDER BY savdo DESC;
 
 ## Xohlasangiz: LeetCode
 
-Darsdagi 6 ta masaladan tashqari — to'rttasi ham bepul, "Easy" darajada:
-- **1148** Article Views I — `DISTINCT`, `ORDER BY` (SQL 50 rejasi, "Select" bo'limi);
-- **1683** Invalid Tweets — matn uzunligi: `LENGTH`, MySQL'da `CHAR_LENGTH` (SQL 50, "Select");
-- **182** Duplicate Emails — `GROUP BY` + `HAVING`;
-- **586** Customer Placing the Largest Number of Orders — `GROUP BY` + `ORDER BY` + `LIMIT`.
+Bugungi mavzu bo'yicha bepul, "Easy" darajadagi masalalar (ko'pi "SQL 50" rejasidan):
+- WHERE: **1757** Recyclable and Low Fat Products, **584** Find Customer Referee (NULL'ga e'tibor bering), **620** Not Boring Movies;
+- GROUP BY: **1729** Find Followers Count, **596** Classes With at Least 5 Students (HAVING), **2356** Number of Unique Subjects Taught by Each Teacher (`COUNT(DISTINCT …)`);
+- qo'shimcha: **1148** Article Views I, **1683** Invalid Tweets, **182** Duplicate Emails, **586** Customer Placing the Largest Number of Orders.
 
-Masalani ochish: leetcode.com/problems/ + nomi, masalan leetcode.com/problems/duplicate-emails. Tilni PostgreSQL yoki MySQL qilib tanlang.
+Masalani ochish: leetcode.com/problems/ + nomi, masalan leetcode.com/problems/find-customer-referee. Tilni PostgreSQL yoki MySQL qilib tanlang.
 
 "Accepted" yozuvi bor skrinshotni topshiriqqa qo'shib yuborishingiz mumkin.
