@@ -1,0 +1,107 @@
+! ============================================================================
+! KT 4-amaliy — namoyish buyruqlari (Packet Tracer CLI)
+! Qurilma → CLI → blokni nusxalab, oyna pastidagi Paste tugmasini bosing.
+! "!" bilan boshlangan qatorlar — izoh, ularni nusxalash shart emas (nusxalanib ketsa va xato chiqsa — e'tibor bermang).
+! Har blok qaysi rejimdan boshlanishi sarlavhada yozilgan.
+! Manzillar: VLAN 10 XODIMLAR 192.168.10.0/24 (R1 .1, PC0 .10, PC2 .12),
+!            VLAN 20 TALABALAR 192.168.20.0/24 (R1 .1, PC1 .11, PC3 .13). Maska 255.255.255.0.
+! Kabellar: R1 G0/0 — SW1 G0/1, SW1 G0/2 — SW2 G0/1, PC0/PC1 — SW1 Fa0/1, Fa0/2, PC2/PC3 — SW2 Fa0/1, Fa0/2.
+! ============================================================================
+
+! ---- SW1: VLAN yaratish va nom berish (sl. 6–7) — boshlanishi: Switch>
+! SW1 → CLI → Enter. Blok Switch> dan boshlanadi.
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+vlan 10
+ name XODIMLAR
+exit
+vlan 20
+ name TALABALAR
+exit
+
+! ---- SW1: portlarni VLAN'ga biriktirish (sl. 8–9) — boshlanishi: SW1(config)#
+! SW1# da bo'lsangiz avval: configure terminal
+! Keyin PC1 dan: ping 192.168.10.10 → Request timed out. So'ng PC1 ga o'z manzilini qaytaring.
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface fa0/2
+ switchport mode access
+ switchport access vlan 20
+end
+
+! ---- SW2: xuddi shu VLAN'lar va portlar (sl. 11) — boshlanishi: Switch>
+! SW2 → CLI → Enter. Blok Switch> dan boshlanadi.
+enable
+configure terminal
+hostname SW2
+no ip domain-lookup
+vlan 10
+ name XODIMLAR
+exit
+vlan 20
+ name TALABALAR
+exit
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface fa0/2
+ switchport mode access
+ switchport access vlan 20
+end
+
+! ---- SW1: switch'lar orasidagi port — trunk (sl. 12–13) — boshlanishi: SW1#
+! Blok SW1# dan boshlanadi.
+configure terminal
+interface g0/2
+ switchport mode trunk
+end
+
+! ---- SW2: switch'lar orasidagi port — trunk (sl. 12–13) — boshlanishi: SW2#
+! Blok SW2# dan boshlanadi. Keyin PC0 dan: ping 192.168.10.12 → javob bor.
+configure terminal
+interface g0/1
+ switchport mode trunk
+end
+
+! ---- R1: router: sub-interfeyslar (router-on-a-stick) (sl. 17–18) — boshlanishi: Router(config)#
+! R1 → CLI. "initial configuration dialog? [yes/no]" savoliga o'zingiz: no → Enter.
+! Keyin: enable → configure terminal (o'zingiz yozing), so'ng blokni qo'ying.
+hostname R1
+no ip domain-lookup
+interface g0/0
+ no shutdown
+interface g0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+interface g0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+end
+
+! ---- SW1: routerga qaragan port — trunk (sl. 19–20) — boshlanishi: SW1#
+! Blok SW1# dan boshlanadi. Keyin PC0 dan: ping 192.168.20.11 va tracert 192.168.20.11.
+configure terminal
+interface g0/1
+ switchport mode trunk
+end
+
+! ---- Oxirida har qurilmada saqlash: (config)# da turgan bo'lsangiz
+end
+write memory
+
+! ---- Tekshirish buyruqlari (# rejimida; (config)# da bo'lsangiz oldiga do)
+show vlan brief
+show interfaces trunk
+show interfaces fa0/1 switchport
+show ip interface brief
+show ip route
+show running-config
+
+! ---- Kompyuterlarda (Desktop → Command Prompt)
+! PC0: ping 192.168.10.12     (VLAN ichida, ikki switch orqali)
+! PC0: ping 192.168.20.11     (VLAN'lar orasida, router orqali)
+! PC0: tracert 192.168.20.13  (1-qadam — 192.168.10.1)
+! PC1 «hiyla» (sl. 4 va 8–9): IP Configuration → 192.168.10.50, keyin ping 192.168.10.10

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>MB 3-amaliy — dars paytida</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.3pt; line-height: 1.32; color: #111; margin: 0; }
+  h1 { font-size: 15pt; margin: 0; color: #1F3864; }
+  .sub { color: #444; font-size: 9.8pt; border-bottom: 1.5px solid #2E75B6; padding: 2px 0 4px; margin-bottom: 7px; }
+  h2 { font-size: 11.6pt; color: #1F3864; margin: 9px 0 3px; }
+  table { border-collapse: collapse; width: 100%; margin: 3px 0 5px; }
+  th, td { border: 1px solid #b9b9b9; padding: 2.5px 5px; vertical-align: top; text-align: left; }
+  th { background: #EEF2F7; font-weight: 600; }
+  td.t { white-space: nowrap; font-weight: 600; width: 12mm; }
+  td.s { white-space: nowrap; width: 11mm; color: #444; }
+  td.c, th.c { text-align: center; }
+  td.n { white-space: nowrap; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; }
+  pre { font-family: Consolas, monospace; font-size: 9.5pt; background: #F5F5F5; border: 1px solid #ddd; padding: 3px 6px; margin: 2px 0 5px; line-height: 1.25; white-space: pre-wrap; }
+  .box { border: 1px solid #b9b9b9; padding: 4px 8px; margin: 4px 0 6px; }
+  .a { font-weight: 700; color: #1F3864; }
+  .r { color: #C00000; }
+  ol, ul { margin: 2px 0 4px 17px; padding: 0; }
+  li { margin: 1px 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .small { font-size: 9.6pt; color: #222; }
+  table.blk td { padding: 2px 5px; font-size: 9.7pt; }
+  table.blk td:first-child { white-space: nowrap; font-weight: 600; width: 6mm; text-align: center; }
+  table.lc td { font-size: 9.7pt; padding: 2px 5px; }
+  .p2 { font-size: 10pt; line-height: 1.28; }
+  .p2 td, .p2 th { padding: 2px 5px; }
+  .p2 h2 { margin: 7px 0 2px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== 1-BET ===================== -->
+<div class="page">
+<h1>MB 3-amaliy · SELECT: WHERE, ORDER BY, GROUP BY, HAVING</h1>
+<div class="sub">O'zbek guruhlar: Du 14.12, 14:10 (BBB 23047) · D7, D5, D3: Cho 16.12, 16:30 (kurs 36) · slaydlar.pdf — 31 ta · namoyish.sql</div>
+
+<div class="box"><b>Darsdan oldin:</b> ☐ <code>karimov_dokon</code> bor, L-blok bajarilgan, <code>buyurtma</code> jadvali <u>yo'q</u> (kecha DROP qilingan) &nbsp; ☐ <code>namoyish.sql</code> Bloknotda, 1-blok nusxalashga tayyor (3 987 belgi; chat olmasa — Shared notes) &nbsp; ☐ Query Tool shrifti 16<br>
+<b>15 daqiqa oldin:</b> ☐ BBB, <code>slaydlar.pdf</code> yuklash &nbsp; ☐ yozib olishni yoqish &nbsp; ☐ Polling: A/B/C/D shabloni &nbsp; · &nbsp;<b>Qoida:</b> 1-blokka 2 daqiqadan ortiq kutmayman</div>
+
+<h2>Dars oqimi</h2>
+<table>
+<tr><th>Vaqt</th><th>Slayd</th><th>Nima qilaman</th><th>Nima deyman / javob</th></tr>
+<tr><td class="t">0–4</td><td class="s">1–4</td><td>Uzum filtri = SQL, reja, so'rovning qismlari</td><td>"Oxirgi marta qaysi filtrni bosdingiz?" — chatdan 2–3 javob → BETWEEN, IN, ORDER BY. "Yozish tartibi qat'iy." Dars yozilyapti</td></tr>
+<tr><td class="t">4–9</td><td class="s">5–6</td><td>Ekranni ulashaman. Create oynasini ko'rsatib Cancel. 1-blok chatga → F5 → <code>INSERT 0 30</code>. 2-blok</td><td>"Alohida baza — uy vazifangizdagi jadvallarga tegmaydi." <code>summa</code> — "Excel'dagi formula". DISTINCT — 6</td></tr>
+<tr><td class="t">9–18</td><td class="s">7–11</td><td>3-, 4-blok · 1757 (chatga, 1 daq) · so'rovnoma 1 · 5-blok</td><td><span class="a">So'rovnoma 1: C</span>. A — 11, B — 0, C — 5. "45 000 so'mlik paypoq 1 mln dan qimmatmi?" 2 + 3 × 4 = 14: AND — ko'paytirish</td></tr>
+<tr><td class="t">18–28</td><td class="s">12–17</td><td>6-blok · so'rovnoma 2 · 7-blok · 584 (chatga, 2 daq)</td><td>Dazmol 500 000 — chegara kiradi. Kir yuvish mashinasi — "LIKE so'zni ko'radi". <span class="a">So'rovnoma 2: B</span>. Jurnaldagi bo'sh katak. Tuzoq: 5 → 26</td></tr>
+<tr><td class="t">28–32</td><td class="s">18–19</td><td>8-blok · 620 (vaqt bo'lsa, aks holda uyga)</td><td>"LIMIT oxirida: avval saralaydi, keyin kesadi." ORDER BY'siz tartib yo'q</td></tr>
+<tr><td class="t">32–44</td><td class="s">20–26</td><td>9–12-bloklar · so'rovnoma 3</td><td>20 tasi 1 mln dan arzon — "o'rtacha maosh". Click = Payme soni, summasi 2×. Xato: "qaysi mahsulotni yozay?" Olma va savat. <span class="a">So'rovnoma 3: D</span>. Buxoro — bitta muzlatkich</td></tr>
+<tr><td class="t">44–53</td><td class="s">27–28</td><td>LeetCode A/B/C (5 daq, chatga) → L-blokda bajaraman</td><td>"Uchalasi ham GROUP BY." 2–3 javobni bajaraman, xatoni ovoz chiqarib o'qiymiz. Javoblar — 2-betda</td></tr>
+<tr><td class="t">53–60</td><td class="s">29–31</td><td>Xatolar, test savoli, uyga</td><td><span class="a">So'rovnoma 4: A</span>. Uyga: <code>familiya_db</code>'da 10 so'rov + 4 skrinshot, muddat <b>Cho 16.12, 23:59</b>. Keyingi: Se 15.12, 14:10 — JOIN. Yozishni to'xtataman</td></tr>
+</table>
+
+<h2>Bloklar va kutilgan natija</h2>
+<div class="two">
+<table class="blk">
+<tr><td>1</td><td>CREATE + INSERT → <code>INSERT 0 30</code></td></tr>
+<tr><td>2</td><td><code>SELECT *</code> — 30 qator, 11 ustun · guruch: 95 000 × 2 = 190 000 · <code>DISTINCT shahar</code> — 6 (tartib har xil bo'lishi mumkin)</td></tr>
+<tr><td>3</td><td>Samarqand — 5 (2, 10, 13, 22, 29) · <code>narx &gt;= 5000000</code> — 5, S24 bekor bo'lsa ham · 11.11 — 5, hammasi SALE11</td></tr>
+<tr><td>4</td><td>Toshkent AND Click — 5 · Kitob OR Telefon — 11 · NOT bekor — 27 · kechikkan — 3 (24, 25, 26)</td></tr>
+<tr><td>5</td><td>A qavssiz — <b>11</b> (Toshkentning 9 tasi + 2) · B — <b>0</b> · C qavsli — <b>5</b> (1, 6, 10, 13, 20) · IN — 5</td></tr>
+<tr><td>6</td><td>vodiy IN — 13 · BETWEEN 100–500 ming — 6 (4-dazmol 500 000) · noyabr — 18 · <code>'Samsung%'</code> — 4 (16-kir yuvish!) · + Telefon — 3 · <code>'%Galaxy%'</code> — 3 · <code>'samsung%'</code> — 0 · ILIKE — 4 · <code>'Farg'ona'</code> → <span class="r">syntax error at or near "ona"</span></td></tr>
+</table>
+<table class="blk">
+<tr><td>7</td><td><code>= NULL</code> — 0, xato yo'q · IS NULL — 21 · IS NOT NULL — 9 · <code>NULL = NULL</code> — [null] · <code>&lt;&gt; 'YANGI10'</code> — <b>5</b> · + <code>OR IS NULL</code> — <b>26</b></td></tr>
+<tr><td>8</td><td>iPhone 15 11 900 000 · Lenovo 7 400 000 · kir yuvish 6 200 000</td></tr>
+<tr><td>9</td><td>30 | 56 104 000 | 1 860 367 | 32 000 | 11 900 000 · COUNT: 30 | 9 | 12 | 6 · &lt; 1 mln — 20</td></tr>
+<tr><td>10</td><td>Payme 11 — 38 297 000 · Click 11 — 16 959 000 · Naqd 8 — 848 000 · shahar: 9, 5, 5, 4, 4, 3 · Telefon 18 190 000 … Kitob 329 000 · <span class="r">must appear in the GROUP BY clause</span></td></tr>
+<tr><td>11</td><td>Aziz K. 4; Dilnoza R., Jasur T., Kamola H., Madina Y. — 3 · <span class="r">aggregate functions are not allowed in WHERE</span></td></tr>
+<tr><td>12</td><td>Toshkent 5 — 15 260 000 · Samarqand 5 — 9 844 000 · Farg'ona 3 — 6 979 000 · Buxoro 3 — 6 061 000 · <span class="r">column "summa" does not exist</span> → to'g'risi 10 qator</td></tr>
+</table>
+</div>
+</div>
+
+<!-- ===================== 2-BET ===================== -->
+<div class="page p2">
+<div class="two">
+<div>
+<h2 style="margin-top:0">So'rovnomalar</h2>
+<table>
+<tr><th>№</th><th>Savol</th><th class="c">Javob</th></tr>
+<tr><td>1</td><td>Toshkent yoki Samarqand, 1 mln dan qimmat (sl. 10)</td><td class="c a">C — qavs</td></tr>
+<tr><td>2</td><td><code>promokod = NULL</code> nechta qator? (sl. 14)</td><td class="c a">B — 0 ta</td></tr>
+<tr><td>3</td><td>"5 mln dan oshgan shaharlar" sharti qayerda? (sl. 25)</td><td class="c a">D — HAVING</td></tr>
+<tr><td>4</td><td>Bandlarning yozilish tartibi (sl. 30)</td><td class="c a">A</td></tr>
+</table>
+</div>
+<div>
+<h2 style="margin-top:0">Bajarilish tartibi (sl. 26)</h2>
+<table>
+<tr><th>Yoziladi</th><td>SELECT</td><td>FROM</td><td>WHERE</td><td>GROUP BY</td><td>HAVING</td><td>ORDER BY</td><td>LIMIT</td></tr>
+<tr><th>Bajariladi</th><td class="c a">5</td><td class="c a">1</td><td class="c a">2</td><td class="c a">3</td><td class="c a">4</td><td class="c a">6</td><td class="c a">7</td></tr>
+</table>
+<p class="small" style="margin:2px 0">Shuning uchun <code>AS</code> nomi WHERE va HAVING'da ishlamaydi, ORDER BY'da ishlaydi. AND — OR'dan oldin.</p>
+</div>
+</div>
+
+<h2>LeetCode (L-blok jadvallari <code>karimov_dokon</code> da)</h2>
+<table class="lc">
+<tr><th>Masala</th><th>Yechim</th><th>Natija</th><th>Ko'p uchraydigan xato</th></tr>
+<tr><td class="n">1757 (sl. 9)</td><td><code>SELECT product_id FROM products WHERE low_fats = 'Y' AND recyclable = 'Y';</code></td><td class="n">1, 3</td><td><code>= Y</code> qo'shtirnoqsiz</td></tr>
+<tr><td class="n">584 (sl. 17)</td><td><code>SELECT name FROM customer WHERE referee_id &lt;&gt; 2 OR referee_id IS NULL;</code></td><td>Will, Jane, Bill, Zack</td><td><code>&lt;&gt; 2</code> yolg'iz — faqat Zack</td></tr>
+<tr><td class="n">620 (sl. 19)</td><td><code>SELECT * FROM cinema WHERE id % 2 = 1 AND description &lt;&gt; 'boring' ORDER BY rating DESC;</code></td><td class="n">5 (9.1), 1 (8.9)</td><td>ORDER BY unutiladi</td></tr>
+<tr><td class="n">A) 1729</td><td><code>SELECT user_id, COUNT(follower_id) AS followers_count FROM followers GROUP BY user_id ORDER BY user_id;</code></td><td class="n">(0,1) (1,1) (2,2)</td><td>ORDER BY'siz</td></tr>
+<tr><td class="n">B) 596</td><td><code>SELECT class FROM courses GROUP BY class HAVING COUNT(student) &gt;= 5;</code></td><td>Math</td><td><code>&gt; 5</code>; <code>WHERE COUNT</code></td></tr>
+<tr><td class="n">C) 2356</td><td><code>SELECT teacher_id, COUNT(DISTINCT subject_id) AS cnt FROM teacher GROUP BY teacher_id;</code></td><td class="n">(1,2) (2,4)</td><td>DISTINCT'siz → (1,3)</td></tr>
+</table>
+<p class="small" style="margin:1px 0 4px">Uyga (xohlovchilar): 1148 → 4, 7 · 1683 → 2 · 182 → a@b.com · 586 → 3. Yechimlari va 1141, 176, 619 — <code>tayyorgarlik.md</code>, 13-bo'lim.</p>
+
+<h2>Xato chiqsa</h2>
+<table>
+<tr><th style="width:68mm">Xato / belgi</th><th>Sabab → nima qilish</th></tr>
+<tr><td><code>relation "buyurtma" does not exist</code></td><td>Query Tool boshqa bazada (<code>postgres</code>) → sarlavhani tekshirish, <code>familiya_dokon</code> → Query Tool</td></tr>
+<tr><td><code>relation "buyurtma" already exists</code></td><td>1-blok ikkinchi marta → hech narsa qilmang, jadval bor</td></tr>
+<tr><td><code>syntax error at end of input</code></td><td>Chatdan 1-blok to'liq ko'chmagan → Shared notes'dan qayta</td></tr>
+<tr><td><code>syntax error at or near "000"</code></td><td><code>1 000 000</code> bo'shliq bilan → <code>1000000</code></td></tr>
+<tr><td><code>column "Toshkent" does not exist</code></td><td>Matn qo'sh qo'shtirnoqda → <code>'Toshkent'</code></td></tr>
+<tr><td>Xato yo'q, natija bo'sh</td><td><code>= NULL</code> → <code>IS NULL</code>; <code>'telefon'</code> ≠ <code>'Telefon'</code> → jadvaldagidek yoki ILIKE</td></tr>
+<tr><td>Ortiqcha qatorlar (paypoq chiqdi)</td><td><code>A OR B AND C</code> → <code>(A OR B) AND C</code> yoki IN</td></tr>
+<tr><td><code>must appear in the GROUP BY clause</code></td><td>Ustunni GROUP BY'ga qo'shish yoki SELECT'dan olib tashlash</td></tr>
+<tr><td><code>aggregate functions are not allowed in WHERE</code></td><td>Shartni HAVING'ga</td></tr>
+<tr><td><code>column "summa" does not exist</code></td><td>WHERE/HAVING'da AS nomi → ifodaning o'zi: <code>narx * soni</code></td></tr>
+<tr><td><code>function sum(character varying) does not exist</code></td><td>O'z jadvalida narx VARCHAR → <code>ALTER COLUMN narx TYPE NUMERIC(12,2) USING narx::numeric</code></td></tr>
+</table>
+</div>
+
+<!-- ===================== 3-BET ===================== -->
+<div class="page p2">
+<div class="box"><b>B reja:</b> <code>DROP TABLE IF EXISTS buyurtma;</code> → 1-blok qaytadan. LeetCode jadvallari buzilsa — fayl oxiridagi DROP, keyin L-blok. pgAdmin ishlamasa — onecompiler.com/postgresql (1-blok tepada, so'rov pastida, Run).<br>
+<b>Vaqt kam (30 daq):</b> sl. 1–2 → 5–8 → 10–11 → 14–16 → 18 → 20–21 → 24 → 26 → 31. Qisqartiriladi: 9, 13 (faqat <code>'Samsung%'</code>), 17 va 19 (uyga), 22, 27–29.</div>
+
+<div class="two">
+<div>
+<h2 style="margin-top:4px">Tez javoblar</h2>
+<ul class="small">
+<li><b>MySQL bo'ladimi?</b> Ha. ILIKE yo'q — oddiy LIKE harfni farqlamaydi; uzunlik — <code>CHAR_LENGTH</code></li>
+<li><b><code>&lt;&gt;</code> yoki <code>!=</code>?</b> Ikkalasi ham; standart — <code>&lt;&gt;</code></li>
+<li><b>COUNT(*) va COUNT(1)?</b> Bir xil. <code>COUNT(ustun)</code> — NULL'siz</li>
+<li><b>LIMIT boshqa bazalarda?</b> SQL Server — <code>TOP 3</code>, standart — <code>FETCH FIRST 3 ROWS ONLY</code></li>
+<li><b>Tartib menikidan boshqacha?</b> ORDER BY yo'q — tartib kafolatlanmaydi</li>
+<li><b>Uy vazifasi qaysi bazada?</b> <code>familiya_db</code>, o'z jadvallari; <code>familiya_dokon</code> emas</li>
+<li><b>2-amaliy jadvallarim yo'q?</b> Avval 2-amaliy: bu ish o'sha jadvallarda</li>
+<li><b>BETWEEN chegarani oladimi?</b> Ha, ikkalasini. Avval kichigi: <code>BETWEEN 500000 AND 100000</code> — 0 qator</li>
+</ul>
+</div>
+<div>
+<h2 style="margin-top:4px">Baza bo'yicha faktlar</h2>
+<p class="small" style="margin:0 0 3px">30 buyurtma, 12 mijoz, 6 shahar, 6 kategoriya · holat: yetkazildi 22, kutilmoqda 5, bekor 3 · to'lov: Click 11, Payme 11, Naqd 8 · promokod: YANGI10 4, SALE11 5, NULL 21 · noyabr 18, dekabr 12 · narx: o'rtacha 1 860 367, mediana 380 000 · bekorlar 10 668 000 · bekorlarsiz Click 9 ta — 6 469 000 (S24 bekor bo'lgan)</p>
+<h2>Bilmagan savolga</h2>
+<ul class="small">
+<li>"Yaxshi savol — keling, hozir bazada sinab ko'ramiz."</li>
+<li>"Xato matnini LMS forumiga yozing, ko'rib javob beraman."</li>
+<li>Taxmin qilib javob bermayman.</li>
+</ul>
+</div>
+</div>
+
+<h2>Vaqt ortsa (<code>buyurtma</code> jadvalida, natijalar tekshirilgan)</h2>
+<div class="two">
+<div>
+<pre>-- Bekor bo'lganlardan qancha pul yo'qotdik?
+SELECT SUM(narx * soni) AS yoqotilgan
+FROM buyurtma
+WHERE holat = 'bekor';
+-- 10 668 000 — savdoning beshdan biri</pre>
+<pre>-- Oylar bo'yicha savdo
+SELECT EXTRACT(MONTH FROM sana) AS oy,
+       COUNT(*) AS buyurtmalar,
+       SUM(narx * soni) AS savdo
+FROM buyurtma
+GROUP BY oy
+ORDER BY oy;
+-- 11 | 18 | 41 469 000
+-- 12 | 12 | 14 635 000</pre>
+</div>
+<div>
+<pre>-- Eng yaxshi 3 mijoz (yetkazilganlar)
+SELECT mijoz, SUM(narx * soni) AS jami
+FROM buyurtma
+WHERE holat = 'yetkazildi'
+GROUP BY mijoz
+ORDER BY jami DESC
+LIMIT 3;
+-- Sardor B. 11 900 000 · Jasur T. 7 575 000
+-- Madina Y. 6 890 000
+-- Soni bo'yicha 1-o'rindagi Aziz K. uchlikda yo'q</pre>
+<pre>-- Bekorlarsiz: Click mi, Payme mi?
+SELECT tolov, COUNT(*) AS buyurtmalar,
+       SUM(narx * soni) AS summa
+FROM buyurtma
+WHERE holat &lt;&gt; 'bekor'
+GROUP BY tolov
+ORDER BY summa DESC;
+-- Payme 11 — 38 297 000 · Click 9 — 6 469 000
+-- Naqd 7 — 670 000</pre>
+</div>
+</div>
+
+<h2>Uy vazifasini tekshirish — har ishga 5 savol</h2>
+<ol class="small">
+<li>10 ta so'rov bormi, har biri o'z bandini ishlatadimi: AS · AND · OR/NOT qavs bilan · IN · BETWEEN · LIKE · IS NULL · ORDER BY + LIMIT · 3+ agregat · GROUP BY + HAVING?</li>
+<li><code>-- Savol:</code> dagi savolga so'rov aynan javob beradimi? ("har bir … bo'yicha" — GROUP BY bormi, "eng … 3 ta" — ORDER BY bormi?)</li>
+<li>AND va OR aralash joyda qavs, NULL — <code>IS NULL</code> bilanmi?</li>
+<li>Jadvallar talabaning 2-amaliydagi jadvallarimi, variant mavzusiga mosmi? (<code>employees</code>, <code>orders</code> kabi begona jadvallar — shubhali)</li>
+<li>Skrinshotda sarlavhada <code>familiya_db</code>, so'rov va natija bitta rasmda? "Kutilgan natija" — bajarilmagan. Ikki ish bir xil — ikkalasiga 0.</li>
+</ol>
+<p class="small" style="margin:2px 0">Xato bilan topshirilgan so'rovga: xato matnini 2-betdagi jadvaldan topib, izohga "nima bo'lgan, qanday tuzatiladi" deb yozaman.</p>
+</div>
+
+</body>
+</html>

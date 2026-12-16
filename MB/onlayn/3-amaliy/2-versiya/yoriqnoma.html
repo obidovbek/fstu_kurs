@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>MB 3-amaliy, 2-versiya — dars paytida</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.3pt; line-height: 1.32; color: #111; margin: 0; }
+  h1 { font-size: 15pt; margin: 0; color: #1F3864; }
+  .sub { color: #444; font-size: 9.8pt; border-bottom: 1.5px solid #2E75B6; padding: 2px 0 4px; margin-bottom: 7px; }
+  h2 { font-size: 11.6pt; color: #1F3864; margin: 9px 0 3px; }
+  table { border-collapse: collapse; width: 100%; margin: 3px 0 5px; }
+  th, td { border: 1px solid #b9b9b9; padding: 2.5px 5px; vertical-align: top; text-align: left; }
+  th { background: #EEF2F7; font-weight: 600; }
+  td.t { white-space: nowrap; font-weight: 600; width: 12mm; }
+  td.s { white-space: nowrap; width: 11mm; color: #444; }
+  td.c, th.c { text-align: center; }
+  td.n { white-space: nowrap; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; }
+  .box { border: 1px solid #b9b9b9; padding: 4px 8px; margin: 4px 0 6px; }
+  .a { font-weight: 700; color: #1F3864; }
+  .r { color: #C00000; }
+  ol, ul { margin: 2px 0 4px 17px; padding: 0; }
+  li { margin: 1px 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .small { font-size: 9.6pt; color: #222; }
+  table.ex td, table.ex th { font-size: 9.6pt; padding: 2px 4px; }
+  table.ex td:first-child { white-space: nowrap; color: #444; width: 10mm; }
+  table.ex { table-layout: fixed; }
+  .p2 { font-size: 10pt; line-height: 1.28; }
+  .p2 td, .p2 th { padding: 2px 5px; }
+  .p2 h2 { margin: 7px 0 2px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== 1-BET ===================== -->
+<div class="page">
+<h1>MB 3-amaliy, 2-versiya · SELECT Universitet bazasida</h1>
+<div class="sub">Du 14.12, 14:10 (BBB 23047) · <code>2-versiya/slaydlar.pdf</code> — 55 ta · <code>namoyish.sql</code> · baza <code>karimov_univer2</code> · har misol: A — ma'lumot va natija, B — so'rov</div>
+
+<div class="box"><b>Darsdan oldin:</b> ☐ <code>karimov_univer2</code> bor, 2–12-bloklar sinab ko'rilgan, jadvallar DROP qilingan &nbsp; ☐ <code>namoyish.sql</code> Bloknotda, 1-blok nusxalashga tayyor (2 811 belgi; chat olmasa — Shared notes) &nbsp; ☐ Query Tool shrifti 16<br>
+<b>15 daqiqa oldin:</b> ☐ BBB, <code>slaydlar.pdf</code> — <u>2-versiyadagisi</u> &nbsp; ☐ yozib olishni yoqish &nbsp; ☐ Polling: A/B/C/D shabloni<br>
+<b>Qoidalar:</b> 1-blokka 2 daqiqadan ortiq kutmayman · A slaydda "chatga" — 30–40 soniya, qolganida 10 soniya pauza → B · pgAdmin'ga 5 marta: sl. 2, 20, 28, 45, 52</div>
+
+<h2>Dars oqimi</h2>
+<table>
+<tr><th>Vaqt</th><th>Slayd</th><th>Nima qilaman</th><th>Nima deyman / javob</th></tr>
+<tr><td class="t">0–7</td><td class="s">1–5</td><td>Ekranni ulashaman: Create → Cancel. 1-blok chatga → F5 → <code>INSERT 0 24</code>. Ma'lumotni ko'rsataman</td><td>"Eskisiga tegmaymiz." Telefon <code>[null]</code> — Yusupova, Hamidov; Iqtisodiyot dekani <code>[null]</code>. Shkala: 90+ — 5, 70–89 — 4, 60–69 — 3. "O'zingizda yozib, natijani solishtiring." Dars yozilyapti</td></tr>
+<tr><td class="t">7–11</td><td class="s">6–9</td><td>Ustunlar, AS, DISTINCT</td><td><code>SELECT *</code> — "keraklisini yozing". 6 kredit — 180 soat, AS'siz — <code>?column?</code>. 24 sana → 3 kun</td></tr>
+<tr><td class="t">11–17</td><td class="s">10–16</td><td>KI-25 (chatga) · qarzdorlar (chatga) · matn va sana · MB 90+ (chatga)</td><td><code>'KI-25'</code> emas — <code>1</code>. Hamidov 60 — o'tdi (<code>&lt;=</code> tuzog'i). <code>'G''ulomov'</code>. Ergasheva KT 96 — fan boshqa. Sobirova 90 — <code>&gt;</code> tuzog'i</td></tr>
+<tr><td class="t">17–24</td><td class="s">17–21</td><td>"va" → OR, IN · so'rovnoma 1 · pgAdmin: A va C</td><td>AND → 0: "ikki guruhda o'qimaydi". <span class="a">So'rovnoma 1: C</span>. "Karimov 86 — qarzdormi?" 2 + 3 × 4 = 14: AND — ko'paytirish. A 11, B 0, C 3</td></tr>
+<tr><td class="t">24–28</td><td class="s">22–26</td><td>BETWEEN (chatga) · LIKE · shablonlar</td><td>89 va 70 — chegaralar kiradi. "To… Sardor" → Tolipov. Ergasheva ≠ <code>'%ova'</code>. <code>'to%'</code> — 0, ILIKE — 2</td></tr>
+<tr><td class="t">28–32</td><td class="s">27–30</td><td>So'rovnoma 2 · pgAdmin: <code>= NULL</code> · NULL tuzog'i</td><td><span class="a">So'rovnoma 2: B</span>. "Xato bermaydigan xato." Jurnaldagi bo'sh katak. Kutamiz 2, chiqadi 1: "Iqtisodiyot qani?" → <code>OR dekan IS NULL</code></td></tr>
+<tr><td class="t">32–35</td><td class="s">31–35</td><td>KI-25 alifbo (chatga) · top 3 · eng yosh</td><td>ORDER BY'siz tartib yo'q. "Avval saralaydi, keyin kesadi." Bugun Ergashevaning tug'ilgan kuni</td></tr>
+<tr><td class="t">35–38</td><td class="s">36–38</td><td>MB hisoboti (chatga) · COUNT turlari</td><td>10 qator → 1: 10 · 76.5 · 45 · 95. <code>COUNT(telefon)</code> — 10: NULL sanalmaydi</td></tr>
+<tr><td class="t">38–46</td><td class="s">39–45</td><td>Guruhlar (chatga) · fanlar (taxmin) · reyting (chatga) · pgAdmin: ataylab xato</td><td>12 qator → 3 uyum → 3 qator. Eng qiyin — Oliy mat. 73.4. Ergasheva 94.0. Xato: "KI-25 da 5 familiya — qaysini yozay?"</td></tr>
+<tr><td class="t">46–51</td><td class="s">46–50</td><td>A'lochilar · so'rovnoma 3 · Karimov misoli</td><td><span class="a">So'rovnoma 3: D</span>. 7, 11, 2. Karimovda 94 bor, lekin o'rtachasi 84.7: WHERE — bahoga, HAVING — o'rtachaga</td></tr>
+<tr><td class="t">51–56</td><td class="s">51–52</td><td>IT Park: "qaysi bandlar?" (chatga) · pgAdmin</td><td>24 → 16 → 12 uyum → 4. Karimov 80.0 — "94 ni WHERE tashladi". <code>ortacha</code> HAVING'da yo'q</td></tr>
+<tr><td class="t">56–60</td><td class="s">53–55</td><td>Xatolar · so'rovnoma 4 · uyga</td><td><span class="a">So'rovnoma 4: A</span>. Uyga: <code>familiya_db</code> (Universitet emas!), 10 so'rov + 4 skrinshot, <b>Cho 16.12, 23:59</b>. Ertaga Se 14:10 — JOIN. Yozishni to'xtataman</td></tr>
+</table>
+<p class="small" style="margin:2px 0">Vaqt kam bo'lsa tashlab ketiladi: sl. 9, 21, 26, 35, 38, 50 (har biri ~1 daqiqa). 30 daqiqalik variant: 2–5 → 10–13 → 17–20 → 27–30 → 33–34 → 36–37 → 39–40 → 45 → 46–48 → 51–52 → 55.</p>
+</div>
+
+<!-- ===================== 2-BET ===================== -->
+<div class="page p2">
+<h2 style="margin-top:0">Misollar: savol → so'rov → natija</h2>
+<table class="ex">
+<colgroup><col style="width:10mm"><col style="width:29mm"><col style="width:81mm"><col></colgroup>
+<tr><th>Sl.</th><th>Savol</th><th>So'rovning asosiy qismi</th><th>Natija</th></tr>
+<tr><td>6–7</td><td>Dekanatga ro'yxat</td><td><code>SELECT familiya, ism, telefon</code></td><td>12 qator, 2 ta <code>[null]</code></td></tr>
+<tr><td>8</td><td>Fan necha soat</td><td><code>kredit * 30 AS soat</code></td><td>180 · 150 · 180</td></tr>
+<tr><td>9</td><td>Imtihon kunlari</td><td><code>SELECT DISTINCT sana</code></td><td>3 kun: 10, 11, 12-dekabr</td></tr>
+<tr><td>10–11</td><td>KI-25 ro'yxati</td><td><code>WHERE guruh_id = 1</code></td><td>5 talaba (id 1, 2, 6, 7, 10)</td></tr>
+<tr><td>12–13</td><td>Qarzdorlar</td><td><code>WHERE ball &lt; 60</code></td><td>4 · <code>&lt;= 60</code> bilan 5 (Hamidov 60)</td></tr>
+<tr><td>14</td><td>G'ulomov · 2007+</td><td><code>= 'G''ulomov'</code> · <code>&gt;= '2007-01-01'</code></td><td>1 · 2 (Abdullayev, Tolipov)</td></tr>
+<tr><td>15–16</td><td>MB 5 baho</td><td><code>fan_id = 1 AND ball &gt;= 90</code></td><td>Rahimova 92, Ergasheva 95, Sobirova 90</td></tr>
+<tr><td>17–18</td><td>KI-25 va IQ-24</td><td><code>guruh_id = 1 OR guruh_id = 3</code> · <code>IN (1, 3)</code></td><td>8 · AND bilan — 0</td></tr>
+<tr><td>20</td><td>MB/KT qarzdorlari</td><td><code>(fan_id = 1 OR fan_id = 2) AND ball &lt; 60</code></td><td>A 11 · B 0 · C 3 · IN 3</td></tr>
+<tr><td>21</td><td>1-kurs, 2007+</td><td><code>(guruh_id = 1 OR guruh_id = 2) AND …</code></td><td>qavssiz 6 · qavsli 2</td></tr>
+<tr><td>22–23</td><td>4 baholilar</td><td><code>ball BETWEEN 70 AND 89</code></td><td>9 (89 va 70 ham) · 2006-yil → 5</td></tr>
+<tr><td>24–25</td><td>"To… Sardor"</td><td><code>familiya LIKE 'To%' AND ism = 'Sardor'</code></td><td>Tolipov Sardor (12)</td></tr>
+<tr><td>26</td><td>Shablonlar</td><td><code>'%ova'</code> · <code>'%mat%'</code> · <code>'_o%'</code> · <code>'+99890%'</code></td><td>4 · 2 · 4 · 3 · <code>'to%'</code> 0 · ILIKE 2</td></tr>
+<tr><td>27–29</td><td>Telefoni yo'q</td><td><code>WHERE telefon IS NULL</code></td><td>Yusupova, Hamidov · <code>= NULL</code> 0</td></tr>
+<tr><td>30</td><td>Nazarov emas</td><td><code>dekan &lt;&gt; 'Nazarov B.' OR dekan IS NULL</code></td><td>OR'siz 1 → 2 (Iqtisodiyot)</td></tr>
+<tr><td>31–32</td><td>KI-25 alifbo</td><td><code>WHERE guruh_id = 1 ORDER BY familiya</code></td><td>Abdullayev … Rahimova</td></tr>
+<tr><td>33–34</td><td>MB top 3</td><td><code>ORDER BY ball DESC LIMIT 3</code></td><td>Ergasheva, Rahimova, Sobirova</td></tr>
+<tr><td>35</td><td>Eng yosh</td><td><code>ORDER BY tugilgan_sana DESC LIMIT 1</code></td><td>Tolipov · eng katta — Yusupova</td></tr>
+<tr><td>36–37</td><td>MB hisoboti</td><td><code>COUNT, AVG, MIN, MAX … fan_id = 1</code></td><td>10 · 76.5 · 45 · 95</td></tr>
+<tr><td>38</td><td>COUNT turlari</td><td><code>COUNT(*)</code> · <code>COUNT(telefon)</code> · <code>DISTINCT</code></td><td>12 · 10 · 3 · <code>SUM(kredit)</code> 17</td></tr>
+<tr><td>39–40</td><td>Guruhda nechta</td><td><code>GROUP BY guruh_id</code></td><td>KI-25 5 · SI-25 4 · IQ-24 3</td></tr>
+<tr><td>41–42</td><td>Eng qiyin fan</td><td><code>GROUP BY fan_id ORDER BY ortacha</code></td><td>Oliy mat. 73.4 · MB 76.5 · KT 78.8</td></tr>
+<tr><td>43–44</td><td>Reyting</td><td><code>GROUP BY talaba_id ORDER BY ortacha DESC</code></td><td>7 94.0 · 11 91.5 · 2 90.5 … 8 52.5</td></tr>
+<tr><td>45</td><td>Ataylab xato</td><td><code>SELECT guruh_id, familiya, COUNT(*)</code></td><td><span class="r">must appear in the GROUP BY clause</span></td></tr>
+<tr><td>46–48</td><td>A'lochilar</td><td><code>HAVING AVG(ball) &gt;= 90</code></td><td>Ergasheva, Sobirova, Rahimova</td></tr>
+<tr><td>49</td><td>WHERE bilan-chi?</td><td><code>WHERE ball &gt;= 90</code> (DISTINCT)</td><td>1, 2, 7, 11 — Karimov ham</td></tr>
+<tr><td>50</td><td>Yana HAVING</td><td><code>HAVING COUNT(*) = 3</code> · <code>HAVING COUNT(*) &gt;= 4</code></td><td>Karimov, Ergasheva · KI-25, SI-25</td></tr>
+<tr><td>51–52</td><td>IT Park</td><td><code>fan_id IN (1, 2)</code> · <code>HAVING AVG(ball) &gt;= 85</code></td><td>Ergasheva, Rahimova, Sobirova, Qodirov</td></tr>
+</table>
+<p class="small" style="margin:2px 0">Ismlar: 1 Karimov · 2 Rahimova · 3 Toshmatov · 4 Yusupova · 5 G'ulomov · 6 Qodirov · 7 Ergasheva · 8 Hamidov · 9 Nurmatova · 10 Abdullayev · 11 Sobirova · 12 Tolipov. Fanlar: 1 MB · 2 KT · 3 Oliy matematika. Guruhlar: 1 KI-25 · 2 SI-25 · 3 IQ-24.</p>
+
+<div class="two">
+<div>
+<h2>So'rovnomalar</h2>
+<table>
+<tr><th>№</th><th>Savol</th><th class="c">Javob</th></tr>
+<tr><td>1</td><td>MB yoki KT qarzdorlari — qaysi so'rov? (sl. 19)</td><td class="c a">C — qavs</td></tr>
+<tr><td>2</td><td><code>telefon = NULL</code> nechta qator? (sl. 28)</td><td class="c a">B — 0 ta</td></tr>
+<tr><td>3</td><td>O'rtacha 90+ sharti qayerda? (sl. 47)</td><td class="c a">D — HAVING</td></tr>
+<tr><td>4</td><td>Bandlarning yozilish tartibi (sl. 54)</td><td class="c a">A</td></tr>
+</table>
+</div>
+<div>
+<h2>Bajarilish tartibi (sl. 52)</h2>
+<table>
+<tr><th>Yoziladi</th><td>SELECT</td><td>FROM</td><td>WHERE</td><td>GROUP BY</td><td>HAVING</td><td>ORDER BY</td></tr>
+<tr><th>Bajariladi</th><td class="c a">5</td><td class="c a">1</td><td class="c a">2</td><td class="c a">3</td><td class="c a">4</td><td class="c a">6</td></tr>
+</table>
+<p class="small" style="margin:2px 0">Shuning uchun <code>AS</code> nomi WHERE va HAVING'da ishlamaydi, ORDER BY'da ishlaydi. AND — OR'dan oldin.</p>
+</div>
+</div>
+</div>
+
+<!-- ===================== 3-BET ===================== -->
+<div class="page p2">
+<h2 style="margin-top:0">Xato chiqsa</h2>
+<table>
+<tr><th style="width:70mm">Xato / belgi</th><th>Sabab → nima qilish</th></tr>
+<tr><td><code>relation "talaba" does not exist</code></td><td>Query Tool boshqa bazada (<code>postgres</code>) → sarlavhani tekshirish, <code>familiya_univer2</code> → Query Tool</td></tr>
+<tr><td><code>relation "fakultet" already exists</code></td><td>1-blok ikkinchi marta → hech narsa qilmang, jadvallar bor</td></tr>
+<tr><td><code>syntax error at end of input</code></td><td>Chatdan 1-blok to'liq ko'chmagan → B reja, keyin Shared notes'dan</td></tr>
+<tr><td><code>syntax error at or near "ulomov"</code></td><td><code>'G'ulomov'</code> → <code>'G''ulomov'</code></td></tr>
+<tr><td><code>column "Karimov" does not exist</code></td><td>Matn qo'sh qo'shtirnoqda → <code>'Karimov'</code></td></tr>
+<tr><td><code>invalid input syntax for type integer: "KI-25"</code></td><td><code>guruh_id</code> ga guruh nomi → <code>guruh_id = 1</code> (nomi bilan — ertaga JOIN)</td></tr>
+<tr><td><code>operator does not exist: date &gt;= integer</code></td><td>Sana qo'shtirnoqsiz → <code>'2007-01-01'</code></td></tr>
+<tr><td><code>syntax error at or near "WHERE"</code></td><td>Bandlar tartibi buzilgan (ORDER BY WHERE'dan oldin) → yozilish tartibi</td></tr>
+<tr><td>Xato yo'q, natija bo'sh</td><td><code>= NULL</code> → <code>IS NULL</code>; <code>'karimov'</code> ≠ <code>'Karimov'</code> → jadvaldagidek yoki ILIKE; <code>BETWEEN 89 AND 70</code> → avval kichigi</td></tr>
+<tr><td>Familiyalar "ism" ustunida</td><td><code>SELECT familiya ism</code> — vergul tushib qolgan → <code>familiya, ism</code></td></tr>
+<tr><td>Ortiqcha qatorlar (Karimov 86 qarzdorlarda)</td><td><code>A OR B AND C</code> → <code>(A OR B) AND C</code> yoki IN</td></tr>
+<tr><td>Iqtisodiyot chiqmadi</td><td><code>&lt;&gt;</code> NULL'ni o'tkazmaydi → <code>OR dekan IS NULL</code></td></tr>
+<tr><td><code>must appear in the GROUP BY clause</code></td><td>Ustunni GROUP BY'ga qo'shish yoki SELECT'dan olib tashlash</td></tr>
+<tr><td><code>aggregate functions are not allowed in WHERE</code></td><td>Shartni HAVING'ga</td></tr>
+<tr><td><code>column "ortacha" does not exist</code></td><td>WHERE/HAVING'da AS nomi → ifodaning o'zi: <code>AVG(ball)</code></td></tr>
+</table>
+
+<div class="box"><b>B reja:</b> <code>DROP TABLE IF EXISTS baho, talaba, fan, guruh, fakultet;</code> → 1-blok qaytadan. pgAdmin ishlamasa — onecompiler.com/postgresql (1-blok tepada, so'rov pastida, Run).</div>
+
+<div class="two">
+<div>
+<h2 style="margin-top:4px">Tez javoblar</h2>
+<ul class="small">
+<li><b>MySQL bo'ladimi?</b> Ha. ILIKE yo'q — oddiy LIKE harfni farqlamaydi</li>
+<li><b><code>&lt;&gt;</code> yoki <code>!=</code>?</b> Ikkalasi ham; standart — <code>&lt;&gt;</code></li>
+<li><b>COUNT(*) va COUNT(1)?</b> Bir xil. <code>COUNT(ustun)</code> — NULL'siz</li>
+<li><b>Nega guruh nomi emas, raqami?</b> <code>talaba</code> da faqat <code>guruh_id</code>. Nomini olish — JOIN, ertaga</li>
+<li><b>Eski <code>familiya_univer</code> da ishlasam?</b> Natijalar slayddagidan farq qiladi — <code>familiya_univer2</code> da</li>
+<li><b>Tartib menikidan boshqacha?</b> ORDER BY yo'q — tartib kafolatlanmaydi</li>
+<li><b>AVG nega 76.5000000000000000?</b> Kasr — <code>ROUND(…, 1)</code></li>
+<li><b>Uy vazifasi qaysi bazada?</b> <code>familiya_db</code>, o'z varianti jadvallari; Universitet emas</li>
+<li><b>BETWEEN chegarani oladimi?</b> Ha, ikkalasini. Avval kichigi</li>
+</ul>
+</div>
+<div>
+<h2 style="margin-top:4px">Baza bo'yicha faktlar</h2>
+<p class="small" style="margin:0 0 3px">3 fakultet (Iqtisodiyot dekani NULL) · 3 guruh: KI-25 — 5, SI-25 — 4, IQ-24 — 3 · 12 talaba, telefonsiz 2 · 3 fan: 6, 5, 6 kredit · 24 baho: MB 10, KT 6, Oliy mat. 8 · qarzdorlar 4, Hamidov aniq 60 · chegarada: Sobirova 90, Rahimova 89, Yusupova 70 · o'rtacha: MB 76.5, KT 78.8, Oliy mat. 73.4 · Karimov: 94 bor, o'rtacha 84.7, MB+KT 80.0</p>
+<h2>Bilmagan savolga</h2>
+<ul class="small">
+<li>"Yaxshi savol — keling, hozir bazada sinab ko'ramiz."</li>
+<li>"Xato matnini LMS forumiga yozing, ko'rib javob beraman."</li>
+<li>Taxmin qilib javob bermayman.</li>
+</ul>
+</div>
+</div>
+
+<h2>Uy vazifasini tekshirish — har ishga 5 savol</h2>
+<ol class="small">
+<li>10 ta so'rov bormi, har biri o'z bandini ishlatadimi: AS · AND · OR/NOT qavs bilan · IN · BETWEEN · LIKE · IS NULL · ORDER BY + LIMIT · 3+ agregat · GROUP BY + HAVING?</li>
+<li><code>-- Savol:</code> dagi savolga so'rov aynan javob beradimi? ("har bir … bo'yicha" — GROUP BY bormi, "eng … 3 ta" — ORDER BY bormi?)</li>
+<li>AND va OR aralash joyda qavs, NULL — <code>IS NULL</code> bilanmi?</li>
+<li>Jadvallar talabaning o'z variantidagi jadvallarmi? Darsdagi <code>talaba</code>/<code>baho</code> so'rovlari, 12 talaba, 24 baho — o'z ishi emas.</li>
+<li>Skrinshotda sarlavhada <code>familiya_db</code>, so'rov va natija bitta rasmda? "Kutilgan natija" — bajarilmagan. Ikki ish bir xil — ikkalasiga 0.</li>
+</ol>
+</div>
+
+</body>
+</html>

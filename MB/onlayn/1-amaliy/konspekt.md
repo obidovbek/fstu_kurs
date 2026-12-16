@@ -1,142 +1,105 @@
-# MB 1-amaliy — MBBT o'rnatish va ER-diagramma
+# MB 1-amaliy — PostgreSQL, birinchi so'rov va ER-diagramma
 
-**Qachon:** payshanba, 10.12.2026, 15:20 · BigBlueButton (kurs 19, BBB 23045) — 1-ma'ruza bilan bir kunda, ma'ruzadan keyin (ma'ruza materiallari: `MB/onlayn/1-maruza/`). D7, D5, D3 guruhlar — dushanba 14.12, 15:20 (kurs 36).
-**Dasturdan:** A1 (MB dasturlarini o'rnatish va sozlash), A2 (mohiyat–aloqa diagrammasini qurish, relyatsion modelga o'tish).
-**Slaydlar:** `slaydlar.pdf` (26) · **dars paytida:** `yoriqnoma.pdf`.
-**Maqsad:** dars oxirida har bir talabada 2 narsa bo'lsin:
-1. Kompyuterida ishlaydigan MBBT (PostgreSQL) va o'z familiyasi bilan nomlangan **birinchi baza**.
-2. O'z predmet sohasi bo'yicha **ER-diagrammaning boshlanishi** (draw.io'da kamida mohiyatlar va kalitlar).
+**Qachon:** o'zbek guruh — payshanba, 10.12.2026, 15:20 (BBB 23045, kurs 19). D7, D5, D3 guruhlar — dushanba, 14.12, 15:20 (kurs 36).
+**Materiallar:** `slaydlar.pdf` (28 ta, BBB'ga yuklanadi), `slaydlar.pptx` (tahrirlash uchun, generator: `MB/onlayn/make_slides_1amaliy.py`), `namoyish.sql` (darsda bajariladigan va chatga tashlanadigan kod), `yoriqnoma.pdf` (dars paytida), `tayyorgarlik.md` (darsdan oldin o'qish uchun), `topshiriq.md` (LMS uchun).
+**Dasturdan:** A1 — MB dasturlarini o'rnatish va sozlash, A2 — ER-diagramma va relyatsion modelga o'tish.
 
-> **Sizga eslatma:** bu amaliyot — "qurol tayyorlash" darsi. Talabalarning yarmi o'rnatishda qiynaladi — bunga vaqt ajratilgan (5–20 daqiqa), lekin 20-daqiqadan keyin o'rnatishga qaytmang: qolganlar brauzerdagi muhitda (onecompiler) ishlaydi va o'rnatishni uyda tugatadi. Eng muhim blok — **ER-diagramma namoyishi (25–45)**, 12.12 dagi 2-amaliyot shu diagrammadan jadvallar yaratadi.
-> **Ma'ruzadan keyin:** kalitlar va normallashtirish ma'ruzada aytilgan — 20–25 blokda ularni takrorlamang, faqat "ma'ruzadagi vedomostdan chiqqan 5 jadvalni endi chizamiz" deb bog'lang.
+Dars oxirida talaba uchta narsani qila olsin:
+1. O'z kompyuterida (yoki onecompiler'da) baza ochadi va birinchi so'rovni bajaradi.
+2. Oddiy gapdan mohiyatlarni ajratadi, aloqa turini (1:1, 1:N, M:N) aniqlaydi, M:N uchun oraliq jadval qo'yadi.
+3. LeetCode masalasidagi jadval tavsifini o'qib, uning ER-diagrammasini chiza oladi.
 
-**Tanlov:** namoyish va talabalar uchun — **PostgreSQL + pgAdmin 4** (bitta o'rnatuvchida ikkalasi keladi). MySQL'da ishlamoqchi bo'lganlarga ruxsat (1–4-amaliyotlar ikkalasida bir xil), lekin namoyish PostgreSQL'da. DBeaver — ixtiyoriy.
+## 2026-12-12 dagi o'zgarishlar
 
-### Vaqt kam bo'lsa — 30 daqiqalik variant
-Ma'ruza va amaliyot bitta soatga to'g'ri kelsa: sl. 1–4 o'tkazib yuboriladi · o'rnatish (sl. 5–10) — faqat sl. 7–8 (5 qadam + pgAdmin, 3 daq), qolgani uyga · ER tushunchalari (sl. 11–15) o'tkazib yuboriladi (ma'ruzada bor) · **draw.io namoyishi (sl. 16–20) to'liq, 15 daq** · variant (sl. 21–22) 5 daq · topshiriq (sl. 23–24) 3 daq.
-
----
+- **Olib tashlandi:** 9 dars jadvali va ball taqsimoti, "MBBT bormi?" va "port nechchi?" so'rovnomalari, 30 variant ro'yxati, "chatga yozing" bloki, topshiriq va 100 ballik mezon slaydlari (ular `topshiriq.md` da va LMS'da), "5 ta tushuncha" jadvali, emoji.
+- **Qo'shildi:** "Baza har kuni siz bilan" (Telegram, Click/Payme, Uzum, Yandex Go, HEMIS/LMS), "Nega Excel emas?", birinchi so'rov — LeetCode 595 (Markaziy Osiyo davlatlari bilan), mohiyatni gapdagi otlardan topish, har aloqa turiga 3–4 hayotiy misol, "Tez o'yin" (8 juftlik), hayotdagi oraliq jadvallar (chipta, buyurtma tarkibi, a'zolik, qabul), LeetCode bloki: 183, mustaqil 1280 / 181 / 1729, "yomon loyiha" 1527.
+- Slaydlar endi PPTX (PowerPoint'da tahrirlanadi), uslub 2-amaliy bilan bir xil. Sizning `mb-1-amaliy slide.pptx` faylingizga tegilmadi.
 
 ## Vaqt rejasi (60 daqiqa)
 
 | Vaqt | Slayd | Blok | Natija |
 |---|---|---|---|
-| 0–5 | 1–4 | Kirish va tashkiliy | 6 amaliyot rejasi, topshiriq qoidasi, variant |
-| 5–20 | 5–10 | 1. MBBT: o'rnatish va birinchi baza | `familiya_db` bazasi, birinchi so'rov |
-| 20–25 | 11–15 | 2. ER-model: 5 ta tushuncha | Mohiyat, atribut, kalit, aloqa, kardinallik |
-| 25–45 | 16–20 | 3. draw.io'da ER-diagramma (ASOSIY) | "Universitet" misoli: 1:N, M:N, crow's foot |
-| 45–55 | 21–22 | 4. Talabalar o'z variantini boshlaydi | Chatda mohiyatlar ro'yxati, 2–3 ta ekran |
-| 55–60 | 23–26 | Topshiriq va keyingi dars | Nima topshiriladi, qachon |
+| 0–4 | 1–3 | Kirish: baza har kuni siz bilan | 2–3 talaba qaysi ilovani ochganini aytadi |
+| 4–8 | 4–5 | MBBT, Excel'dan farqi, server va mijoz | — |
+| 8–18 | 6–10 | O'rnatish, birinchi baza, LeetCode 595 | `familiya_db`, birinchi so'rov, so'rovnoma 1 |
+| 18–27 | 11–16 | ER: mohiyat, kalit, aloqa turlari, tez o'yin, qarg'a oyog'i | chatda o'yin javoblari |
+| 27–38 | 17–20 | draw.io'da "Universitet" (jonli), M:N | diagramma, so'rovnoma 2 |
+| 38–50 | 21–25 | LeetCode: sxemani o'qish, 183, mustaqil 3 ta, 1527 | chatda A/B/C javoblari |
+| 50–60 | 26–28 | Tipik xatolar, test savoli, uyga vazifa | so'rovnoma 3 |
 
-Har blok oxirida bitta BBB so'rovnoma (Polling) — davomat ham bo'ladi.
+Eng muhim bloklar — draw.io namoyishi (27–38) va LeetCode jadvallari (38–50): keyingi amaliyot shu diagrammadan jadval yasaydi. O'rnatishga 10 daqiqadan ortiq bermang — o'rnata olmaganlar onecompiler'da ishlaydi va uyda tugatadi.
 
----
+### Vaqt kam bo'lsa — 30 daqiqalik variant
 
-## 0–5 daqiqa · Kirish (sl. 1–4)
-
-- "Ma'ruzada MB nima ekanini va jadvallarni qanday to'g'ri bo'lishni ko'rdik. Endi ikki ish qilamiz: kompyuterga ma'lumotlar bazasi serverini o'rnatamiz va o'z mavzungiz bo'yicha bazaning 'chizmasini' — ER-diagrammani boshlaymiz."
-- "Keyingi 5 ta amaliyot shu chizma ustiga quriladi: shanba kuni (12.12, 14:10) undan jadvallar yasaymiz, keyin so'rovlar yozamiz."
-- **Variant:** "Har kim o'z mavzusini jurnaldagi raqamiga qarab oladi — 30 ta mavzu ro'yxati slaydda va LMS'da. Raqamingiz 30 dan katta bo'lsa — 30 ni ayiring (31 → 1)."
-- **Qoida:** "Qabul qilinadi: `.drawio` fayl + PNG rasm + o'z kompyuteringizdan skrinshot (baza nomida familiyangiz). AI yozib bergan matn-hisobot qabul qilinmaydi."
-- "Dars yozib olinyapti."
-
-**So'rovnoma 0:** "Kompyuteringizda MBBT bormi?" — PostgreSQL bor / MySQL bor / Hech narsa yo'q / Faqat telefon.
+sl. 1–2 (2 daq) → sl. 7–10: birinchi baza va 595, o'rnatishni uyga (6 daq) → sl. 13–15: aloqa turlari va tez o'yin (5 daq) → sl. 18–19: "Universitet" tayyor rasm bilan, jonli chizmasdan (7 daq) → sl. 22–24: LeetCode 183 va mustaqil uchtasi (8 daq) → sl. 28 (2 daq).
 
 ---
 
-## 5–20 daqiqa · 1-blok: MBBT o'rnatish va birinchi baza (sl. 5–10)
+## 0–4 · Kirish (sl. 1–3)
 
-**Bir gapda:** *MBBT — ma'lumotlarni saqlaydigan, himoya qiladigan va SQL so'rovlariga javob beradigan server-dastur.* PostgreSQL, MySQL, Oracle, MS SQL Server, SQLite.
+- "Bugun ertalabdan beri hech bo'lmasa bitta bazaga murojaat qilgansiz." sl. 2 jadvalini qatorma-qator o'qing, 2–3 talabadan so'rang: "Bugun qaysi ilovani ochdingiz?" — javobini jadvaldagi qatorga bog'lang.
+- Pastdagi gap: "Shu LMS ichida 400 dan ortiq jadval bor. Sizning bahoyingiz — `mdl_grade_grades` degan jadvaldagi bitta qator."
+- sl. 3: uch ish — birinchi so'rov, chizma, LeetCode. "Uyga — o'z variantingiz bo'yicha chizma; keyingi amaliyotda undan jadvallar yasaymiz." Dars yozib olinayotganini ayting.
 
-**Server va mijoz:** server (PostgreSQL) fonda ishlaydi, 5432-portni tinglaydi; mijoz (pgAdmin, DBeaver, psql) — biz yozadigan oyna. "Telegram ilovasi — mijoz, Telegram serverlari — server. Bu yerda ikkalasi sizning kompyuteringizda."
+## 4–8 · MBBT va server–mijoz (sl. 4–5)
 
-**O'rnatish qadamlari (sl. 7):**
-1. postgresql.org/download → Windows → "Download the installer" (EDB) → so'nggi versiya, Windows x86-64.
-2. Komponentlar — **PostgreSQL Server, pgAdmin 4, Command Line Tools** (Stack Builder kerak emas).
-3. Parol — `postgres` foydalanuvchisi uchun. **Yozib qo'ying!**
-4. Port — **5432**. Locale — Default.
-5. Pusk → **pgAdmin 4** → Servers → PostgreSQL → parol.
+- MBBT — saqlaydi, himoya qiladi, so'rovga javob beradi. PostgreSQL — darslarda, MySQL ham mumkin, SQLite — telefonda, Oracle va MS SQL — pullik.
+- **Nega Excel emas** — to'rt sabab: qatorlar chegarasi (1 048 576), bir vaqtda ko'p foydalanuvchi, noto'g'ri qiymatni to'xtatish, "yo hammasi, yo hech narsa" (tok o'chsa to'lov yarim qolmaydi).
+- Server va mijoz: "pgAdmin — pult, PostgreSQL — televizor. pgAdmin'ni yopsangiz ham server ishlayveradi."
 
-**Jonli namoyish (sl. 8, ~5 daqiqa):**
-1. Databases → o'ng tugma → **Create → Database** → `karimov_db` (o'z familiyangiz, kichik harf, lotin).
-2. `karimov_db` → **Query Tool** → ▶ (F5):
+## 8–18 · O'rnatish, birinchi baza, LeetCode 595 (sl. 6–10)
 
-```sql
-SELECT version(), current_database(), current_user, now();
-```
+1. sl. 6 — 5 qadamni tez o'qing, parolni yozib qo'yishni alohida ta'kidlang. O'rnatmaganlarga: onecompiler.com/postgresql.
+2. **Jonli (sl. 7):** pgAdmin → Databases → Create → Database → `karimov_db` (o'z familiyangiz) → Query Tool → `namoyish.sql` 1-blok → F5. "Shu ekran — uy vazifasining 1-skrinshoti."
+3. **LeetCode 595 (sl. 8):** `namoyish.sql` 2-blokni chatga tashlang. CREATE va INSERT'ni bajaring (Messages: `INSERT 0 6`). "Har bir so'zni keyinroq o'rganamiz, hozir ko'chirib bajaring."
+4. **So'rovnoma 1 (sl. 9)** — SELECT'dan **oldin**: "Qaysi biri katta davlat?" Keyin SELECT → F5.
+5. **Natija (sl. 10):** Uzbekistan va Russia. Javob **B**. "Qozog'iston dunyoda maydoni bo'yicha 9-o'rinda, lekin 2,72 mln km² — 3 mln dan kam, aholisi ~20 mln — 25 mln dan kam. Kompyuter 'taxminan'ni bilmaydi." Vaqt bo'lsa: `OR` → `AND` — faqat Russia qoladi.
 
-"Mana shu ekran — topshiriqning 1-skrinshoti."
+**Kutilgan natija (595):**
 
-3. Xuddi shuni SQL bilan: `CREATE DATABASE karimov_db2;` — "grafik oyna ham orqada aynan shu buyruqni yuboradi."
-
-**O'rnata olmaganlar (sl. 9):** onecompiler.com/postgresql — brauzerda, ro'yxatdan o'tmasdan. O'rnatishni uyda tugatish — 2-amaliyotgacha.
-
-**So'rovnoma 1 (sl. 10):** "PostgreSQL odatda qaysi portda ishlaydi?" — 80 / 3306 / **5432** / 1433.
-
----
-
-## 20–25 daqiqa · 2-blok: ER-model — 5 ta tushuncha (sl. 11–15)
-
-"Uy qurishdan oldin chizma chiziladi. Baza ham shunday. Ma'ruzadagi vedomostni 5 ta jadvalga bo'ldik — endi ularni chizma qilamiz."
-
-| Tushuncha | Ma'nosi | Misol |
+| name | population | area |
 |---|---|---|
-| **Mohiyat** | "narsa" — kelajakdagi jadval (ot!) | Talaba, Guruh, Fan |
-| **Atribut** | xususiyat — kelajakdagi ustun | familiya, tugilgan_sana |
-| **PK** | har yozuvni yagona aniqlaydi | talaba_id |
-| **Aloqa** | mohiyatlar orasidagi bog'lanish | Talaba guruhda o'qiydi |
-| **Kardinallik** | nechtasi nechtasiga | 1 guruh — N talaba |
+| Uzbekistan | 37000000 | 448978 |
+| Russia | 146000000 | 17098246 |
 
-- **1:1** talaba ↔ talaba kartasi · **1:N** guruh → talabalar · **M:N** talabalar ↔ fanlar → oraliq mohiyat *Baho*.
-- **Crow's foot**: ‖ = bitta, qarg'a oyog'i = ko'p; oyoq va FK "ko'p" tomonda. Chen usuli (LMS'dagi PDF) ham qabul qilinadi.
+## 18–27 · ER-model (sl. 11–16)
 
-**So'rovnoma 2 (sl. 15):** "Talaba va Fan — qaysi aloqa?" → **M:N**.
+- sl. 11: "Uyni chizmasiz qurmaysiz. Bazani ham." Chapda chizma (mohiyat), o'ngda baza (jadval) — bitta narsaning ikki ko'rinishi. Pastdagi to'rtta moslik: mohiyat → jadval, atribut → ustun, yozuv → qator, aloqa → FK.
+- sl. 12: **otlar usuli.** Uchta gapni o'qing, har gapda "qaysi so'zlar ot?" deb so'rang. Xususiyatlar (vagon, o'rin, narx) — atribut. Kalit — "pasport raqami": familiya kalit bo'lolmaydi.
+- sl. 13: **ikki savol** — "bitta A'da nechta B? bitta B nechta A'da?" Har qatordan bitta misolni ovoz chiqarib tekshiring.
+- sl. 14–15: **tez o'yin**, 2 daqiqa, chatga. Javoblar: 1) 1:N 2) M:N 3) 1:N 4) 1:1 5) M:N 6) M:N 7) 1:N 8) M:N. Bahs chiqsa yaxshi: "Muallif — kitob" (darslikda uchta muallif), "Ota-ona — bola" (M:N). Birinchi to'g'ri yozganni ismi bilan ayting.
+- sl. 16: ‖ — bitta, qarg'a oyog'i — ko'p. "Oyoq 'ko'p' tomonda, FK ham o'sha yerda." Chen usuli ham qabul.
 
----
+## 27–38 · draw.io va M:N (sl. 17–20)
 
-## 25–45 daqiqa · 3-blok: draw.io'da ER-diagramma (sl. 16–20) — ASOSIY
+1. Ekranni ulashing. app.diagrams.net → Device → Blank → **+ More Shapes** → **Entity Relation** → Apply.
+2. Jonli chizing (sl. 18 dagi rasm): fakultet → guruh → talaba, keyin fan va baho. Table shakli, birinchi qator — PK, qator qo'shish — qatorni tanlab **Ctrl+D**. Aloqa — **1 to Many** chizig'i, "1" jadvaldan "ko'p" jadvalga.
+3. Har chiziqda so'rang: "Bitta guruhda nechta talaba? Bitta talaba nechta guruhda?"
+4. sl. 19 — **M:N:** "Talabaga `fan_id` yozsak, u bitta fan o'qiydimi?" → o'rtaga baho, kaliti `(talaba_id, fan_id)`. O'ngdagi jadval — hayotdagi oraliq jadvallar: chipta (vagon, o'rin), buyurtma tarkibi (miqdor), a'zolik (admin), qabul (tashxis). "Oraliq jadvalning o'z ma'lumoti bor."
+5. File → Save as `karimov_er.drawio` + Export as → PNG.
+6. **So'rovnoma 2 (sl. 20):** **B** — "ko'p" tomondagi jadvalga.
 
-**Ochish (sl. 16):** app.diagrams.net → Device → Blank → **More Shapes** → ✔ **Entity Relation** → Apply.
+Agar draw.io qotsa — sl. 18 dagi tayyor rasm bilan tushuntiring.
 
-**Misol "Universitet" (sl. 17):**
-1. **Fakultet** — `fakultet_id` (PK), `nomi`, `dekan`.
-2. **Guruh** — `guruh_id` (PK), `nomi`, `kurs`, `fakultet_id` (FK).
-3. **Talaba** — `talaba_id` (PK), `familiya`, `ism`, `tugilgan_sana`, `telefon`, `guruh_id` (FK).
-4. **Fan** — `fan_id` (PK), `nomi`, `kredit`.
-5. **Baho** — `talaba_id` (PK, FK), `fan_id` (PK, FK), `ball`, `sana`.
+## 38–50 · LeetCode (sl. 21–25)
 
-**Chizish:** Table shakli → sarlavha → 1-qator PK → atributlar turlari bilan (`VARCHAR(50)`, `DATE`, `INT`) → **1 to many** chiziq "1" jadvaldan "ko'p" jadvalga → File → Save `karimov_er.drawio` + Export as → PNG.
+- sl. 21: LeetCode nima, **Study Plan → SQL 50**. Pastdagi lug'atni o'qing: primary key, foreign key, "no primary key, may contain duplicates", tarkibiy kalit.
+- sl. 22 — **183:** Customers 1:N Orders. Ma'lumotga qarab: Sam (3) va Joe (1) buyurtma bergan, Henry va Max — yo'q. "Uzum marketologi aynan shu ro'yxatga promokod yuboradi."
+- sl. 23 — **mustaqil, 3 daqiqa:** A) 1280, B) 181, C) 1729. Chatga: "A – M:N, oraliq Examinations ..." Kerak bo'lsa maslahat: "B va C da bitta jadval o'zi bilan bog'langan."
+- sl. 24 — **javoblar:**
+  - A) **M:N**, oraliq — Examinations. Alice matematikani 3 marta topshirgan — kalit yo'q, qatorlar takrorlanadi. Subjects'da kalit — fan nomining o'zi.
+  - B) **1:N o'zi bilan o'zi:** managerId → id. Rahbar ham xodim. Joe 70 000 oladi, rahbari Sam — 60 000.
+  - C) **M:N o'zi bilan o'zi:** Instagram obunasi, kalit `(user_id, follower_id)`. Users jadvali masalada yo'q, chizmada qo'shdik.
+- sl. 25 — **1527, yomon loyiha:** bitta katakda bir nechta kasallik. Qidirish uchun hiyla kerak (`LIKE 'DIAB1%' OR LIKE '% DIAB1%'`). To'g'risi: bemor — bemor_kasallik — kasallik (M:N). "Bitta katak — bitta qiymat" (1-ma'ruzadagi 1NF).
 
-Har chiziqda so'rang: "Bitta guruhda nechta talaba? Bitta talaba nechta guruhda?"
+SQL yechimlarni talabalarga ko'rsatish shart emas (ular 3–4-amaliyda). So'rashsa — `tayyorgarlik.md` 11-bo'limida bor, hammasi tekshirilgan.
 
-**M:N (sl. 18):** "Talabaga `fan_id` yozsak — talaba bitta fan o'qiydimi?" → o'rtaga **Baho**. **M:N = ikkita 1:N.**
+## 50–60 · Xatolar, test, uyga (sl. 26–28)
 
-**Tipik xatolar (sl. 19):** PK yo'q yoki familiya PK · FK "1" tomonda · M:N oraliqsiz · bitta katakda bir nechta qiymat · `yoshi` · mohiyat o'rniga fe'l.
-
-**So'rovnoma 3 (sl. 20):** "1:N aloqada FK qaysi jadvalga?" → **"Ko'p" tomonidagi**.
-
----
-
-## 45–55 daqiqa · 4-blok: O'z variantingiz (sl. 21–22)
-
-- "Variantingizni toping. 3 daqiqada chatga: raqam · mavzu · 4–5 mohiyat. Masalan: '18 — Kutubxona: Kitob, Muallif, Kitobxon, Berilish'."
-- 3–4 javobni tahlil qiling: "M:N qayerda?" (30 variant javoblari — `yoriqnoma.pdf` 3-bet).
-- 1–2 talabaga taqdimotchilik bering — draw.io'dagi ishini ko'rsatsin.
-
----
-
-## 55–60 daqiqa · Topshiriq va keyingi dars (sl. 23–26)
-
-**Topshiriq (LMS, 1-amaliy), muddat: 12.12, 14:00:**
-1. **Skrinshot:** pgAdmin (yoki DBeaver/Workbench) — `familiya_db` va `SELECT version(), current_database(), now();` natijasi, soat ko'rinsin.
-2. **ER-diagramma:** ≥ 5 mohiyat, PK, atributlar turlari bilan, ≥ 1 ta 1:N va ≥ 1 ta M:N (oraliq mohiyat orqali).
-3. Fayllar: `familiya_er.drawio` + `familiya_er.png` + skrinshot.
-
-**Baholash (100):** skrinshot 20 · mohiyatlar va atributlar 25 · kalitlar 20 · aloqalar 25 · rasmiylashtirish 10.
-
-**So'rovnoma 4 (sl. 25):** "M:N relyatsion bazada qanday?" → **Oraliq jadval**.
-
-**Yakunlovchi gap:** "Shanba 14:10 da 2-amaliyot — diagrammangizdan `CREATE TABLE` bilan haqiqiy jadvallar yasaymiz."
+- sl. 26 — oltita tipik xato: uy vazifasida aynan shular tekshiriladi.
+- **So'rovnoma 3 (sl. 27):** **B** — oraliq jadval.
+- sl. 28 — uyga: (1) pgAdmin skrinshoti: `familiya_db` + 595 natijasi; (2) o'z varianti bo'yicha ER: 5+ mohiyat, PK, 1:N va M:N, `.drawio` + PNG; (3) xohlovchilarga — leetcode.com'da 595 va 1757. Batafsil — `topshiriq.md` (LMS'ga joylanadi).
+- Oxirgi gap: "Keyingi amaliyotda shu diagrammadan `CREATE TABLE` yozamiz. Diagrammasiz kelsangiz, ishlay olmaysiz."
 
 ---
 
@@ -144,22 +107,25 @@ Har chiziqda so'rang: "Bitta guruhda nechta talaba? Bitta talaba nechta guruhda?
 
 | Belgi | Sabab | Yechim |
 |---|---|---|
-| pgAdmin parol so'raydi, o'tmaydi | O'rnatishdagi parol unutilgan | Qayta o'rnatish (Uninstall + `C:\Program Files\PostgreSQL` o'chirish) yoki onecompiler |
-| "port 5432 is already in use" | Eski PostgreSQL yoki boshqa dastur | 5433 port, ulanishda ham 5433 |
-| "Failed to load SQL modules" / locale xatosi | Windows foydalanuvchi nomida kirill yoki bo'sh joy | Locale "C"; bo'lmasa onecompiler |
-| pgAdmin oq ekran | Sekin yuklanadi | 1–2 daqiqa kuting |
-| `database "Karimov_db" does not exist` | Katta harf bilan yaratilgan | Nomlarni doim kichik harf bilan |
+| pgAdmin parolni qabul qilmaydi | O'rnatishdagi parol unutilgan | Qayta o'rnatish (Uninstall + `C:\Program Files\PostgreSQL` papkasini o'chirish) yoki onecompiler |
+| "port 5432 is already in use" | Eski PostgreSQL yoki boshqa dastur | O'rnatishda 5433, pgAdmin'da ham 5433 |
+| "Failed to load SQL modules" / locale xatosi | Windows foydalanuvchi nomida kirill harf yoki bo'sh joy | Locale "C"; bo'lmasa onecompiler |
+| pgAdmin oq ekran | Birinchi ochilish sekin | 1–2 daqiqa kuting, qayta oching |
+| `database "Karimov_db" does not exist` | Baza nomi katta harf bilan yaratilgan | Nomlar doim kichik harf bilan |
+| Antivirus o'rnatishni to'xtatdi | — | Vaqtincha o'chirib, administrator sifatida ishga tushirish |
 | Faqat telefon | — | onecompiler + draw.io brauzerda |
 
 ## Ilova B · Tez-tez beriladigan savollar
 
-- **"MySQL o'rnatsam bo'ladimi?"** — Ha, 1–4-amaliyotlar ikkalasida ishlaydi.
+- **"MySQL o'rnatsam bo'ladimi?"** — Ha, 1–4-amaliyotlar ikkalasida ishlaydi. 595 kodi MySQL'da ham o'zgarishsiz ishlaydi.
 - **"Chen usulida chizsam bo'ladimi?"** — Ha; muhimi — kalitlar va kardinallik ko'rinsin.
-- **"Mohiyat nechta?"** — Kamida 5, 8 dan oshirmang.
-- **"draw.io'ni o'rnatish kerakmi?"** — Yo'q, brauzerda ishlaydi.
-- **"Baza nomi nega familiya bilan?"** — Skrinshot o'zingizniki ekanini ko'rsatadi.
+- **"Mohiyat nechta bo'lsin?"** — Kamida 5, 8 dan oshirmang.
+- **"LeetCode'da ro'yxatdan o'tish shartmi?"** — Yo'q, darsda faqat masala sahifasi kerak. Yechimni yuborish uchun akkaunt kerak (email, Google yoki GitHub orqali).
+- **"LeetCode pullikmi?"** — Asosiy qismi bepul, SQL 50 ham. Ba'zi masalalar "Premium" — bizga kerak emas.
+- **"Baza nomi nega familiya bilan?"** — Skrinshot sizniki ekanini ko'rsatadi.
 
 ## Manbalar
+
 - `MB/1-dars/1-Amaliy.pdf` — MySQL o'rnatish (eski, g'oya bir xil).
-- `MB/2-dars/2-Amaliy.pdf` — "Imtihon" predmet sohasi, Chen belgilari.
-- `MB/2-dars/topshiriq.txt` — 30 ta predmet soha.
+- `MB/2-dars/2-Amaliy.pdf` — "Imtihon" predmet sohasi, Chen belgilari. `MB/2-dars/topshiriq.txt` — 30 ta predmet soha.
+- LeetCode: leetcode.com/problems/big-countries (595), customers-who-never-order (183), students-and-examinations (1280), employees-earning-more-than-their-managers (181), find-followers-count (1729), patients-with-a-condition (1527), recyclable-and-low-fat-products (1757). Shartlar va misol ma'lumotlari 2026-12-12 da tekshirildi.

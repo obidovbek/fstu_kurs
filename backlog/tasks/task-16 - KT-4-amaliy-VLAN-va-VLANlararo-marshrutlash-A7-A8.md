@@ -6,7 +6,7 @@ assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:54:00Z'
-updated_date: '2026-12-08T18:38:00Z'
+updated_date: '2026-12-15T15:27:00Z'
 due_date: '2026-12-16'
 labels:
   - amaliy
@@ -36,9 +36,9 @@ ordinal: 140
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 @claude Konspekt: 60 daqiqalik reja, qadam-baqadam namoyish, kutilgan natija va tipik xatolar (konspekt.md)
-- [ ] #2 @claude Talaba topshirig'i (jurnal raqami bo'yicha variant) va qisqa slaydlar PDF
-- [ ] #3 @claude O'qituvchi uchun tayyorgarlik matni — hayotiy misollar bilan (tayyorgarlik.md) va dars paytida qarash uchun yo'riqnoma (yoriqnoma.pdf)
+- [x] #1 @claude Konspekt: 60 daqiqalik reja, qadam-baqadam namoyish, kutilgan natija va tipik xatolar (konspekt.md)
+- [x] #2 @claude Talaba topshirig'i (jurnal raqami bo'yicha variant) va qisqa slaydlar PDF
+- [x] #3 @claude O'qituvchi uchun tayyorgarlik matni — hayotiy misollar bilan (tayyorgarlik.md) va dars paytida qarash uchun yo'riqnoma (yoriqnoma.pdf)
 - [ ] #4 @bekzod Namoyishni Packet Tracer'da o'zingiz bajarib ko'rish
 - [ ] #5 @bekzod @claude LMS'ga topshiriq yoki e'lon joylash (ruxsat bilan)
 - [ ] #6 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (16.12 13:00)
@@ -50,3 +50,11 @@ ordinal: 140
 - [ ] #1 Materiallar dars oldidan tekshirildi
 - [ ] #2 Dars xulosasi yozildi
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-15 · #1–#3 boshlandi (@claude, @bekzod so'rovi: keyingi KT darsiga tayyorgarlik — 3-amaliy kabi to'liq to'plam). Buyruqlar va xabarlar PT 9.0.1 ma'lumotnomasi (CLI_switchIOS, CLI_routerIOS15), PacketTracer.exe satrlari va KT/5-dars/7-amaliy skrinshotlari bilan tekshirilmoqda.
+
+2026-12-15 · #1–#3 tayyor (@claude): KT/onlayn/4-amaliy/ — slaydlar.pptx/pdf (26 ta, A/B juftliklar; so'rovnomalar: sl.10 B, 15 C, 22 A, 25 D), buyruqlar.txt, packet-tracer.md (kechqurun: 4-amaliy_boshlash.pkt va _tayyor.pkt; darsda 0–8-qadam), konspekt.md (60 daq reja), topshiriq.md (variant: VLAN 100+N/200+N/300+N, 10.N.1-3.0/24, mehmonlar VLAN'i bilan; muddat Ju 18.12 23:59; fayl Familiya_VLAN.zip), yoriqnoma.pdf (3 bet), tayyorgarlik.md (~4,8 ming so'z). So'rovnoma 3: gateway bo'sh varianti (xato gateway'da proxy ARP javobni buzishi mumkin edi). Keyingi: #4 @bekzod — kechqurun PT'da 0–7-qadam; #5 — LMS joyi va nomi hal qilinmagan (13-haftada 23857 = 3-amaliy topshirig'i).
+<!-- SECTION:NOTES:END -->

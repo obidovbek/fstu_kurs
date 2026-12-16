@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>KT 4-amaliy — dars paytida</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.3pt; line-height: 1.32; color: #111; margin: 0; }
+  h1 { font-size: 15pt; margin: 0; color: #1F3864; }
+  .sub { color: #444; font-size: 9.8pt; border-bottom: 1.5px solid #2E75B6; padding: 2px 0 4px; margin-bottom: 7px; }
+  h2 { font-size: 11.6pt; color: #1F3864; margin: 9px 0 3px; }
+  table { border-collapse: collapse; width: 100%; margin: 3px 0 5px; }
+  th, td { border: 1px solid #b9b9b9; padding: 2.5px 5px; vertical-align: top; text-align: left; }
+  th { background: #EEF2F7; font-weight: 600; }
+  td.t { white-space: nowrap; font-weight: 600; width: 12mm; }
+  td.s { white-space: nowrap; width: 11mm; color: #444; }
+  code { font-family: Consolas, monospace; font-size: 9.6pt; }
+  .box { border: 1px solid #b9b9b9; padding: 4px 8px; margin: 4px 0 6px; }
+  .a { font-weight: 700; color: #1F3864; }
+  .r { color: #C00000; }
+  .g { color: #2E7D32; font-weight: 700; }
+  ol, ul { margin: 2px 0 4px 17px; padding: 0; }
+  li { margin: 1px 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .small { font-size: 9.7pt; color: #222; }
+  table.ex td, table.ex th { font-size: 9.6pt; padding: 1.5px 4px; line-height: 1.22; }
+  table.ex code { font-size: 9.5pt; }
+  table.ex td:first-child { white-space: nowrap; color: #444; }
+  table.ex { table-layout: fixed; }
+  table.er td, table.er th { font-size: 9.6pt; padding: 1.5px 4px; line-height: 1.22; }
+  table.er code { font-size: 9.5pt; }
+  .p2 { font-size: 10pt; line-height: 1.28; }
+  .p2 td, .p2 th { padding: 2px 5px; }
+  .p2 h2 { margin: 7px 0 2px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== 1-BET ===================== -->
+<div class="page p2">
+<h1>KT 4-amaliy · VLAN, trunk va VLAN'lar orasida marshrutlash</h1>
+<div class="sub">Cho 16.12, 13:00 (BBB 23371) · <code>slaydlar.pdf</code> — 26 ta · <code>packet-tracer.md</code> (0–8-qadam) · <code>buyruqlar.txt</code> · <code>4-amaliy_boshlash.pkt</code>, zaxira <code>4-amaliy_tayyor.pkt</code></div>
+
+<div class="box"><b>Kechqurun:</b> ☐ <code>boshlash.pkt</code> toza (<code>Switch&gt;</code>, R1–SW1 uchlari qizil, switch'lar orasida Cross-Over) &nbsp; ☐ <code>tayyor.pkt</code> saqlangan &nbsp; ☐ SW1 G0/1 trunk bo'lmaguncha gateway'ga ping yo'q (sl. 19)<br>
+<b>12:40–13:00:</b> ☐ PT'da <code>boshlash.pkt</code> &nbsp; ☐ <code>buyruqlar.txt</code> Bloknotda &nbsp; ☐ BBB 23371 &nbsp; ☐ <code>slaydlar.pdf</code> (<b>KT 4</b>) &nbsp; ☐ yozib olish &nbsp; ☐ CLI Font Size &nbsp; ☐ Port Labels &nbsp; ☐ butun ekran &nbsp; ☐ Polling<br>
+<b>Qoidalar:</b> chatga — sl. 4, 6, 8, 12, 17, 19 (30–40 s, vaqt kam bo'lsa 10 s) → B · PT'ga Alt+Tab · so'rovnomada ulashishni to'xtataman · 1 daqiqada topilmasa → <code>tayyor.pkt</code></div>
+
+<h2>Dars oqimi</h2>
+<table>
+<tr><th>Vaqt</th><th>Slayd</th><th>Nima qilaman (PT qadami)</th><th>Nima deyman / javob</th></tr>
+<tr><td class="t">0–4</td><td class="s">1–2</td><td>Ekranni ulashaman, <code>boshlash.pkt</code>. Talabalar topologiyani quradi (switch'lar orasida Cross-Over)</td><td>"Bugun switch'ni ichidan bo'lamiz: xodimlar alohida, talabalar alohida. Oxirida — router orqali." R1 uchlari qizil — to'g'ri</td></tr>
+<tr><td class="t">4–12</td><td class="s">3–5</td><td><b>0:</b> PC0 <code>ping 192.168.10.12</code> ✓ (vaqt bo'lsa: <code>arp -d</code> + Simulation — ARP hammaga boradi)<br><b>1:</b> PC1 <code>ping 192.168.10.10</code> ✗ → IP <code>192.168.10.50</code> → ping ✓. PC1 shu holatda qoladi</td><td>To'yxona: "Oq Malibu egasi…" — 400 kishi eshitadi. Chatga (4): "talabani qanday to'xtatamiz?" — alohida switch qimmat, switch'ni ichidan bo'lamiz. Telegram guruhlari = VLAN</td></tr>
+<tr><td class="t">12–22</td><td class="s">6–10</td><td><b>2:</b> SW1 → <code>en</code> · <code>conf t</code> · <code>hostname SW1</code> · <code>no ip domain-lookup</code> · <code>vlan 10</code> · <code>name XODIMLAR</code> · <code>vlan 20</code> · <code>name TALABALAR</code> · <code>do sh vlan br</code><br><b>3:</b> <code>int fa0/1</code> · <code>switchport mode access</code> · <code>switchport access vlan 10</code> · fa0/2 → 20 · <code>end</code> · <code>sh vlan br</code> → PC1 ping ✗ → PC1 ga <code>192.168.20.11</code></td><td>Chatga (6): <code>(config)#</code>, <code>vlan 10</code>. <code>(config-vlan)#</code> — "VLAN ichidamiz". 1002–1005 — tegmaymiz. Chatga (8): <code>switchport mode access</code> (3-amaliy). "Hiyla endi ishlamaydi." <span class="a">So'rovnoma 1: B</span></td></tr>
+<tr><td class="t">22–32</td><td class="s">11–15</td><td><b>4:</b> SW2 → Paste (<code>buyruqlar.txt</code>) → <code>sh vlan br</code> → PC0 <code>ping 192.168.10.12</code> ✗<br><b>5:</b> SW1 <code>int g0/2</code>, SW2 <code>int g0/1</code> → <code>switchport mode trunk</code> → Fast Forward → PC0→PC2 ✓, PC1→PC3 ✓ → <code>sh interfaces trunk</code></td><td>"VLAN'lar har switch'da alohida." Chatga (12): oradagi kabel VLAN 1 da — "20 VLAN — 20 kabelmi?" DTP: SW2 o'zi trunk bo'ladi, router — yo'q. Bagaj lentasi: trunk — lenta, 802.1Q — yorliq. <span class="a">So'rovnoma 2: C</span></td></tr>
+<tr><td class="t">32–41</td><td class="s">16–18</td><td><b>6:</b> PC0 <code>ping 192.168.20.11</code> ✗ → R1 → <code>no</code> → <code>en</code> · <code>conf t</code> · <code>hostname R1</code> · <code>int g0/0</code> · <code>no shutdown</code> · <code>int g0/0.10</code> · <code>encapsulation dot1Q 10</code> · IP · .20 xuddi shunday · <code>end</code> · <code>sh ip int br</code> → PC0 <code>ping 192.168.10.1</code> ✗</td><td>Uch yo'l; ikki SIM-karta. Chatga (17): "router portiga nechta IP?" — ikkita. <code>(config-subif)#</code>. Avval <code>encapsulation</code>, keyin IP. "Router tayyor — ping yo'q. Nega?"</td></tr>
+<tr><td class="t">41–50</td><td class="s">19–22</td><td><b>7:</b> SW1 <code>int g0/1</code> · <code>switchport mode trunk</code> → PC0 <code>ping 192.168.10.1</code> ✓ · <code>ping 192.168.20.11</code> ✓ · <code>tracert 192.168.20.11</code> · <code>ping 192.168.20.13</code> ✓ → R1 <code>sh ip route</code></td><td>Chatga (19): SW1 G0/1 — access. "Router DTP'ni bilmaydi — qo'lda." TTL 127 = 128 − 1 router. sl. 21: 1 → 5 raqamlar bo'yicha, "kabeldan ikki marta". <span class="a">So'rovnoma 3: A</span></td></tr>
+<tr><td class="t">50–57</td><td class="s">23–25</td><td>Xatolar (3 qatorni ovoz chiqarib) · buyruqlar sahifasi · vaqt bo'lsa <b>8:</b> Simulation, 802.1q yorlig'i</td><td><span class="a">So'rovnoma 4: D</span> — trunk'larga hech narsa qo'shilmaydi; uy vazifasida aynan shu</td></tr>
+<tr><td class="t">57–60</td><td class="s">26</td><td>Xulosa · uyga</td><td>Uyga: N va familiya, VLAN 100+N, 200+N, 300+N, <code>hostname</code> = familiya; <b>Ju 18.12, 23:59</b>. Keyingi: Ju 18.12, 15:20 — 5-amaliy (marshrutlash). Yozishni to'xtataman</td></tr>
+</table>
+<p class="small" style="margin:2px 0"><b>Vaqt kam bo'lsa:</b> sl. 3 — Simulation'siz · 11 — faqat Paste · 14 — native VLAN'siz · 16 — faqat 2-yo'l · 21 — <code>show ip route</code> siz · 23–24 — "uyda o'qing". Hiylani (4, 9) va 17–20 ni qisqartirmayman. <b>30 daqiqalik variant:</b> 2 → 4 → 6–9 → 11 → 12–13 → 17–20 → 26.</p>
+</div>
+
+<!-- ===================== 2-BET ===================== -->
+<div class="page p2">
+<h2 style="margin-top:0">Buyruqlar va ekranda nima chiqadi</h2>
+<table class="ex">
+<colgroup><col style="width:9mm"><col style="width:13mm"><col style="width:93mm"><col></colgroup>
+<tr><th>Sl.</th><th>Kim</th><th>Buyruqlar</th><th>Ekranda</th></tr>
+<tr><td>4</td><td>PC1</td><td>IP Configuration → <code>192.168.10.50</code> · Command Prompt → <code>ping 192.168.10.10</code></td><td><code>Reply from 192.168.10.10: bytes=32 time&lt;1ms TTL=128</code></td></tr>
+<tr><td>7</td><td>SW1</td><td><code>enable</code> · <code>configure terminal</code> · <code>hostname SW1</code> · <code>no ip domain-lookup</code> · <code>vlan 10</code> · <code>name XODIMLAR</code> · <code>exit</code> · <code>vlan 20</code> · <code>name TALABALAR</code> · <code>exit</code> · <code>do show vlan brief</code></td><td><code>SW1(config-vlan)#</code> · <code>10 XODIMLAR active</code>, <code>20 TALABALAR active</code> — portsiz</td></tr>
+<tr><td>9</td><td>SW1</td><td><code>interface fa0/1</code> · <code>switchport mode access</code> · <code>switchport access vlan 10</code> · <code>interface fa0/2</code> · <code>switchport mode access</code> · <code>switchport access vlan 20</code> · <code>end</code> · <code>show vlan brief</code></td><td>Fa0/1 — 10, Fa0/2 — 20 · PC1 (.10.50) → <code>Request timed out.</code></td></tr>
+<tr><td>11</td><td>SW2</td><td>xuddi shu, <code>hostname SW2</code> — <code>buyruqlar.txt</code> dan Paste</td><td>PC0 → <code>ping 192.168.10.12</code> → <code>Request timed out.</code></td></tr>
+<tr><td>13</td><td>SW1, SW2</td><td>SW1: <code>conf t</code> · <code>interface g0/2</code> · <code>switchport mode trunk</code> · <code>end</code> · SW2: xuddi shu, <code>interface g0/1</code> · SW1: <code>show interfaces trunk</code></td><td><code>%LINEPROTO-5-UPDOWN … down</code>, keyin <code>up</code> · PC0 → .10.12 <code>TTL=128</code> · <code>Gig0/2 on 802.1q trunking 1</code> · <code>1,10,20</code></td></tr>
+<tr><td>18</td><td>R1</td><td>dialog → <code>no</code> · <code>enable</code> · <code>conf t</code> · <code>hostname R1</code> · <code>no ip domain-lookup</code> · <code>interface g0/0</code> · <code>no shutdown</code> · <code>interface g0/0.10</code> · <code>encapsulation dot1Q 10</code> · <code>ip address 192.168.10.1 255.255.255.0</code> · <code>interface g0/0.20</code> · <code>encapsulation dot1Q 20</code> · <code>ip address 192.168.20.1 255.255.255.0</code> · <code>end</code> · <code>show ip interface brief</code></td><td><code>%LINK-5-CHANGED: … GigabitEthernet0/0, changed state to up</code> · <code>R1(config-subif)#</code> · G0/0.10, G0/0.20 <code>up up</code> · PC0 → .10.1 ✗</td></tr>
+<tr><td>20</td><td>SW1</td><td><code>conf t</code> · <code>interface g0/1</code> · <code>switchport mode trunk</code> · <code>end</code> · PC0: <code>ping 192.168.10.1</code>, <code>ping 192.168.20.11</code>, <code>tracert 192.168.20.11</code></td><td>.10.1 — <code>TTL=255</code> · .20.11 — <code>TTL=127</code> · tracert: <code>1 … 192.168.10.1</code>, <code>2 … 192.168.20.11</code>, <code>Trace complete.</code></td></tr>
+<tr><td>21</td><td>R1</td><td><code>show ip route</code></td><td><code>C 192.168.10.0/24 is directly connected, GigabitEthernet0/0.10</code> · <code>C 192.168.20.0/24 … GigabitEthernet0/0.20</code> (va <code>L</code> qatorlari)</td></tr>
+<tr><td>—</td><td>oxiri</td><td>uchala qurilmada <code>end</code> · <code>write memory</code></td><td><code>Building configuration...</code> <code>[OK]</code></td></tr>
+</table>
+<p class="small" style="margin:2px 0">Uchlar to'q sariq yoki ping'da birinchi <code>Request timed out</code> — normal: <b>Fast Forward Time</b> (Alt+D) yoki yana bir ping. <code>(config)#</code> ichida show — oldiga <code>do</code>. Taklifnomaga qarab rejimni ayting: <code>#</code> · <code>(config)#</code> · <code>(config-vlan)#</code> · <code>(config-if)#</code> · <code>(config-subif)#</code>.</p>
+
+<div class="two">
+<div>
+<h2>Manzillar</h2>
+<table class="er">
+<tr><th>Qurilma</th><th>VLAN</th><th>Manzil /24</th><th>Gateway</th></tr>
+<tr><td>PC0 (SW1 Fa0/1)</td><td>10</td><td>192.168.10.10</td><td>.10.1</td></tr>
+<tr><td>PC1 (SW1 Fa0/2)</td><td>20</td><td>192.168.20.11</td><td>.20.1</td></tr>
+<tr><td>PC2 (SW2 Fa0/1)</td><td>10</td><td>192.168.10.12</td><td>.10.1</td></tr>
+<tr><td>PC3 (SW2 Fa0/2)</td><td>20</td><td>192.168.20.13</td><td>.20.1</td></tr>
+<tr><td>R1 G0/0.10 · G0/0.20</td><td>10 · 20</td><td>.10.1 · .20.1</td><td>—</td></tr>
+</table>
+<p class="small" style="margin:0">Trunk: SW1 G0/2 — SW2 G0/1 (Cross-Over), SW1 G0/1 — R1 G0/0 · parol yo'q · hiyla: PC1 → <code>192.168.10.50</code></p>
+</div>
+<div>
+<h2>So'rovnomalar</h2>
+<table class="er">
+<tr><th>Sl.</th><th>Savol</th><th>Javob</th></tr>
+<tr><td>10</td><td>VLAN 20 dagi PC1 .10.50 bilan ping</td><td><span class="a">B</span> — javob yo'q, kadr boshqa VLAN'ga o'tmaydi</td></tr>
+<tr><td>15</td><td>trunk'da VLAN qayerdan bilinadi</td><td><span class="a">C</span> — 802.1Q yorlig'idan</td></tr>
+<tr><td>22</td><td>PC3 da gateway bo'sh</td><td><span class="a">A</span> — PC1 ga bor, PC0 ga yo'q</td></tr>
+<tr><td>25</td><td>mehmonlar uchun VLAN 30</td><td><span class="a">D</span> — switch'larda VLAN va portlar, R1 da <code>g0/0.30</code></td></tr>
+</table>
+</div>
+</div>
+
+<h2>Uy vazifasini tekshirish — har ishga 5 savol</h2>
+<ol class="small">
+<li>Skrinshotlarda taklifnomada familiya (<code>Karimov-SW1#</code>); VLAN'lar 100+N, 200+N, 300+N, manzillar <code>10.N.x.x</code> — N jurnal raqamiga mosmi?</li>
+<li>.pkt: SW1 va SW2 → <code>show vlan brief</code>: uchala VLAN nomi bilan (SW1 da ham mehmonlar VLAN'i), portlar o'z VLAN'idami?</li>
+<li>SW1 → <code>show interfaces trunk</code>: Gig0/1 va Gig0/2 <code>trunking</code>, pastki qatorda uchala VLAN raqami?</li>
+<li>R1 → <code>show ip interface brief</code>: uchta sub-interfeys <code>up up</code>, manzili <code>.1</code>; <code>show running-config</code> da <code>encapsulation dot1Q</code> raqami = VLAN raqami?</li>
+<li>PC0 → <code>ping 10.N.3.14</code> va <code>ping 10.N.2.13</code> ishlaydimi (30 soniya)? <code>show startup-config</code> bo'sh emasmi?</li>
+</ol>
+<p class="small" style="margin:2px 0"><b>Ko'chirmani bilish:</b> PT har yangi qurilmaga o'z MAC'ini beradi: R1 → <code>show interfaces g0/0</code> → <code>address is …</code> ikki ishda bir xil bo'lsa — bitta fayl.</p>
+</div>
+
+<!-- ===================== 3-BET ===================== -->
+<div class="page p2">
+<h2 style="margin-top:0">Xato chiqsa</h2>
+<table class="er">
+<tr><th style="width:84mm">Ekranda</th><th>Sabab → nima qilish</th></tr>
+<tr><td><code>% Invalid input detected at '^' marker.</code></td><td>Imlo yoki boshqa rejim → <code>vlan</code> — <code>(config)#</code>; <code>switchport</code> — <code>(config-if)#</code>; <code>encapsulation</code> — <code>(config-subif)#</code>; show — <code>do</code> bilan</td></tr>
+<tr><td><code>% Incomplete command.</code></td><td>Davomi yo'q → <code>switchport access vlan</code> + raqam; <code>encapsulation dot1Q</code> + raqam</td></tr>
+<tr><td><code>Translating "…"...domain server (255.255.255.255)</code></td><td>Xato so'zni nom deb izlayapti → kuting; oldindan <code>no ip domain-lookup</code></td></tr>
+<tr><td><code>…initial configuration dialog? [yes/no]:</code></td><td>Router birinchi marta → <code>no</code></td></tr>
+<tr><td><code>% Access VLAN does not exist. Creating vlan 30</code></td><td>Yaratilmagan VLAN → switch uni nomsiz yaratdi. Raqam xato bo'lsa: <code>switchport access vlan 10</code>, keyin <code>no vlan 30</code></td></tr>
+<tr><td><code>%LINEPROTO-5-UPDOWN: … GigabitEthernet0/2, changed state to down</code> (trunk yoqilganda)</td><td>Port qayta ko'tarilyapti → normal, keyin <code>… up</code></td></tr>
+<tr><td><code>% Configuring IP routing on a LAN subinterface is only allowed if that subinterface is already configured as part of an IEEE 802.10, IEEE 802.1Q, or ISL vLAN.</code></td><td><code>ip address</code> oldin yozilgan → avval <code>encapsulation dot1Q 10</code>, keyin IP</td></tr>
+<tr><td><code>%Configuration of multiple subinterfaces of the same main interface with the same VID (10) is not permitted.</code></td><td>Ikki sub-interfeysga bitta VLAN → <code>.20</code> da <code>encapsulation dot1Q 20</code></td></tr>
+<tr><td><code>%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on …</code></td><td>Trunk uchlarida native VLAN har xil → kimdir <code>switchport trunk native vlan</code> yozgan: <code>no switchport trunk native vlan</code></td></tr>
+<tr><td>Gig0/2 <code>show vlan brief</code> da yo'q</td><td>Trunk port u yerda ko'rinmaydi → normal, <code>show interfaces trunk</code></td></tr>
+<tr><td>Switch'lar orasidagi uchlar qizil</td><td>Straight-Through bo'lishi mumkin → Copper Cross-Over</td></tr>
+<tr><td>Bir switch ichida ping bor, ikkinchi qavatga yo'q</td><td>Trunk bir tomonda yo'q yoki SW2 da VLAN yo'q → ikkalasida <code>sh int trunk</code>, <code>sh vlan br</code></td></tr>
+<tr><td>Sub-interfeyslar <code>down</code>, R1 uchi qizil</td><td>G0/0 da <code>no shutdown</code> yo'q</td></tr>
+<tr><td>Routerda hammasi <code>up</code>, gateway'ga ping yo'q</td><td>SW1 G0/1 trunk emas → <code>interface g0/1</code> · <code>switchport mode trunk</code></td></tr>
+<tr><td>O'z VLAN'iga ping bor, boshqasiga yo'q</td><td>Kompyuterda gateway yo'q yoki xato → <code>.10.1</code> / <code>.20.1</code></td></tr>
+</table>
+
+<div class="box"><b>B reja:</b> 1 daqiqada topilmasa — <code>4-amaliy_tayyor.pkt</code> ni ochaman va kerakli joyni <code>show</code> bilan ko'rsataman. PT ochilmasa yoki ulashish ishlamasa — faqat BBB'dagi slaydlar: har B slaydda buyruq ham, natija ham bor.</div>
+
+<div class="two">
+<div>
+<h2 style="margin-top:4px">Tez javoblar</h2>
+<ul class="small">
+<li><b>Haqiqiy tarmoqda ham shunday?</b> Ha, buyruqlar bir xil. Korxonada VLAN — odatiy: buxgalteriya, kameralar, mehmonlar</li>
+<li><b>Nechta VLAN bo'ladi?</b> 4094 (12 bit). PT'dagi 2960 da 1–1005</li>
+<li><b>VLAN 1 ni ishlatsa bo'ladimi?</b> Bo'ladi, lekin tavsiya qilinmaydi: hamma bo'sh port shu yerda</li>
+<li><b>Trunk hamma VLAN'ni o'tkazadimi?</b> Standart holatda — ha. Cheklash: <code>switchport trunk allowed vlan 10,20</code></li>
+<li><b>802.1Q va ISL?</b> ISL — Cisco'ning eski usuli. Hozir faqat 802.1Q, 2960 boshqasini bilmaydi</li>
+<li><b>Sub-interfeys raqami VLAN bilan bir xil bo'lishi shartmi?</b> Yo'q, qulaylik uchun. VLAN'ni <code>encapsulation dot1Q</code> dagi raqam belgilaydi</li>
+<li><b>L3 switch nima?</b> Marshrutlay oladigan switch (PT'da 3560): <code>interface vlan 10</code> ga IP va <code>ip routing</code></li>
+<li><b>Wi-Fi'da ham bormi?</b> Ha: bitta kirish nuqtasida "Xodimlar" va "Mehmonlar" — har biri o'z VLAN'ida</li>
+</ul>
+</div>
+<div>
+<h2 style="margin-top:4px">Faktlar</h2>
+<p class="small" style="margin:0 0 3px">802.1Q yorlig'i — 4 bayt, VLAN raqami — 12 bit · VLAN 1 — standart, o'chirilmaydi · 1002–1005 — FDDI va Token Ring uchun zaxira · access — bitta VLAN, trunk — bir nechta · 2960 porti standart holatda <b>dynamic auto</b>: ikkala uch auto bo'lsa, trunk bo'lmaydi · router DTP'ni bilmaydi · native VLAN (standart 1) trunk'da yorliqsiz yuradi · TTL: Windows 128, Cisco 255, har router 1 ayiradi · trunk portlar <code>show vlan brief</code> da ko'rinmaydi · VLAN ro'yxati <code>vlan.dat</code> faylida — <code>show running-config</code> da ko'rinmasligi mumkin, tekshirish uchun <code>show vlan brief</code></p>
+<p class="small" style="margin:4px 0 0"><b>Bilmagan savolga:</b> "Keling, hozir Packet Tracer'da sinab ko'ramiz" (<code>?</code> bilan buyruqni qidiramiz) yoki "Keyingi darsda javob beraman". Taxmin qilib javob bermayman.</p>
+</div>
+</div>
+</div>
+
+</body>
+</html>

@@ -6,7 +6,7 @@ assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:53:00Z'
-updated_date: '2026-12-09T22:01:00Z'
+updated_date: '2026-12-12T08:13:00Z'
 due_date: '2026-12-10'
 labels:
   - amaliy
@@ -37,8 +37,8 @@ ordinal: 60
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 @claude Konspekt: 60 daqiqalik reja, qadam-baqadam namoyish, kutilgan natija va tipik xatolar (konspekt.md)
-- [ ] #2 @claude Talaba topshirig'i (jurnal raqami bo'yicha variant) va qisqa slaydlar PDF
-- [ ] #3 @claude O'qituvchi uchun tayyorgarlik matni — hayotiy misollar bilan (tayyorgarlik.md) va dars paytida qarash uchun yo'riqnoma (yoriqnoma.pdf)
+- [x] #2 @claude Talaba topshirig'i (jurnal raqami bo'yicha variant) va qisqa slaydlar PDF
+- [x] #3 @claude O'qituvchi uchun tayyorgarlik matni — hayotiy misollar bilan (tayyorgarlik.md) va dars paytida qarash uchun yo'riqnoma (yoriqnoma.pdf)
 - [ ] #4 @bekzod Namoyishni MBBT'da o'zingiz bajarib ko'rish
 - [ ] #5 @bekzod @claude LMS'ga topshiriq yoki e'lon joylash (ruxsat bilan)
 - [ ] #6 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (10.12 15:20; D-guruhlar 14.12 15:20)
@@ -65,4 +65,8 @@ ordinal: 60
 2026-12-09 · Foydalanuvchi: ma'ruza va amaliyot alohida. 1-amaliy materiallari amaliyot-only holatiga qaytarildi (konspekt + 30 daqiqalik variant, slaydlar 26, yoriqnoma 3 bet); 1-ma'ruza alohida: MB/onlayn/1-maruza/ (TASK-6).
 
 2026-12-09 · To'xtatildi: foydalanuvchi so'rovi bilan TASK-24 (1–2-dars qo'llanmasi) faol. Qolgan: #2 alohida LMS topshiriq matni, #3 tayyorgarlik.md.
+
+2026-12-12 · Foydalanuvchi so'rovi: 1-amaliyni qayta ishlash — keraksizini olib tashlash, ko'proq hayotiy misollar, LeetCode misollari (sxemani o'qish -> ER, 595 birinchi so'rov), odam qilgandek. Slaydlar endi PPTX (pptx_kit, make_slides_1amaliy.py), konspekt, yoriqnoma, tayyorgarlik.md qayta yoziladi.
+
+2026-12-12 · Qayta ishlandi (foydalanuvchi so'rovi): slaydlar.pptx + .pdf (28 sl., generator MB/onlayn/make_slides_1amaliy.py; olib tashlandi: 9 dars jadvali, ball taqsimoti, port/MBBT so'rovnomalari, 30 variant va baholash slaydlari, emoji; qo'shildi: Telegram/Click/Uzum/HEMIS/LMS misollari, Excel vs MBBT, LeetCode 595 birinchi so'rov, gapdagi otlar usuli, tez o'yin, hayotdagi oraliq jadvallar, LeetCode 183, 1280/181/1729 mustaqil, 1527 yomon loyiha). konspekt.md, namoyish.sql, topshiriq.md (LMS uchun), tayyorgarlik.md (LeetCode yechimlari bilan), yoriqnoma.pdf (3 bet) yangilandi. SQL PGlite (PG 19) da tekshirildi, LeetCode shartlari doocs/leetcode mirror'idan tekshirildi; slaydlar va PDF rasmga aylantirib ko'rildi. Eski slaydlar.html o'chirildi; foydalanuvchining mb-1-amaliy slide.pptx fayliga tegilmadi.
 <!-- SECTION:NOTES:END -->

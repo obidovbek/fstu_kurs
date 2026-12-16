@@ -3,12 +3,12 @@ id: TASK-15
 title: >-
   KT 3-amaliy: Switch va router CLI, Telnet-SSH, port security (A5, A9, A13,
   A15, A16)
-status: To Do
+status: In Progress
 assignee:
   - '@bekzod'
   - '@claude'
 created_date: '2026-12-08T14:54:00Z'
-updated_date: '2026-12-14T22:29:00Z'
+updated_date: '2026-12-15T18:28:00Z'
 due_date: '2026-12-15'
 labels:
   - amaliy
@@ -45,6 +45,7 @@ ordinal: 130
 - [ ] #5 @bekzod @claude LMS'ga topshiriq yoki e'lon joylash (ruxsat bilan)
 - [ ] #6 @bekzod Darsni BBB'da o'tish, yozib olish yoqilgan (15.12 15:20)
 - [ ] #7 @claude Dars xulosasi va topshiriqlarni tekshirish
+- [x] #8 @claude 2-versiya: oddiydan murakkabga A/B misollar (2-amaliy v2 va MB'dagidek) — KT/onlayn/3-amaliy/2-versiya/
 <!-- AC:END -->
 
 ## Definition of Done
@@ -61,4 +62,14 @@ ordinal: 130
 2026-12-14 · LMS: KT 13-hafta -> '13-amaliy mashg'ulot topshirig'i' (cmid 23857, test 3484 oldida) yaratildi, BERKITILGAN; 13-Amaliy.pdf (8 bet, metodik qo'llanma) biriktirilgan, 100 ball, 1 fayl (ZIP), muddatsiz (matnda 17.12 23:59). Matn: KT/13-dars/topshiriq.txt. topshiriq.md va konspekt.md LMS nomlariga moslandi (Familiya_13-amaliy.zip).
 
 2026-12-14 · cmid 23857 talabalarga ochildi (@bekzod ruxsati bilan), DOM'da tekshirildi: 13-bo'lim, berkitilgan emas.
+
+2026-12-15 · #4 boshlandi: @bekzod 3-amaliy namoyishini Packet Tracer'da kichik misollar bilan, eng soddasidan (2-amaliydagidek): 1) switch CLI rejimlari, hostname, enable secret → 2) konsol paroli, banner, saqlash → 3) switch'ga IP → 4) Telnet → 5) router + default-gateway → 6) SSH → 7) port security. @claude har misolni beradi, @bekzod bajarib natijani aytadi.
+
+2026-12-15 · Waiting for @bekzod: 1-misolni Packet Tracer'da bajarish (bitta 2960: Switch> → enable → configure terminal → hostname SW1 → enable secret class → end → exit; tekshirish: enable → Password: class → SW1#) va natijani aytish. Keyingisi — 2-misol (konsol paroli, banner, saqlash).
+
+2026-12-15 · #4: 1-misol (rejimlar, hostname, enable secret) @bekzod'da ishladi. 2-misol berildi: no ip domain-lookup, konsol paroli, service password-encryption, banner motd, copy running-config startup-config.
+
+2026-12-15 · #8 boshlandi: @bekzod so'rovi bilan 3-amaliyning 2-versiyasi (v1 tegilmaydi): darajalar, A/B misollar, 'Xatoni toping', konspekt, yo'riqnoma.
+
+2026-12-15 · #8 done. KT/onlayn/3-amaliy/2-versiya/: slaydlar.pptx/.pdf (41 slayd: 7 daraja, 13 ta A/B misol — A'da buyruq o'rnida «?», B'da sariq javob; 2 ta 'Xatoni toping', 3 so'rovnoma), buyruqlar.txt, konspekt.md (60 daq. + 30 daq. varianti), yoriqnoma.pdf (2 bet), topshiriq.md (muddat 22.12). Generator: KT/onlayn/make_slides_3amaliy_v2.py. Tekshirildi: slaydlar PNG'da ko'rildi, manzillar ipaddress bilan, slayd raqamlari konspekt/yo'riqnoma/topshiriqda mos. v1 tegilmagan. LMS 13-amaliy matnida hali v1 slayd raqamlari va 17.12 muddati.
 <!-- SECTION:NOTES:END -->
